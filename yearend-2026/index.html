@@ -24,7 +24,8 @@ h1,h2{font-size:28px;margin:4px 0 0}
 #login .card{margin-bottom:0}
 #login .illust{margin-bottom:-120px}
 .card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-.stepbox .card{padding:16px}
+.stepbox .card{padding:16px;min-height:496px}
+::placeholder{color:#a39890}
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
 .q-title{font-weight:500;line-height:25.6px}
@@ -49,8 +50,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--primary-soft);bo
 .err:empty{margin:0}
 .top{position:sticky;top:0;z-index:5;background:#fffffd;border-bottom:1px solid var(--line)}
 .top-in{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.steps{display:flex;gap:4px;flex:1;padding:6px 0}
-.steps button{flex:none;width:19px;height:19px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0}
+.steps{display:flex;gap:4px;flex:1;min-width:0;padding:6px 0}
+.steps button{flex:0 1 19px;min-width:8px;height:19px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0}
 .steps button.done{background-color:var(--primary-done)}
 .steps button.on{background-color:var(--primary)}
 .status{font-size:.8rem;color:var(--sub);white-space:nowrap;width:6.5em;text-align:right;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
@@ -147,7 +148,7 @@ select:invalid{color:var(--sub)}
 const API_URL = 'https://script.google.com/macros/s/AKfycbxd3U-zIoXR4BhS9PPKho56D1QpXAtgDQoiRYKhL3-2iEPXFWHMeZ5e2-WOpyP8fGzM/exec';
 
 // 화면별 일러스트. 파일을 img/ 에 넣고 경로만 적으면 그 화면 맨 아래에 붙는다.
-// step0~step6 은 질문 1~7단계, review 는 제출 전 확인, done 은 제출 완료.
+// step0 부터 질문 화면 순서대로(0이 첫 화면), review 는 제출 전 확인, done 은 제출 완료.
 // 한 장짜리 그림은 경로만, 카드 뒤에 겹치는 장면은 { bg, height, overlap, layers } 로 적는다.
 //   overlap: 카드 아래쪽과 겹치는 높이, layers: 장면 안에서의 위치(left, top, w, h)와 그림 자르기(imgTop)
 const ILLUST = {
@@ -156,7 +157,7 @@ const ILLUST = {
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 461, imgTop: '-17.74%' },
     { src: 'img/step0-char.png', left: 89, top: 162, w: 212, h: 282, cover: true },
   ] },
-  step1: '', step2: '', step3: '', step4: '', step5: '', step6: '',
+  step1: '', step2: '', step3: '', step4: '', step5: '', step6: '', step7: '', step8: '', step9: '',
   review: '', done: '',
 };
 
@@ -170,15 +171,21 @@ const STEPS = [
       { key: 'q2_month', label: '', type: 'month' },
       { key: 'q2_why', label: W, type: 'area', why: true } ] },
   ]},
-  { title: '올해의 ○○', note: '이번 녹음의 중심이에요. 왜는 비워도 되니 무엇만이라도 적어 주세요.', qs: [
-    { no: '3-1', title: '올해의 영화', fields: [{ key: 'b_movie', label: '제목', type: 'text', nudge: true, ac: 'movie' }, { key: 'b_movie_why', label: W, type: 'area', why: true }] },
-    { no: '3-2', title: '올해의 노래', fields: [{ key: 'b_song', label: '제목 (가수)', type: 'text', nudge: true, ac: 'song' }, { key: 'b_song_why', label: W, type: 'area', why: true }] },
-    { no: '3-3', title: '올해의 콘텐츠 (OTT)', fields: [{ key: 'b_ott', label: '제목 (넷플릭스, 티빙 등 어디서 봤는지)', type: 'text', nudge: true, ac: 'ott' }, { key: 'b_ott_why', label: W, type: 'area', why: true }] },
-    { no: '3-4', title: '올해의 한 마디 (명문장)', fields: [{ key: 'b_quote', label: '문장 (누가 한 말인지)', type: 'area', nudge: true }, { key: 'b_quote_why', label: W, type: 'area', why: true }] },
-    { no: '3-5', title: '올해의 디저트', fields: [{ key: 'b_dessert', label: '무엇 (어디서)', type: 'text', nudge: true }, { key: 'b_dessert_why', label: W, type: 'area', why: true }] },
-    { no: '3-6', title: '올해의 요리', fields: [{ key: 'b_dish', label: '무엇', type: 'text', nudge: true }, { key: 'b_dish_why', label: W, type: 'area', why: true }] },
-    { no: '3-7', title: '올해의 기억', fields: [{ key: 'b_memory', label: '무엇', type: 'text', nudge: true }, { key: 'b_memory_why', label: W, type: 'area', why: true }] },
-    { no: '3-8', title: '올해의 발견', fields: [{ key: 'b_find', label: '무엇', type: 'text', nudge: true }, { key: 'b_find_why', label: W, type: 'area', why: true }] },
+  { title: '올해의 영화와 노래', note: '이번 녹음의 중심이에요. 이유는 비워도 되니 무엇만이라도 적어 주세요.', qs: [
+    { no: '3-1', title: '올해의 영화', fields: [{ key: 'b_movie', label: '', ph: '영화 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'movie' }, { key: 'b_movie_why', label: W, type: 'area', why: true }] },
+    { no: '3-2', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'song' }, { key: 'b_song_why', label: W, type: 'area', why: true }] },
+  ]},
+  { title: '올해의 콘텐츠와 한 마디', qs: [
+    { no: '3-3', title: '올해의 콘텐츠 (OTT)', fields: [{ key: 'b_ott', label: '', ph: '작품 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'ott' }, { key: 'b_ott_why', label: W, type: 'area', why: true }] },
+    { no: '3-4', title: '올해의 한 마디 (명문장)', fields: [{ key: 'b_quote', label: '', ph: '문장, 누가 한 말인지도요', type: 'area', nudge: true }, { key: 'b_quote_why', label: W, type: 'area', why: true }] },
+  ]},
+  { title: '올해의 디저트와 요리', qs: [
+    { no: '3-5', title: '올해의 디저트', fields: [{ key: 'b_dessert', label: '', ph: '무엇을, 어디서', type: 'text', nudge: true }, { key: 'b_dessert_why', label: W, type: 'area', why: true }] },
+    { no: '3-6', title: '올해의 요리', fields: [{ key: 'b_dish', label: '', type: 'text', nudge: true }, { key: 'b_dish_why', label: W, type: 'area', why: true }] },
+  ]},
+  { title: '올해의 기억과 발견', qs: [
+    { no: '3-7', title: '올해의 기억', fields: [{ key: 'b_memory', label: '', type: 'text', nudge: true }, { key: 'b_memory_why', label: W, type: 'area', why: true }] },
+    { no: '3-8', title: '올해의 발견', fields: [{ key: 'b_find', label: '', type: 'text', nudge: true }, { key: 'b_find_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '얻은 것과 잃은 것', qs: [
     { no: '4', title: '올해 얻은 것', fields: [{ key: 'q4', label: '', type: 'area' }] },
@@ -315,14 +322,15 @@ function fieldHtml(f) {
   const v = esc(data[f.key] || '');
   const id = 'f_' + f.key;
   let input;
-  if (f.type === 'area') input = `<textarea id="${id}" data-key="${f.key}">${v}</textarea>`;
+  const ph = f.ph ? ` placeholder="${f.ph}"` : '';
+  if (f.type === 'area') input = `<textarea id="${id}" data-key="${f.key}"${ph}>${v}</textarea>`;
   else if (f.type === 'month') {
     input = `<select id="${id}" data-key="${f.key}" required><option value="">클릭하고 고르기</option>` +
       Array.from({ length: 12 }, (_, i) => `<option${data[f.key] === (i + 1) + '월' ? ' selected' : ''}>${i + 1}월</option>`).join('') + '</select>';
   }
   else if (f.type === 'number') input = `<input type="number" min="0" max="100" inputmode="numeric" id="${id}" data-key="${f.key}" value="${v}">`;
-  else if (f.ac) input = `<div class="acwrap"><input type="text" id="${id}" data-key="${f.key}" data-ac="${f.ac}" value="${v}" autocomplete="off" placeholder="치면 목록이 떠요. 없으면 그냥 적어도 돼요"><div class="ac hidden"></div></div>`;
-  else input = `<input type="text" id="${id}" data-key="${f.key}" value="${v}">`;
+  else if (f.ac) input = `<div class="acwrap"><input type="text" id="${id}" data-key="${f.key}" data-ac="${f.ac}" value="${v}" autocomplete="off"${ph}><div class="ac hidden"></div></div>`;
+  else input = `<input type="text" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
   return `<div class="f${f.why ? ' why' : ''}" data-f="${f.key}">${f.label ? `<label for="${id}">${f.label}</label>` : ''}${input}` +
     (f.nudge ? '<div class="nudge">한 단어라도 적어 주세요</div>' : '') + '</div>';
 }
