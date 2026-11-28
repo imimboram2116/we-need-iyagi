@@ -13,7 +13,7 @@
 @font-face{font-family:"BR B";src:url("fonts/BR-B.otf") format("opentype");font-display:swap}
 *{box-sizing:border-box}
 html{overflow-y:scroll}
-body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;font-size:16px;line-height:1.6}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;font-size:16px;line-height:1.6}
 .wrap{max-width:680px;margin:0 auto;padding:24px 16px 120px}
 h1,h2{font-family:"BR B","Pretendard Variable",sans-serif;font-weight:400;color:var(--primary);line-height:1.25}
 h1,h2{font-size:28px;margin:4px 0 0}
@@ -50,7 +50,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--primary-soft);bo
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .err{color:#b3261e;font-size:.9rem;margin-top:8px}
 .err:empty{margin:0}
-.top{position:sticky;top:0;z-index:5;background:#fffffd;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--topbg,rgba(255,255,253,.85));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top-in{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
 .steps{display:flex;gap:4px;flex:1;min-width:0;padding:6px 0}
 .steps button{flex:0 1 19px;min-width:8px;height:19px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0}
@@ -287,6 +287,12 @@ async function saveServer(action = 'save') {
 }
 setInterval(() => { if (me && dirty) saveServer().catch(() => {}); }, 30000);
 
+// 화면 배경을 깔고, 상단 바도 같은 색을 조금 비치게 깐다
+function setBg(bg) {
+  document.body.style.background = bg || '';
+  const m = /#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(bg || '#fffffd');
+  document.documentElement.style.setProperty('--topbg', `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},.85)`);
+}
 function sceneHtml(sc) {
   if (!sc || !sc.layers) return '';
   // 시안(폭 390px) 기준 숫자를 화면 폭에 비례해 늘리고 줄인다
@@ -405,7 +411,7 @@ function go(i) {
   if (isReview) renderReview();
   else { $('fillBtn').classList.add('hidden'); $('nextBtn').textContent = i === STEPS.length - 1 ? '제출 전 확인' : '다음'; }
   const sc = ILLUST['step' + i];
-  document.body.style.background = (sc && sc.bg) || '';
+  setBg(sc && sc.bg);
   window.scrollTo(0, 0);
 }
 $('prevBtn').onclick = () => step === 0 ? backToStart() : go(step - 1);
@@ -416,7 +422,7 @@ function backToStart() {
   $('bottombar').classList.add('hidden');
   $('topbar').classList.add('idle');
   $('login').classList.remove('hidden');
-  document.body.style.background = '';
+  setBg('');
   window.scrollTo(0, 0);
 }
 $('nextBtn').onclick = () => step < STEPS.length ? go(step + 1) : submit();
@@ -507,7 +513,7 @@ function showDone(at) {
   $('bottombar').classList.add('hidden');
   $('topbar').classList.add('idle');
   $('done').classList.remove('hidden');
-  document.body.style.background = '';
+  setBg('');
   const t = new Date(at);
   $('doneMsg').textContent = `${me.name}님, ${t.getMonth() + 1}월 ${t.getDate()}일 ${hhmm(at)}에 제출됐어요. 녹음 전까지 같은 이름과 비밀번호로 들어와서 고칠 수 있어요. 고친 뒤에는 다시 최종 제출을 눌러 주세요.`;
   window.scrollTo(0, 0);
