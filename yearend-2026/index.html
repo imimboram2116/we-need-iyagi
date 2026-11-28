@@ -165,7 +165,8 @@ const ILLUST = {
     { color: '#fdf7ef', left: 104, top: 478, w: 182, h: 14 },  // 그림 아래쪽 글씨 덮개(그림 바탕색)
     { src: 'img/step0-char.png', left: 98, top: 416, w: 164, h: 218, cover: true },
   ] },
-  step1: '', step2: '', step3: '', step4: '', step5: '', step6: '', step7: '', step8: '', step9: '',
+  step1: { bg: '#a9c64c url(img/step1-bg.jpg) center top / 100% auto repeat-y' },  // 올해 본 책: 종이 질감 배경만
+  step2: '', step3: '', step4: '', step5: '', step6: '', step7: '', step8: '', step9: '',
   review: '', done: '',
 };
 
@@ -286,7 +287,7 @@ async function saveServer(action = 'save') {
 setInterval(() => { if (me && dirty) saveServer().catch(() => {}); }, 30000);
 
 function sceneHtml(sc) {
-  if (!sc || typeof sc !== 'object') return '';
+  if (!sc || !sc.layers) return '';
   // 시안(폭 390px) 기준 숫자를 화면 폭에 비례해 늘리고 줄인다
   const k = n => `calc(var(--w) * ${n} / 390)`;
   const mt = sc.gap != null ? k(sc.gap) : `calc(-1 * ${k(sc.overlap)} - 16px)`;
