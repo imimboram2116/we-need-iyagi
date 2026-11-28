@@ -33,7 +33,7 @@ function search_(kind, q) {
   const cache = CacheService.getScriptCache();
   const ck = kind + ':' + q;
   const hit = cache.get(ck);
-  if (hit) return { ok: true, items: JSON.parse(hit) };
+  if (hit && hit !== '[]') return { ok: true, items: JSON.parse(hit) };  // 빈 결과는 다시 찾아본다
 
   let items = [];
   if (kind === 'song') {
@@ -69,7 +69,7 @@ function search_(kind, q) {
   }
   const seen = {};
   items = items.filter(function (x) { const k = x.title + '|' + x.sub; if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 8);
-  cache.put(ck, JSON.stringify(items), 21600);
+  if (items.length) cache.put(ck, JSON.stringify(items), 21600);
   return { ok: true, items: items };
 }
 
