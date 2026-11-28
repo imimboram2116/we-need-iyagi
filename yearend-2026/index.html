@@ -166,15 +166,15 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxd3U-zIoXR4BhS9PPKho56
 // 한 장짜리 그림은 경로만, 카드 뒤에 겹치는 장면은 { bg, height, overlap, layers } 로 적는다.
 //   overlap: 카드 아래쪽과 겹치는 높이(gap 이면 카드 아래로 띄우는 거리), layers: 장면 안 위치(left, top, w, h)와 그림 자르기(imgTop, imgH)
 const ILLUST = {
-  login: { gap: 31, height: 239, layers: [
-    { src: 'img/start.png', left: 55, top: 0, w: 279, h: 239, imgTop: '0.11%', imgH: '142.8%' },
+  login: { gap: 82, height: 284, layers: [
+    { src: 'img/start.png', left: 64, top: 0, w: 279, h: 284, imgTop: '0.09%', imgH: '120.17%' },
   ] },
   step0: { bg: '#fef5e9', height: 644, overlap: 447, layers: [
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
     { src: 'img/step0-char.png', left: 98, top: 416, w: 164, h: 218, cover: true },
   ] },
-  step1: { bg: '#a9c64c url(img/step1-bg.jpg) center top / 100% auto repeat-y', gap: 61, height: 297, layers: [
-    { src: 'img/step1-char.jpg', left: 66, top: 0, w: 258, h: 297, cover: true } ] },  // 올해 본 책: 질감 배경 + 가운데 그림
+  step1: { bg: '#a9c64c url(img/step1-bg.jpg) center top / 100% auto repeat-y', gap: 93, height: 234, layers: [
+    { src: 'img/step1-char.jpg', left: 69, top: 0, w: 258, h: 234, imgTop: '0%', imgH: '126.92%' } ] },  // 올해 본 책: 질감 배경 + 가운데 그림
   step2: '', step3: '', step4: '', step5: '', step6: '', step7: '', step8: '', step9: '',
   review: '', done: '',
 };
