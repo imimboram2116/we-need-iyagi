@@ -204,8 +204,12 @@ const STEPS = [
       { key: 'b_movie3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'movie' },
       { key: 'b_movie_why', label: '1위일 수 밖에 없는 이유가 있나요?', type: 'area', why: true } ] },
   ]},
-  { title: '올해의 드라마', qs: [
-    { no: '4-2', title: '올해의 드라마', fields: [{ key: 'b_ott', label: '', ph: '드라마 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'ott' }, { key: 'b_ott_why', label: W, type: 'area', why: true }] },
+  { title: '올해 본 드라마', note: '올해 본 드라마 중에 3편을 골라 주세요.<br>제목을 치면 드라마 목록이 떠요.', qs: [
+    { no: '5', title: '올해 본 드라마 3편', fields: [
+      { key: 'b_ott', label: '', ph: '1위', type: 'text', nudge: true, ac: 'ott' },
+      { key: 'b_ott2', label: '', ph: '2위', type: 'text', nudge: true, ac: 'ott' },
+      { key: 'b_ott3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'ott' },
+      { key: 'b_ott_why', label: '1위일 수 밖에 없는 이유가 있나요?', type: 'area', why: true } ] },
   ]},
   { title: '올해의 노래', note: '올해 가장 많이 들은 노래 한 곡이요.<br>제목을 치면 노래 목록이 떠요.', qs: [
     { no: '4-3', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'song' }, { key: 'b_song_why', label: W, type: 'area', why: true }] },
