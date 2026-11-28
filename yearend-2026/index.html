@@ -26,7 +26,7 @@ h1,h2{font-size:28px;margin:4px 0 0}
 #login .illust{margin-bottom:-120px}
 .card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
 .stepbox .card{padding:16px;min-height:496px}
-.stepbox[data-step="1"] .card{min-height:0}
+.stepbox[data-step="1"] .card,.stepbox[data-step="2"] .card{min-height:0}
 ::placeholder{color:#a39890}
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
@@ -175,7 +175,9 @@ const ILLUST = {
   ] },
   step1: { bg: '#a9c64c url(img/step1-bg.jpg) center top / 100% auto repeat-y', gap: 93, height: 234, layers: [
     { src: 'img/step1-char.jpg', left: 69, top: 0, w: 258, h: 234, imgTop: '0%', imgH: '126.92%' } ] },  // 올해 본 책: 질감 배경 + 가운데 그림
-  step2: '', step3: '', step4: '', step5: '', step6: '', step7: '', step8: '', step9: '',
+  step2: { bg: '#fed66d', gap: 94, height: 234, layers: [
+    { src: 'img/step2-char.jpg', left: 16, top: 0, w: 373, h: 234, imgTop: '0%', imgH: '165.81%' } ] },  // 올해 본 영화: 노란 배경 + 그림
+  step3: '', step4: '', step5: '', step6: '', step7: '', step8: '', step9: '',
   review: '', done: '',
 };
 
