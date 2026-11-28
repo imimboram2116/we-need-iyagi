@@ -26,7 +26,13 @@ h1,h2{font-size:28px;margin:4px 0 0}
 #login .illust{margin-bottom:-120px}
 .card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
 .stepbox .card{padding:16px;min-height:423px}
-.stepbox[data-step="5"] .eyebrow{color:#fff}
+/* 피그마(Section 1)에 맞춘 화면별 상자 높이 */
+.stepbox[data-step="0"] .card{min-height:496px}
+.stepbox[data-step="1"] .card,.stepbox[data-step="2"] .card,.stepbox[data-step="3"] .card{min-height:0}
+.stepbox[data-step="4"] .card{min-height:393px}
+/* 화면별 제목 색 */
+.stepbox[data-step="0"] h2{color:#f03832}.stepbox[data-step="1"] h2{color:#fef8d6}.stepbox[data-step="2"] h2{color:#ad5604}.stepbox[data-step="3"] h2{color:#fdfdfd}.stepbox[data-step="4"] h2{color:#4ebdfc}.stepbox[data-step="5"] h2{color:#fdfeed}
+.stepbox[data-step="5"] .eyebrow{color:#fd9191}
 .stepbox[data-step="0"] .lead{min-height:40px}
 ::placeholder{color:#a39890}
 .q{margin-bottom:26px}
@@ -170,17 +176,17 @@ const ILLUST = {
   login: { gap: 82, height: 284, layers: [
     { src: 'img/start.png', left: 64, top: 0, w: 279, h: 284, imgTop: '0.09%', imgH: '120.17%' },
   ] },
-  step0: { bg: '#fdf6ed', height: 644, overlap: 374, layers: [
+  step0: { bg: '#fdf6ed', height: 644, overlap: 447, layers: [
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
     { src: 'img/step0-char.png', left: 98, top: 416, w: 164, h: 218, cover: true },
   ] },
-  step1: { bg: '#b0c951', gap: 36, height: 234, layers: [
-    { src: 'img/step1-char.jpg', left: 69, top: 0, w: 258, h: 234, imgTop: '0%', imgH: '126.92%' } ] },  // 올해 본 책: 단색 배경 + 가운데 그림
-  step2: { bg: '#fed66d', gap: 37, height: 234, layers: [
+  step1: { bg: '#b0c951', gap: 93, height: 234, layers: [
+    { src: 'img/step1-char.jpg?v=2', left: 69, top: 0, w: 258, h: 233, cover: true } ] },  // 올해 본 책: 단색 배경 + 가운데 그림
+  step2: { bg: '#fed66d', gap: 94, height: 234, layers: [
     { src: 'img/step2-char.jpg', left: 16, top: 0, w: 373, h: 234, imgTop: '0%', imgH: '165.81%' } ] },  // 올해 본 영화: 노란 배경 + 그림
-  step3: { bg: '#9ae0fe', overlap: 80, height: 330, layers: [
+  step3: { bg: '#9ae0fe', overlap: 23.4, height: 330, layers: [
     { src: 'img/step3-char.jpg', left: -172, top: 0, w: 576, h: 311, imgTop: '0%', imgH: '103.37%' } ] },  // 올해 본 드라마: 하늘색 배경 + 그림
-  step4: { bg: '#fdf7e7', overlap: -5, height: 265, layers: [
+  step4: { bg: '#fdf7e7', gap: 35, height: 265, layers: [
     { src: 'img/step4-char.jpg', left: 49, top: 0, w: 269, h: 240, cover: true } ] },  // 올해의 노래: 크림색 배경 + 그림
   step5: { bg: '#204079', top: '#fffffd', gap: 94, height: 232, layers: [
     { src: 'img/step5-char.jpg', left: 0, top: 0, w: 357, h: 232, cover: true } ] },  // 올해의 콘텐츠: 남색 배경 + 그림, 상단 바는 흰색
