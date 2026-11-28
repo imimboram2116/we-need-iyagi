@@ -26,6 +26,7 @@ h1,h2{font-size:28px;margin:4px 0 0}
 #login .illust{margin-bottom:-120px}
 .card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
 .stepbox .card{padding:16px;min-height:496px}
+.stepbox[data-step="1"] .card{min-height:0}
 ::placeholder{color:#a39890}
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
@@ -164,7 +165,8 @@ const ILLUST = {
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
     { src: 'img/step0-char.png', left: 98, top: 416, w: 164, h: 218, cover: true },
   ] },
-  step1: { bg: '#a9c64c url(img/step1-bg.jpg) center top / 100% auto repeat-y' },  // 올해 본 책: 종이 질감 배경만
+  step1: { bg: '#a9c64c url(img/step1-bg.jpg) center top / 100% auto repeat-y', gap: 20, height: 309, layers: [
+    { src: 'img/step1-char.jpg', left: 61, top: 0, w: 268, h: 309, cover: true } ] },  // 올해 본 책: 질감 배경 + 가운데 그림
   step2: '', step3: '', step4: '', step5: '', step6: '', step7: '', step8: '', step9: '',
   review: '', done: '',
 };
@@ -174,17 +176,17 @@ const STEPS = [
   { title: '2026년 돌아보기', note: '올해를 한 단어와 한 달로 떠올려 봐요.<br>이유는 짧게 적어도 괜찮아요.', qs: [
     { no: '1', title: '올해를 한 단어로 줄이면?', fields: [
       { key: 'q1', label: '', type: 'text' },
-      { key: 'q1_why', label: W, type: 'area', why: true } ] },
+      { key: 'q1_why', label: '조금 더 설명해 주세요', type: 'area', why: true } ] },
     { no: '2', title: '가장 인상에 남는 달?', fields: [
       { key: 'q2_month', label: '', type: 'month' },
-      { key: 'q2_why', label: W, type: 'area', why: true } ] },
+      { key: 'q2_why', label: '무슨 일이 있었어요?', type: 'area', why: true } ] },
   ]},
   { title: '올해 본 책', note: '올해 읽은 책 중에 3권을 골라 주세요.<br>제목을 치면 책 목록이 떠요.', qs: [
     { no: '3', title: '올해 본 책 3권', fields: [
-      { key: 'b_book1', label: '', ph: '첫 번째 책 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'book' },
-      { key: 'b_book2', label: '', ph: '두 번째 책', type: 'text', nudge: true, ac: 'book' },
-      { key: 'b_book3', label: '', ph: '세 번째 책', type: 'text', nudge: true, ac: 'book' },
-      { key: 'b_book_why', label: W, type: 'area', why: true } ] },
+      { key: 'b_book1', label: '', ph: '1위', type: 'text', nudge: true, ac: 'book' },
+      { key: 'b_book2', label: '', ph: '2위', type: 'text', nudge: true, ac: 'book' },
+      { key: 'b_book3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'book' },
+      { key: 'b_book_why', label: '1위일 수 밖에 없는 이유가 있나요?', type: 'area', why: true } ] },
   ]},
   { title: '올해의 영화와 노래', note: '이번 녹음의 중심이에요. 이유는 비워도 되니 무엇만이라도 적어 주세요.', qs: [
     { no: '4-1', title: '올해의 영화', fields: [{ key: 'b_movie', label: '', ph: '영화 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'movie' }, { key: 'b_movie_why', label: W, type: 'area', why: true }] },
