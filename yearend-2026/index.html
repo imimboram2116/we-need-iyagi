@@ -33,6 +33,11 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .q-title{font-weight:500;line-height:25.6px}
 .f{margin-top:8px}
 .f.why{margin-top:32px}
+.ref-desc{margin:4px 0 10px;font-size:14px;color:var(--sub);line-height:1.4}
+table.ref{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;margin-bottom:28px}
+table.ref th,table.ref td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.ref th{background:#f7f3ee;font-weight:600}
+table.ref td:first-child{white-space:nowrap}
 #login .f{margin-top:0}
 .f label{display:block;font-size:14px;line-height:1.4;color:var(--sub);margin-bottom:4px}
 .scene{--w:min(100vw,680px);position:relative;z-index:0;width:var(--w);margin-left:calc((100% - var(--w)) / 2);margin-bottom:-120px}
@@ -234,57 +239,27 @@ const STEPS = [
     { no: '17', title: '내년에는 그만하고 싶은 것', fields: [{ key: 'q16', label: '', type: 'area' }] },
     { no: '18', title: '내년의 나에게 하는 응원 한마디', fields: [{ key: 'q17', label: '', type: 'area' }] },
   ]},
-  // ---------- 부록: 노션 025 연말특집 기획안의 질문 ----------
-  { title: '부록 | 1년 전과 지금', note: '여기부터는 부록이에요.<br>쓸 수 있는 만큼만 적어 주세요.', qs: [
-    { no: '부록 1', title: '작년처럼 자기소개를 한다면?', fields: [
-      { key: 'a1_work', label: '올해 나를 흔든 작품', type: 'text' },
-      { key: 'a1_button', label: '나의 버튼', type: 'text' } ] },
-    { no: '부록 2', title: '2026년, 어떻게 보냈어요? 작년의 다짐은 지켜졌나요?', fields: [{ key: 'a2', label: '', type: 'area' }] },
-  ]},
-  { title: '부록 | 올해의 회차', qs: [
-    { no: '부록 3', title: '제일 기억에 남는 회차는? (참여자로서 또는 청취자로서)', fields: [
-      { key: 'a3', label: '', ph: '회차', type: 'text' },
-      { key: 'a3_why', label: W, type: 'area', why: true } ] },
-  ]},
-  { title: '부록 | 올해의 드라마와 예능', qs: [
-    { no: '부록 4', title: '올해의 드라마', fields: [
-      { key: 'a4', label: '', ph: '가장 인상 깊었던, 재밌게 본 드라마', type: 'text', ac: 'ott' },
-      { key: 'a4_why', label: '한 줄 이유', type: 'area', why: true } ] },
-    { no: '부록 5', title: '올해의 예능 (및 콘텐츠)', fields: [
-      { key: 'a5', label: '', ph: 'TV 예능, 유튜브, 팟캐스트, 음악까지', type: 'text' },
-      { key: 'a5_why', label: '한 줄 이유', type: 'area', why: true } ] },
-  ]},
-  { title: '부록 | 올해의 영화와 소설', qs: [
-    { no: '부록 6', title: '올해의 영화', fields: [
-      { key: 'a6', label: '', ph: '올해 개봉작이 아니어도 돼요', type: 'text', ac: 'movie' },
-      { key: 'a6_why', label: '한 줄 이유', type: 'area', why: true } ] },
-    { no: '부록 7', title: '올해의 소설', fields: [
-      { key: 'a7', label: '', ph: '올해의 소설, 올해의 소설 모임까지', type: 'text', ac: 'book' },
-      { key: 'a7_why', label: '한 줄 이유', type: 'area', why: true } ] },
-  ]},
-  { title: '부록 | 올해의 책과 여행', qs: [
-    { no: '부록 8', title: '올해의 책', fields: [
-      { key: 'a8', label: '', ph: '소설 말고 모든 책', type: 'text', ac: 'book' },
-      { key: 'a8_why', label: '한 줄 이유', type: 'area', why: true } ] },
-    { no: '부록 9', title: '올해의 여행', fields: [
-      { key: 'a9', label: '', ph: '올해 다녀온 곳 중 하나', type: 'text' },
-      { key: 'a9_why', label: '그곳에서 있었던 이야기 같은 순간', type: 'area', why: true } ] },
-  ]},
-  { title: '부록 | 올해의 음식과 인물', qs: [
-    { no: '부록 10', title: '올해의 음식', fields: [
-      { key: 'a10', label: '', ph: '올해의 한 끼, 빠진 음식, 맛집, 작품 속 음식도 좋아요', type: 'text' },
-      { key: 'a10_why', label: '한 줄 이유', type: 'area', why: true } ] },
-    { no: '부록 11', title: '올해의 인물', fields: [
-      { key: 'a11', label: '', ph: '올해 나에게 가장 영향을 준 인물', type: 'text' },
-      { key: 'a11_why', label: '한 줄 이유', type: 'area', why: true } ] },
-  ]},
-  { title: '부록 | 2026 마무리와 2027', qs: [
-    { no: '부록 12', title: '돌아보니 2026년은 어떤 한 해였나요?', fields: [{ key: 'a12', label: '', type: 'area' }] },
-    { no: '부록 13', title: '2027년 준비', fields: [
-      { key: 'a13_kw', label: '2027년의 키워드', type: 'text' },
-      { key: 'a13_do', label: '2027년에 꼭 하고 싶은 것', type: 'area' },
-      { key: 'a13_wish', label: '2027년 바람', type: 'area' } ] },
-  ]},
+  // ---------- 부록: 노션 025 연말특집 기획안의 작년 답 (읽기만) ----------
+  { title: '부록 | 작년의 우리', note: '작년 연말결산에서 우리가 한 답이에요.<br>답을 쓸 때 참고해 주세요.', ref: [
+    { title: '자기소개', desc: '작년 연말결산에 답했던 것을 바탕으로 자기소개', head: ['멤버', '작년: 나를 흔든 작품', '작년: 나의 버튼'], rows: [
+      ['선미', '해리포터', '결핍 많은 인물'], ['태경', '러브레터', '엄마'], ['보람', '구의 증명', '질문이 남는 작품'],
+      ['세영', '갈매기의 꿈', '성장 서사'], ['혜진', '떡볶이 동네 이야기', '현실에 발붙인 이야기'] ] },
+    { title: '2026 간략히 돌아보기', desc: '어떻게 보냈나? 작년의 다짐 지켜졌나?', head: ['멤버', '1년 전에 한 말', '올해 질문'], rows: [
+      ['보람', '"매월 하나씩 안 해본 일을 해보자" / "죽이 되든 밥이 되든, 한 1년은 해봐야하지 않겠어요?"', '진짜 1년 했나요? 올해 처음 해본 일 중 최고는? 40대 첫해의 기록은 남았나요?'],
+      ['태경', '"솔직히 팟캐스트가 하고 싶은 건 아닙니다" / "까먹는 병에 걸려서 기록이 필요하다"', '팟캐 대신 기록한 것? 올해 어떻게 보내고 있나?'],
+      ['혜진', '"세상 사람들이 우리 재밌는 거 좀 알아줬으면" / "진짜 소설 안 쓰실 거예요? 같이 쓰자~앙"', '알아준 사람이 생겼나요? 소설 쓰기는 진척이 있나요?'],
+      ['선미', '"5년차 됐으면 뭐라도 해야된다"', '올해 어떻게 보내고 있나?'],
+      ['세영', '"이 재미를 우리끼리만 아는 게 너무 아까웠어요. 더 확장하고 싶었습니다"', '1년 동안 확장이 됐나요? 모임에 끌어들인 사람으로서의 소회는?'] ] },
+    { title: '올해의 드라마', desc: '올해 가장 인상깊었던, 재밌게 봤던 드라마', head: ['멤버', '작년 픽'], rows: [
+      ['선미', '폭싹 속았수다'], ['태경', '폭싹 속았수다, 은중과 상연, 키스는 괜히 해서'], ['보람', '폭싹 속았수다, 은중과 상연'],
+      ['세영', '폭싹 속았수다'], ['혜진', '폭싹 속았수다, 은중과 상연'] ] },
+    { title: '올해의 예능 (및 콘텐츠)', desc: 'TV 예능, 유튜브, 팟캐스트, 음악까지 다 됩니다. 올해 가장 많이 돌려본 것은?', head: ['멤버', '작년 픽'], rows: [
+      ['선미', '핑계고 시상식 편'], ['태경', '유튜브 삐루빼로'], ['보람', '이찬혁 2집'], ['세영', '-'], ['혜진', '지구오락실 외 다수, 올해의 예능인 이광수'] ] },
+    { title: '올해의 영화', desc: '올해 개봉작 아니여도 됨. 올해 내가 본 영화', head: ['멤버', '작년 픽'], rows: [
+      ['선미', '세계의 주인'], ['태경', '-'], ['보람', '아바타'], ['세영', '원 배틀 애프터 어나더'], ['혜진', '세계의 주인, 서브스턴스'] ] },
+    { title: '올해의 소설', desc: '올해의 소설, 올해의 소설 모임까지', head: ['멤버', '작년 픽'], rows: [
+      ['선미', '안녕이라 그랬어, 봄밤의 모든 것, 혼모노'], ['태경', '-'], ['보람', '혼모노'], ['세영', '-'], ['혜진', '안녕이라 그랬어'] ] },
+  ], qs: [] },
 ];
 
 const FIELDS = [];
@@ -413,13 +388,19 @@ function fieldHtml(f) {
   return `<div class="f${f.why ? ' why' : ''}" data-f="${f.key}">${f.label ? `<label for="${id}">${f.label}</label>` : ''}${input}` +
     (f.nudge ? '<div class="nudge">한 단어라도 적어 주세요</div>' : '') + '</div>';
 }
+// 부록: 참고용 표 (입력 칸 없음)
+function refHtml(items) {
+  return items.map(t => `<div class="q"><div class="q-title">${esc(t.title)}</div><p class="ref-desc">${esc(t.desc)}</p>` +
+    `<table class="ref"><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>` +
+    t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') + '</table></div>').join('');
+}
 function buildForm() {
   $('form').innerHTML = STEPS.map((s, i) => `
     <div class="stepbox hidden" data-step="${i}">
       <div class="eyebrow">이야기가 필요해</div>
       <h2>${s.title}</h2>
       ${s.note ? `<p class="lead">${s.note}</p>` : '<div style="height:16px"></div>'}
-      <div class="card">${s.qs.map(q => `<div class="q"><div class="q-title">${q.no}. ${q.title}</div>${q.fields.map(fieldHtml).join('')}</div>`).join('')}</div>
+      <div class="card">${s.ref ? refHtml(s.ref) : s.qs.map(q => `<div class="q"><div class="q-title">${q.no}. ${q.title}</div>${q.fields.map(fieldHtml).join('')}</div>`).join('')}</div>
       ${sceneHtml(ILLUST['step' + i]) || `<img class="illust hidden" data-illust="step${i}" alt="">`}
     </div>`).join('');
   setIllust();
