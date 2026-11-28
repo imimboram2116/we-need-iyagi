@@ -52,8 +52,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--primary-soft);bo
 .err:empty{margin:0}
 .top{position:sticky;top:0;z-index:5;background:var(--topbg,rgba(255,255,253,.85));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top-in{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.steps{display:flex;gap:4px;flex:1;min-width:0;padding:6px 0}
-.steps button{flex:0 1 19px;min-width:8px;height:19px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0}
+.steps{display:flex;gap:3px;flex:1;min-width:0;padding:6px 0}
+.steps button{flex:0 1 19px;min-width:4px;height:19px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0}
 .steps button.done{background-color:var(--primary-done)}
 .steps button.on{background-color:var(--primary)}
 .status{font-size:.8rem;color:var(--sub);white-space:nowrap;width:6.5em;text-align:right;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
@@ -158,8 +158,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxd3U-zIoXR4BhS9PPKho56
 // 한 장짜리 그림은 경로만, 카드 뒤에 겹치는 장면은 { bg, height, overlap, layers } 로 적는다.
 //   overlap: 카드 아래쪽과 겹치는 높이(gap 이면 카드 아래로 띄우는 거리), layers: 장면 안 위치(left, top, w, h)와 그림 자르기(imgTop, imgH)
 const ILLUST = {
-  login: { gap: 107, height: 239, layers: [
-    { src: 'img/start.png', left: 58, top: 0, w: 279, h: 239, imgTop: '0.11%', imgH: '142.8%' },
+  login: { gap: 31, height: 239, layers: [
+    { src: 'img/start.png', left: 55, top: 0, w: 279, h: 239, imgTop: '0.11%', imgH: '142.8%' },
   ] },
   step0: { bg: '#fef5e9', height: 644, overlap: 447, layers: [
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
@@ -233,6 +233,57 @@ const STEPS = [
     { no: '16', title: '내년의 키워드 하나', fields: [{ key: 'q15', label: '', type: 'text' }] },
     { no: '17', title: '내년에는 그만하고 싶은 것', fields: [{ key: 'q16', label: '', type: 'area' }] },
     { no: '18', title: '내년의 나에게 하는 응원 한마디', fields: [{ key: 'q17', label: '', type: 'area' }] },
+  ]},
+  // ---------- 부록: 노션 025 연말특집 기획안의 질문 ----------
+  { title: '부록 | 1년 전과 지금', note: '여기부터는 부록이에요.<br>쓸 수 있는 만큼만 적어 주세요.', qs: [
+    { no: '부록 1', title: '작년처럼 자기소개를 한다면?', fields: [
+      { key: 'a1_work', label: '올해 나를 흔든 작품', type: 'text' },
+      { key: 'a1_button', label: '나의 버튼', type: 'text' } ] },
+    { no: '부록 2', title: '2026년, 어떻게 보냈어요? 작년의 다짐은 지켜졌나요?', fields: [{ key: 'a2', label: '', type: 'area' }] },
+  ]},
+  { title: '부록 | 올해의 회차', qs: [
+    { no: '부록 3', title: '제일 기억에 남는 회차는? (참여자로서 또는 청취자로서)', fields: [
+      { key: 'a3', label: '', ph: '회차', type: 'text' },
+      { key: 'a3_why', label: W, type: 'area', why: true } ] },
+  ]},
+  { title: '부록 | 올해의 드라마와 예능', qs: [
+    { no: '부록 4', title: '올해의 드라마', fields: [
+      { key: 'a4', label: '', ph: '가장 인상 깊었던, 재밌게 본 드라마', type: 'text', ac: 'ott' },
+      { key: 'a4_why', label: '한 줄 이유', type: 'area', why: true } ] },
+    { no: '부록 5', title: '올해의 예능 (및 콘텐츠)', fields: [
+      { key: 'a5', label: '', ph: 'TV 예능, 유튜브, 팟캐스트, 음악까지', type: 'text' },
+      { key: 'a5_why', label: '한 줄 이유', type: 'area', why: true } ] },
+  ]},
+  { title: '부록 | 올해의 영화와 소설', qs: [
+    { no: '부록 6', title: '올해의 영화', fields: [
+      { key: 'a6', label: '', ph: '올해 개봉작이 아니어도 돼요', type: 'text', ac: 'movie' },
+      { key: 'a6_why', label: '한 줄 이유', type: 'area', why: true } ] },
+    { no: '부록 7', title: '올해의 소설', fields: [
+      { key: 'a7', label: '', ph: '올해의 소설, 올해의 소설 모임까지', type: 'text', ac: 'book' },
+      { key: 'a7_why', label: '한 줄 이유', type: 'area', why: true } ] },
+  ]},
+  { title: '부록 | 올해의 책과 여행', qs: [
+    { no: '부록 8', title: '올해의 책', fields: [
+      { key: 'a8', label: '', ph: '소설 말고 모든 책', type: 'text', ac: 'book' },
+      { key: 'a8_why', label: '한 줄 이유', type: 'area', why: true } ] },
+    { no: '부록 9', title: '올해의 여행', fields: [
+      { key: 'a9', label: '', ph: '올해 다녀온 곳 중 하나', type: 'text' },
+      { key: 'a9_why', label: '그곳에서 있었던 이야기 같은 순간', type: 'area', why: true } ] },
+  ]},
+  { title: '부록 | 올해의 음식과 인물', qs: [
+    { no: '부록 10', title: '올해의 음식', fields: [
+      { key: 'a10', label: '', ph: '올해의 한 끼, 빠진 음식, 맛집, 작품 속 음식도 좋아요', type: 'text' },
+      { key: 'a10_why', label: '한 줄 이유', type: 'area', why: true } ] },
+    { no: '부록 11', title: '올해의 인물', fields: [
+      { key: 'a11', label: '', ph: '올해 나에게 가장 영향을 준 인물', type: 'text' },
+      { key: 'a11_why', label: '한 줄 이유', type: 'area', why: true } ] },
+  ]},
+  { title: '부록 | 2026 마무리와 2027', qs: [
+    { no: '부록 12', title: '돌아보니 2026년은 어떤 한 해였나요?', fields: [{ key: 'a12', label: '', type: 'area' }] },
+    { no: '부록 13', title: '2027년 준비', fields: [
+      { key: 'a13_kw', label: '2027년의 키워드', type: 'text' },
+      { key: 'a13_do', label: '2027년에 꼭 하고 싶은 것', type: 'area' },
+      { key: 'a13_wish', label: '2027년 바람', type: 'area' } ] },
   ]},
 ];
 
