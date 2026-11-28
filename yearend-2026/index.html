@@ -26,22 +26,20 @@ h1,h2{font-size:28px;margin:4px 0 0}
 #login .illust{margin-bottom:-120px}
 .card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
 .stepbox .card{padding:16px;min-height:423px}
-/* 피그마(Section 1)에 맞춘 화면별 상자 높이 */
-.stepbox[data-step="0"] .card{min-height:496px}
-.stepbox[data-step="1"] .card,.stepbox[data-step="2"] .card,.stepbox[data-step="3"] .card{min-height:0}
-.stepbox[data-step="4"] .card{min-height:393px}
-.stepbox[data-step="3"] .scene{z-index:2;pointer-events:none}  /* 드라마: 그림이 상자 아래쪽을 덮는다 (피그마와 같게) */
 /* 화면별 제목 색 */
 .stepbox[data-step="0"] h2{color:#f03832}.stepbox[data-step="1"] h2{color:#fef8d6}.stepbox[data-step="2"] h2{color:#ad5604}.stepbox[data-step="3"] h2{color:#fdfdfd}.stepbox[data-step="4"] h2{color:#4ebdfc}.stepbox[data-step="5"] h2{color:#fdfeed}
 .stepbox[data-step="5"] .eyebrow{color:#fd9191}
-.stepbox[data-step="0"] .lead{min-height:40px}
-/* 한 화면(약 390×654)에 그림까지 보이게 줄인 배치: 책, 영화 */
-.stepbox[data-step="1"] .lead,.stepbox[data-step="2"] .lead{margin-bottom:16px}
-.stepbox[data-step="1"] .card,.stepbox[data-step="2"] .card{padding:14px 16px}
-.stepbox[data-step="1"] .f,.stepbox[data-step="2"] .f{margin-top:6px}
-.stepbox[data-step="1"] .f.why,.stepbox[data-step="2"] .f.why{margin-top:14px}
-.stepbox[data-step="1"] input,.stepbox[data-step="2"] input{padding-top:6px;padding-bottom:6px}
-.stepbox[data-step="1"] textarea,.stepbox[data-step="2"] textarea{min-height:56px;height:56px}
+/* 한 화면(약 390×654)에 그림까지 보이게 줄인 배치: 그림이 있는 1~6번째 질문 화면 */
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .lead{margin-bottom:16px}
+.stepbox .eyebrow,.stepbox h2,.stepbox .lead{position:relative;z-index:1}  /* 배경 그림이 제목을 덮지 않게 */
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .card{min-height:0;padding:14px 16px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .q{margin-bottom:18px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .q:last-child{margin-bottom:0}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .f{margin-top:6px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .f.why{margin-top:14px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) input,.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) select{padding-top:6px;padding-bottom:6px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) select{height:39px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) textarea{min-height:56px;height:56px}
 ::placeholder{color:#a39890}
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
@@ -192,11 +190,11 @@ const ILLUST = {
     { src: 'img/step1-char.jpg?v=2', left: 69, top: 0, w: 258, h: 233, cover: true } ] },  // 올해 본 책: 단색 배경 + 가운데 그림
   step2: { bg: '#fed66d', overlap: -8, height: 388, layers: [
     { src: 'img/step2-char.jpg', left: 16, top: 0, w: 373, h: 388, cover: true } ] },  // 올해 본 영화: 노란 배경 + 그림
-  step3: { bg: '#9ae0fe', overlap: 23.4, height: 330, layers: [
+  step3: { bg: '#9ae0fe', overlap: -8, height: 311, layers: [
     { src: 'img/step3-char.jpg', left: -172, top: 0, w: 576, h: 311, imgTop: '0%', imgH: '103.37%' } ] },  // 올해 본 드라마: 하늘색 배경 + 그림
-  step4: { bg: '#fdf7e7', gap: 35, height: 265, layers: [
+  step4: { bg: '#fdf7e7', overlap: -8, height: 240, layers: [
     { src: 'img/step4-char.jpg', left: 49, top: 0, w: 269, h: 240, cover: true } ] },  // 올해의 노래: 크림색 배경 + 그림
-  step5: { bg: '#204079', top: '#fffffd', gap: 94, height: 232, layers: [
+  step5: { bg: '#204079', top: '#fffffd', overlap: -8, height: 232, layers: [
     { src: 'img/step5-char.jpg', left: 0, top: 0, w: 357, h: 232, cover: true } ] },  // 올해의 콘텐츠: 남색 배경 + 그림, 상단 바는 흰색
   step6: '', step7: '', step8: '', step9: '',
   review: '', done: '',
