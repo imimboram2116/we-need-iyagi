@@ -183,11 +183,10 @@ const W = '이유는요?';
 const STEPS = [
   { title: '2026년 돌아보기', note: '올해를 한 단어와 한 달로 떠올려 봐요.<br>이유는 짧게 적어도 괜찮아요.', qs: [
     { no: '1', title: '올해를 한 단어로 줄이면?', fields: [
-      { key: 'q1', label: '', type: 'text' },
-      { key: 'q1_why', label: '조금 더 설명해 주세요', type: 'area', why: true } ] },
+      { key: 'q1', label: '', type: 'text' } ] },
     { no: '2', title: '가장 인상에 남는 달?', fields: [
       { key: 'q2_month', label: '', type: 'month' },
-      { key: 'q2_why', label: '무슨 일이 있었어요?', type: 'area', why: true } ] },
+      { key: 'q1_why', label: '조금 더 설명해 주세요', type: 'area', why: true } ] },
   ]},
   { title: '올해 본 책', note: '올해 읽은 책 중에 3권을 골라 주세요.<br>제목을 치면 책 목록이 떠요.', qs: [
     { no: '3', title: '올해 본 책 3권', fields: [
