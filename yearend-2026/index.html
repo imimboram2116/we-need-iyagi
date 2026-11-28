@@ -26,7 +26,8 @@ h1,h2{font-size:28px;margin:4px 0 0}
 #login .illust{margin-bottom:-120px}
 .card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
 .stepbox .card{padding:16px;min-height:496px}
-.stepbox[data-step="1"] .card,.stepbox[data-step="2"] .card{min-height:0}
+.stepbox[data-step="1"] .card,.stepbox[data-step="2"] .card,.stepbox[data-step="3"] .card{min-height:0}
+.stepbox[data-step="4"] .card{min-height:393px}
 ::placeholder{color:#a39890}
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
@@ -177,7 +178,11 @@ const ILLUST = {
     { src: 'img/step1-char.jpg', left: 69, top: 0, w: 258, h: 234, imgTop: '0%', imgH: '126.92%' } ] },  // 올해 본 책: 단색 배경 + 가운데 그림
   step2: { bg: '#fed66d', gap: 94, height: 234, layers: [
     { src: 'img/step2-char.jpg', left: 16, top: 0, w: 373, h: 234, imgTop: '0%', imgH: '165.81%' } ] },  // 올해 본 영화: 노란 배경 + 그림
-  step3: '', step4: '', step5: '', step6: '', step7: '', step8: '', step9: '',
+  step3: { bg: '#9ae0fe', gap: 55, height: 253, layers: [
+    { src: 'img/step3-char.jpg', left: -59, top: 0, w: 449, h: 253, cover: true } ] },  // 올해 본 드라마: 하늘색 배경 + 그림
+  step4: { bg: '#fdf7e7', overlap: -10, height: 290, layers: [
+    { src: 'img/step4-char.jpg', left: 0, top: 0, w: 355, h: 290, cover: true } ] },  // 올해의 노래: 크림색 배경 + 그림
+  step5: '', step6: '', step7: '', step8: '', step9: '',
   review: '', done: '',
 };
 
@@ -212,52 +217,52 @@ const STEPS = [
       { key: 'b_ott_why', label: '1위일 수 밖에 없는 이유가 있나요?', type: 'area', why: true } ] },
   ]},
   { title: '올해의 노래', note: '올해 가장 많이 들은 노래 한 곡이요.<br>제목을 치면 노래 목록이 떠요.', qs: [
-    { no: '4-3', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'song' }, { key: 'b_song_why', label: W, type: 'area', why: true }] },
+    { no: '6', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'song' }, { key: 'b_song_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '올해의 콘텐츠', qs: [
-    { no: '4-4', title: '올해의 유튜브', fields: [{ key: 'b_youtube', label: '', ph: '채널이나 영상 이름', type: 'text', nudge: true }, { key: 'b_youtube_why', label: W, type: 'area', why: true }] },
-    { no: '4-5', title: '올해의 지상파 예능', fields: [{ key: 'b_variety', label: '', ph: '예능 이름 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'ott' }, { key: 'b_variety_why', label: W, type: 'area', why: true }] },
+    { no: '7', title: '올해의 유튜브', fields: [{ key: 'b_youtube', label: '', ph: '채널이나 영상 이름', type: 'text', nudge: true }, { key: 'b_youtube_why', label: W, type: 'area', why: true }] },
+    { no: '8', title: '올해의 지상파 예능', fields: [{ key: 'b_variety', label: '', ph: '예능 이름 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'ott' }, { key: 'b_variety_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '올해의 한 마디', qs: [
-    { no: '4-6', title: '올해의 한 마디 (명문장)', fields: [{ key: 'b_quote', label: '', ph: '문장, 누가 한 말인지도요', type: 'area', nudge: true }, { key: 'b_quote_why', label: W, type: 'area', why: true }] },
+    { no: '9', title: '올해의 한 마디 (명문장)', fields: [{ key: 'b_quote', label: '', ph: '문장, 누가 한 말인지도요', type: 'area', nudge: true }, { key: 'b_quote_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '올해의 디저트와 요리', qs: [
-    { no: '4-7', title: '올해의 디저트', fields: [{ key: 'b_dessert', label: '', ph: '무엇을, 어디서', type: 'text', nudge: true }, { key: 'b_dessert_why', label: W, type: 'area', why: true }] },
-    { no: '4-8', title: '올해의 요리', fields: [{ key: 'b_dish', label: '', type: 'text', nudge: true }, { key: 'b_dish_why', label: W, type: 'area', why: true }] },
+    { no: '10', title: '올해의 디저트', fields: [{ key: 'b_dessert', label: '', ph: '무엇을, 어디서', type: 'text', nudge: true }, { key: 'b_dessert_why', label: W, type: 'area', why: true }] },
+    { no: '11', title: '올해의 요리', fields: [{ key: 'b_dish', label: '', type: 'text', nudge: true }, { key: 'b_dish_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '올해의 기억과 발견', qs: [
-    { no: '4-9', title: '올해의 기억', fields: [{ key: 'b_memory', label: '', type: 'text', nudge: true }, { key: 'b_memory_why', label: W, type: 'area', why: true }] },
-    { no: '4-10', title: '올해의 발견', fields: [{ key: 'b_find', label: '', type: 'text', nudge: true }, { key: 'b_find_why', label: W, type: 'area', why: true }] },
+    { no: '12', title: '올해의 기억', fields: [{ key: 'b_memory', label: '', type: 'text', nudge: true }, { key: 'b_memory_why', label: W, type: 'area', why: true }] },
+    { no: '13', title: '올해의 발견', fields: [{ key: 'b_find', label: '', type: 'text', nudge: true }, { key: 'b_find_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '얻은 것과 잃은 것', qs: [
-    { no: '5', title: '올해 얻은 것', fields: [{ key: 'q4', label: '', type: 'area' }] },
-    { no: '6', title: '올해 잃은 것', fields: [{ key: 'q5', label: '', type: 'area' }] },
-    { no: '7', title: '올해 새로 시작한 것, 그만둔 것', fields: [
+    { no: '14', title: '올해 얻은 것', fields: [{ key: 'q4', label: '', type: 'area' }] },
+    { no: '15', title: '올해 잃은 것', fields: [{ key: 'q5', label: '', type: 'area' }] },
+    { no: '16', title: '올해 새로 시작한 것, 그만둔 것', fields: [
       { key: 'q6_start', label: '새로 시작한 것', type: 'area' },
       { key: 'q6_stop', label: '그만둔 것', type: 'area' } ] },
   ]},
   { title: '사람', qs: [
-    { no: '8', title: '올해 고마웠지만 고맙다고 말하지 못한 사람', fields: [{ key: 'q7', label: '', type: 'area' }] },
-    { no: '9', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', type: 'area' }] },
+    { no: '17', title: '올해 고마웠지만 고맙다고 말하지 못한 사람', fields: [{ key: 'q7', label: '', type: 'area' }] },
+    { no: '18', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', type: 'area' }] },
   ]},
   { title: '나', qs: [
-    { no: '10', title: '올해 가장 나다웠던 순간', fields: [{ key: 'q9', label: '', type: 'area' }] },
-    { no: '11', title: '올해 바뀐 생각 하나', fields: [{ key: 'q10', label: '', type: 'area' }] },
-    { no: '12', title: '올해의 나에게 점수를 준다면 몇 점, 그 이유는?', fields: [
+    { no: '19', title: '올해 가장 나다웠던 순간', fields: [{ key: 'q9', label: '', type: 'area' }] },
+    { no: '20', title: '올해 바뀐 생각 하나', fields: [{ key: 'q10', label: '', type: 'area' }] },
+    { no: '21', title: '올해의 나에게 점수를 준다면 몇 점, 그 이유는?', fields: [
       { key: 'q11_score', label: '점수 (100점 만점)', type: 'number' },
       { key: 'q11_why', label: '이유', type: 'area' } ] },
   ]},
   { title: '이야기가 필요해', qs: [
-    { no: '13', title: '올해 우리가 다룬 작품 중 가장 기억에 남는 회차와 그 이유', fields: [
+    { no: '22', title: '올해 우리가 다룬 작품 중 가장 기억에 남는 회차와 그 이유', fields: [
       { key: 'q12', label: '회차', type: 'text' },
       { key: 'q12_why', label: '이유', type: 'area' } ] },
-    { no: '14', title: '올해 녹음하면서 가장 기억에 남는 장면', fields: [{ key: 'q13', label: '', type: 'area' }] },
-    { no: '15', title: '내년에 같이 다뤄 보고 싶은 작품', fields: [{ key: 'q14', label: '', type: 'area' }] },
+    { no: '23', title: '올해 녹음하면서 가장 기억에 남는 장면', fields: [{ key: 'q13', label: '', type: 'area' }] },
+    { no: '24', title: '내년에 같이 다뤄 보고 싶은 작품', fields: [{ key: 'q14', label: '', type: 'area' }] },
   ]},
   { title: '내년', qs: [
-    { no: '16', title: '내년의 키워드 하나', fields: [{ key: 'q15', label: '', type: 'text' }] },
-    { no: '17', title: '내년에는 그만하고 싶은 것', fields: [{ key: 'q16', label: '', type: 'area' }] },
-    { no: '18', title: '내년의 나에게 하는 응원 한마디', fields: [{ key: 'q17', label: '', type: 'area' }] },
+    { no: '25', title: '내년의 키워드 하나', fields: [{ key: 'q15', label: '', type: 'text' }] },
+    { no: '26', title: '내년에는 그만하고 싶은 것', fields: [{ key: 'q16', label: '', type: 'area' }] },
+    { no: '27', title: '내년의 나에게 하는 응원 한마디', fields: [{ key: 'q17', label: '', type: 'area' }] },
   ]},
   // ---------- 부록: 노션 025 연말특집 기획안의 작년 답 (읽기만) ----------
   { title: '부록 | 작년의 우리', note: '작년 연말결산에서 우리가 한 답이에요.<br>답을 쓸 때 참고해 주세요.', ref: [
