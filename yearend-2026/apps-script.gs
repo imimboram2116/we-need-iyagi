@@ -41,6 +41,20 @@ function search_(kind, q) {
     items = (r.data || []).map(function (x) {
       return { title: x.title, sub: x.artist.name, value: x.title + ' (' + x.artist.name + ')' };
     });
+  } else if (kind === 'book') {
+    // 네이버 책 검색. 스크립트 속성에 NAVER_ID, NAVER_SECRET 을 넣는다.
+    const props = PropertiesService.getScriptProperties();
+    const id = props.getProperty('NAVER_ID'), secret = props.getProperty('NAVER_SECRET');
+    if (!id || !secret) return { ok: true, items: [] };
+    const r = JSON.parse(UrlFetchApp.fetch('https://openapi.naver.com/v1/search/book.json?display=10&query=' + encodeURIComponent(q), {
+      headers: { 'X-Naver-Client-Id': id, 'X-Naver-Client-Secret': secret },
+    }).getContentText());
+    const strip = function (s) { return String(s || '').replace(/<[^>]+>/g, '').trim(); };
+    items = (r.items || []).map(function (x) {
+      const t = strip(x.title);
+      const a = strip(x.author).replace(/\^/g, ', ');
+      return { title: t, sub: [a, (x.pubdate || '').slice(0, 4)].filter(String).join(' '), value: t + (a ? ' (' + a + ')' : ''), img: x.image || '' };
+    });
   } else if (kind === 'movie' || kind === 'ott') {
     const key = PropertiesService.getScriptProperties().getProperty('TMDB_KEY');
     if (!key) return { ok: true, items: [] };

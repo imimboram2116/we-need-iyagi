@@ -76,6 +76,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--primary-soft);bo
 .ac button:hover,.ac button:focus{background:#f1f9f3}
 .ac small{color:var(--sub);margin-left:6px}
 .ac .msg{padding:9px 12px;color:var(--sub);font-size:.85rem}
+.ac button.withimg{display:flex;align-items:center;gap:10px}
+.ac button img{width:28px;height:40px;object-fit:cover;border-radius:3px;flex:none;background:#eee}
+.acwrap .cover{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:26px;height:37px;object-fit:cover;border-radius:3px}
+.acwrap input.has-cover{padding-left:44px}
 select{appearance:none;-webkit-appearance:none;height:43px;font-size:14px;line-height:19.6px;padding:0 40px 0 16px;background:#fffdf9 url("img/chevron.svg") no-repeat right 18px center;cursor:pointer}
 select:invalid{color:var(--sub)}
 </style>
@@ -175,51 +179,58 @@ const STEPS = [
       { key: 'q2_month', label: '', type: 'month' },
       { key: 'q2_why', label: W, type: 'area', why: true } ] },
   ]},
+  { title: '올해 본 책', note: '올해 읽은 책 중에 3권을 골라 주세요.', qs: [
+    { no: '3', title: '올해 본 책 3권', fields: [
+      { key: 'b_book1', label: '', ph: '첫 번째 책 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'book' },
+      { key: 'b_book2', label: '', ph: '두 번째 책', type: 'text', nudge: true, ac: 'book' },
+      { key: 'b_book3', label: '', ph: '세 번째 책', type: 'text', nudge: true, ac: 'book' },
+      { key: 'b_book_why', label: W, type: 'area', why: true } ] },
+  ]},
   { title: '올해의 영화와 노래', note: '이번 녹음의 중심이에요. 이유는 비워도 되니 무엇만이라도 적어 주세요.', qs: [
-    { no: '3-1', title: '올해의 영화', fields: [{ key: 'b_movie', label: '', ph: '영화 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'movie' }, { key: 'b_movie_why', label: W, type: 'area', why: true }] },
-    { no: '3-2', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'song' }, { key: 'b_song_why', label: W, type: 'area', why: true }] },
+    { no: '4-1', title: '올해의 영화', fields: [{ key: 'b_movie', label: '', ph: '영화 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'movie' }, { key: 'b_movie_why', label: W, type: 'area', why: true }] },
+    { no: '4-2', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'song' }, { key: 'b_song_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '올해의 콘텐츠와 한 마디', qs: [
-    { no: '3-3', title: '올해의 콘텐츠 (OTT)', fields: [{ key: 'b_ott', label: '', ph: '작품 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'ott' }, { key: 'b_ott_why', label: W, type: 'area', why: true }] },
-    { no: '3-4', title: '올해의 한 마디 (명문장)', fields: [{ key: 'b_quote', label: '', ph: '문장, 누가 한 말인지도요', type: 'area', nudge: true }, { key: 'b_quote_why', label: W, type: 'area', why: true }] },
+    { no: '4-3', title: '올해의 콘텐츠 (OTT)', fields: [{ key: 'b_ott', label: '', ph: '작품 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'ott' }, { key: 'b_ott_why', label: W, type: 'area', why: true }] },
+    { no: '4-4', title: '올해의 한 마디 (명문장)', fields: [{ key: 'b_quote', label: '', ph: '문장, 누가 한 말인지도요', type: 'area', nudge: true }, { key: 'b_quote_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '올해의 디저트와 요리', qs: [
-    { no: '3-5', title: '올해의 디저트', fields: [{ key: 'b_dessert', label: '', ph: '무엇을, 어디서', type: 'text', nudge: true }, { key: 'b_dessert_why', label: W, type: 'area', why: true }] },
-    { no: '3-6', title: '올해의 요리', fields: [{ key: 'b_dish', label: '', type: 'text', nudge: true }, { key: 'b_dish_why', label: W, type: 'area', why: true }] },
+    { no: '4-5', title: '올해의 디저트', fields: [{ key: 'b_dessert', label: '', ph: '무엇을, 어디서', type: 'text', nudge: true }, { key: 'b_dessert_why', label: W, type: 'area', why: true }] },
+    { no: '4-6', title: '올해의 요리', fields: [{ key: 'b_dish', label: '', type: 'text', nudge: true }, { key: 'b_dish_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '올해의 기억과 발견', qs: [
-    { no: '3-7', title: '올해의 기억', fields: [{ key: 'b_memory', label: '', type: 'text', nudge: true }, { key: 'b_memory_why', label: W, type: 'area', why: true }] },
-    { no: '3-8', title: '올해의 발견', fields: [{ key: 'b_find', label: '', type: 'text', nudge: true }, { key: 'b_find_why', label: W, type: 'area', why: true }] },
+    { no: '4-7', title: '올해의 기억', fields: [{ key: 'b_memory', label: '', type: 'text', nudge: true }, { key: 'b_memory_why', label: W, type: 'area', why: true }] },
+    { no: '4-8', title: '올해의 발견', fields: [{ key: 'b_find', label: '', type: 'text', nudge: true }, { key: 'b_find_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '얻은 것과 잃은 것', qs: [
-    { no: '4', title: '올해 얻은 것', fields: [{ key: 'q4', label: '', type: 'area' }] },
-    { no: '5', title: '올해 잃은 것', fields: [{ key: 'q5', label: '', type: 'area' }] },
-    { no: '6', title: '올해 새로 시작한 것, 그만둔 것', fields: [
+    { no: '5', title: '올해 얻은 것', fields: [{ key: 'q4', label: '', type: 'area' }] },
+    { no: '6', title: '올해 잃은 것', fields: [{ key: 'q5', label: '', type: 'area' }] },
+    { no: '7', title: '올해 새로 시작한 것, 그만둔 것', fields: [
       { key: 'q6_start', label: '새로 시작한 것', type: 'area' },
       { key: 'q6_stop', label: '그만둔 것', type: 'area' } ] },
   ]},
   { title: '사람', qs: [
-    { no: '7', title: '올해 고마웠지만 고맙다고 말하지 못한 사람', fields: [{ key: 'q7', label: '', type: 'area' }] },
-    { no: '8', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', type: 'area' }] },
+    { no: '8', title: '올해 고마웠지만 고맙다고 말하지 못한 사람', fields: [{ key: 'q7', label: '', type: 'area' }] },
+    { no: '9', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', type: 'area' }] },
   ]},
   { title: '나', qs: [
-    { no: '9', title: '올해 가장 나다웠던 순간', fields: [{ key: 'q9', label: '', type: 'area' }] },
-    { no: '10', title: '올해 바뀐 생각 하나', fields: [{ key: 'q10', label: '', type: 'area' }] },
-    { no: '11', title: '올해의 나에게 점수를 준다면 몇 점, 그 이유는?', fields: [
+    { no: '10', title: '올해 가장 나다웠던 순간', fields: [{ key: 'q9', label: '', type: 'area' }] },
+    { no: '11', title: '올해 바뀐 생각 하나', fields: [{ key: 'q10', label: '', type: 'area' }] },
+    { no: '12', title: '올해의 나에게 점수를 준다면 몇 점, 그 이유는?', fields: [
       { key: 'q11_score', label: '점수 (100점 만점)', type: 'number' },
       { key: 'q11_why', label: '이유', type: 'area' } ] },
   ]},
   { title: '이야기가 필요해', qs: [
-    { no: '12', title: '올해 우리가 다룬 작품 중 가장 기억에 남는 회차와 그 이유', fields: [
+    { no: '13', title: '올해 우리가 다룬 작품 중 가장 기억에 남는 회차와 그 이유', fields: [
       { key: 'q12', label: '회차', type: 'text' },
       { key: 'q12_why', label: '이유', type: 'area' } ] },
-    { no: '13', title: '올해 녹음하면서 가장 기억에 남는 장면', fields: [{ key: 'q13', label: '', type: 'area' }] },
-    { no: '14', title: '내년에 같이 다뤄 보고 싶은 작품', fields: [{ key: 'q14', label: '', type: 'area' }] },
+    { no: '14', title: '올해 녹음하면서 가장 기억에 남는 장면', fields: [{ key: 'q13', label: '', type: 'area' }] },
+    { no: '15', title: '내년에 같이 다뤄 보고 싶은 작품', fields: [{ key: 'q14', label: '', type: 'area' }] },
   ]},
   { title: '내년', qs: [
-    { no: '15', title: '내년의 키워드 하나', fields: [{ key: 'q15', label: '', type: 'text' }] },
-    { no: '16', title: '내년에는 그만하고 싶은 것', fields: [{ key: 'q16', label: '', type: 'area' }] },
-    { no: '17', title: '내년의 나에게 하는 응원 한마디', fields: [{ key: 'q17', label: '', type: 'area' }] },
+    { no: '16', title: '내년의 키워드 하나', fields: [{ key: 'q15', label: '', type: 'text' }] },
+    { no: '17', title: '내년에는 그만하고 싶은 것', fields: [{ key: 'q16', label: '', type: 'area' }] },
+    { no: '18', title: '내년의 나에게 하는 응원 한마디', fields: [{ key: 'q17', label: '', type: 'area' }] },
   ]},
 ];
 
@@ -335,7 +346,10 @@ function fieldHtml(f) {
       Array.from({ length: 12 }, (_, i) => `<option${data[f.key] === (i + 1) + '월' ? ' selected' : ''}>${i + 1}월</option>`).join('') + '</select>';
   }
   else if (f.type === 'number') input = `<input type="number" min="0" max="100" inputmode="numeric" id="${id}" data-key="${f.key}" value="${v}">`;
-  else if (f.ac) input = `<div class="acwrap"><input type="text" id="${id}" data-key="${f.key}" data-ac="${f.ac}" value="${v}" autocomplete="off"${ph}><div class="ac hidden"></div></div>`;
+  else if (f.ac) {
+    const img = data[f.key + '_img'];
+    input = `<div class="acwrap">${img ? `<img class="cover" src="${esc(img)}" alt="">` : ''}<input type="text" id="${id}" data-key="${f.key}" data-ac="${f.ac}" value="${v}" autocomplete="off"${img ? ' class="has-cover"' : ''}${ph}><div class="ac hidden"></div></div>`;
+  }
   else input = `<input type="text" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
   return `<div class="f${f.why ? ' why' : ''}" data-f="${f.key}">${f.label ? `<label for="${id}">${f.label}</label>` : ''}${input}` +
     (f.nudge ? '<div class="nudge">한 단어라도 적어 주세요</div>' : '') + '</div>';
@@ -413,8 +427,19 @@ function setupAc(el) {
   let seq = 0, t;
   const hide = () => box.classList.add('hidden');
   const show = html => { box.innerHTML = html; box.classList.remove('hidden'); };
+  // 책 표지: 목록에서 고르면 보이고, 직접 고쳐 쓰면 없앤다
+  const setCover = src => {
+    let img = el.parentNode.querySelector('.cover');
+    if (src) {
+      if (!img) { img = document.createElement('img'); img.className = 'cover'; img.alt = ''; el.parentNode.prepend(img); }
+      img.src = src;
+    } else if (img) img.remove();
+    el.classList.toggle('has-cover', !!src);
+    data[el.dataset.key + '_img'] = src || '';
+  };
   el.addEventListener('input', () => {
     clearTimeout(t);
+    if (el.parentNode.querySelector('.cover')) setCover('');
     const q = el.value.trim();
     if (!q) return hide();
     t = setTimeout(async () => {
@@ -424,10 +449,12 @@ function setupAc(el) {
         const out = await api('search', { kind: el.dataset.ac, q });
         if (my !== seq) return;
         if (!out.items.length) return show('<div class="msg">목록에 없어요. 그대로 적어 주세요.</div>');
-        show(out.items.map((x, i) => `<button type="button" data-i="${i}">${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</button>`).join(''));
+        show(out.items.map((x, i) => `<button type="button" data-i="${i}"${x.img ? ' class="withimg"' : ''}>${x.img ? `<img src="${esc(x.img)}" alt="">` : ''}<span>${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span></button>`).join(''));
         box.querySelectorAll('button').forEach(b => b.addEventListener('mousedown', e => {
           e.preventDefault();
-          el.value = out.items[+b.dataset.i].value;
+          const it = out.items[+b.dataset.i];
+          el.value = it.value;
+          if (it.img) setCover(it.img);
           el.dispatchEvent(new Event('change'));
           seq++; hide();
         }));
