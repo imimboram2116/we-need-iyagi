@@ -65,7 +65,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--primary-soft);bo
 .sum dd{margin:2px 0 0;white-space:pre-wrap}
 .sum dd.none{color:#b8aaa3}
 .hidden{display:none !important}
-.hintp{margin:0;padding:8px 0 15px;font-size:14px;line-height:1.4;color:var(--sub)}
+.hintp{margin:0;padding:16px 0 15px;font-size:14px;line-height:1.4;color:var(--sub)}
 .badge{display:inline-block;font-size:.8rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}
 .okmsg{color:var(--ok);font-weight:600}
 .acwrap{position:relative}
@@ -103,7 +103,7 @@ select:invalid{color:var(--sub)}
       <button class="btn" id="startBtn" type="button">시작하기</button>
       <div class="err" id="loginErr"></div>
     </div>
-    <img class="illust hidden" data-illust="login" alt="">
+    <div id="loginScene"></div>
   </section>
 
   <!-- 질문 -->
@@ -150,9 +150,11 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxd3U-zIoXR4BhS9PPKho56
 // 화면별 일러스트. 파일을 img/ 에 넣고 경로만 적으면 그 화면 맨 아래에 붙는다.
 // step0 부터 질문 화면 순서대로(0이 첫 화면), review 는 제출 전 확인, done 은 제출 완료.
 // 한 장짜리 그림은 경로만, 카드 뒤에 겹치는 장면은 { bg, height, overlap, layers } 로 적는다.
-//   overlap: 카드 아래쪽과 겹치는 높이, layers: 장면 안에서의 위치(left, top, w, h)와 그림 자르기(imgTop)
+//   overlap: 카드 아래쪽과 겹치는 높이(gap 이면 카드 아래로 띄우는 거리), layers: 장면 안 위치(left, top, w, h)와 그림 자르기(imgTop, imgH)
 const ILLUST = {
-  login: 'img/start.png',
+  login: { gap: 31, height: 299, layers: [
+    { src: 'img/start.png', left: 20, top: 0, w: 349, h: 299, imgTop: '0.11%', imgH: '142.8%' },
+  ] },
   step0: { bg: '#fef5e9', height: 461, overlap: 190, layers: [
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 461, imgTop: '-17.74%' },
     { src: 'img/step0-char.png', left: 89, top: 162, w: 212, h: 282, cover: true },
@@ -274,11 +276,13 @@ function sceneHtml(sc) {
   if (!sc || typeof sc !== 'object') return '';
   // 시안(폭 390px) 기준 숫자를 화면 폭에 비례해 늘리고 줄인다
   const k = n => `calc(var(--w) * ${n} / 390)`;
-  return `<div class="scene" style="height:${k(sc.height)};margin-top:calc(-1 * ${k(sc.overlap)} - 16px)">` + sc.layers.map(l =>
+  const mt = sc.gap != null ? k(sc.gap) : `calc(-1 * ${k(sc.overlap)} - 16px)`;
+  return `<div class="scene" style="height:${k(sc.height)};margin-top:${mt}">` + sc.layers.map(l =>
     `<div class="layer" style="left:${k(l.left)};top:${k(l.top)};width:${k(l.w)};height:${k(l.h)}">` +
-    `<img src="${l.src}" alt="" style="${l.cover ? 'height:100%;object-fit:cover;top:0' : 'top:' + (l.imgTop || 0)}"></div>`).join('') + '</div>';
+    `<img src="${l.src}" alt="" style="${l.cover ? 'height:100%;object-fit:cover;top:0' : 'top:' + (l.imgTop || 0) + (l.imgH ? ';height:' + l.imgH : '')}"></div>`).join('') + '</div>';
 }
 function setIllust() {
+  if (!$('loginScene').innerHTML) $('loginScene').innerHTML = sceneHtml(ILLUST.login);
   document.querySelectorAll('[data-illust]').forEach(img => {
     const src = ILLUST[img.dataset.illust];
     if (typeof src === 'string' && src) { img.src = src; img.classList.remove('hidden'); }
