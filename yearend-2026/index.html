@@ -117,6 +117,9 @@ select:invalid{color:var(--sub)}
     <div id="loginScene"></div>
   </section>
 
+  <!-- 부록만 따로 보기 (주소 끝에 #lastyear) -->
+  <section id="lastyearView" class="hidden"></section>
+
   <!-- 질문 -->
   <section id="form" class="hidden"></section>
 
@@ -551,6 +554,18 @@ function showDone(at) {
   window.scrollTo(0, 0);
 }
 $('editBtn').onclick = () => go(0);
+
+// ---------- 부록만 따로 보기: 주소 끝에 #lastyear 를 붙이면 로그인 없이 부록 표만 보여 준다 ----------
+function showLastYear() {
+  const s = STEPS.find(x => x.ref);
+  $('lastyearView').innerHTML = `<div class="eyebrow">이야기가 필요해</div><h2>${s.title}</h2>` +
+    `<p class="lead">${s.note}</p><div class="card">${refHtml(s.ref)}</div>`;
+  ['login', 'form', 'review', 'done'].forEach(id => $(id).classList.add('hidden'));
+  $('lastyearView').classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+if (location.hash === '#lastyear') showLastYear();
+window.addEventListener('hashchange', () => { if (location.hash === '#lastyear') showLastYear(); });
 </script>
 </body>
 </html>
