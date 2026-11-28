@@ -162,7 +162,6 @@ const ILLUST = {
   ] },
   step0: { bg: '#fef5e9', height: 644, overlap: 447, layers: [
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
-    { color: '#fdf7ef', left: 104, top: 478, w: 182, h: 14 },  // 그림 아래쪽 글씨 덮개(그림 바탕색)
     { src: 'img/step0-char.png', left: 98, top: 416, w: 164, h: 218, cover: true },
   ] },
   step1: { bg: '#a9c64c url(img/step1-bg.jpg) center top / 100% auto repeat-y' },  // 올해 본 책: 종이 질감 배경만
@@ -172,7 +171,7 @@ const ILLUST = {
 
 const W = '이유는요?';
 const STEPS = [
-  { title: '2026년 돌아보기', qs: [
+  { title: '2026년 돌아보기', note: '올해를 한 단어와 한 달로 떠올려 봐요.<br>이유는 짧게 적어도 괜찮아요.', qs: [
     { no: '1', title: '올해를 한 단어로 줄이면?', fields: [
       { key: 'q1', label: '', type: 'text' },
       { key: 'q1_why', label: W, type: 'area', why: true } ] },
@@ -180,7 +179,7 @@ const STEPS = [
       { key: 'q2_month', label: '', type: 'month' },
       { key: 'q2_why', label: W, type: 'area', why: true } ] },
   ]},
-  { title: '올해 본 책', note: '올해 읽은 책 중에 3권을 골라 주세요.', qs: [
+  { title: '올해 본 책', note: '올해 읽은 책 중에 3권을 골라 주세요.<br>제목을 치면 책 목록이 떠요.', qs: [
     { no: '3', title: '올해 본 책 3권', fields: [
       { key: 'b_book1', label: '', ph: '첫 번째 책 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'book' },
       { key: 'b_book2', label: '', ph: '두 번째 책', type: 'text', nudge: true, ac: 'book' },
