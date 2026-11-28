@@ -17,7 +17,7 @@ PW=$(security find-generic-password -s we-need-iyagi-admin -w 2>/dev/null) || {
   exit 1
 }
 
-EXCLUDES=(--exclude '.git' --exclude 'sync.sh' --exclude '_config.yml' --exclude 'index.md' --exclude 'index.html' --exclude 'docs.md' --exclude '.staticrypt.json' --exclude 'webapp-prd.md' --exclude 'stitch-brief.md' --exclude '_src' --exclude 'ep')
+EXCLUDES=(--exclude '.git' --exclude 'sync.sh' --exclude '_config.yml' --exclude '/index.md' --exclude '/index.html' --exclude 'docs.md' --exclude '.staticrypt.json' --exclude 'webapp-prd.md' --exclude 'stitch-brief.md' --exclude '_src' --exclude 'ep')
 for n in "${PRIVATE[@]}"; do EXCLUDES+=(--exclude "/$n.md" --exclude "/$n.html"); done
 rsync -a --delete "${EXCLUDES[@]}" "$SRC/" "$DST/"
 
