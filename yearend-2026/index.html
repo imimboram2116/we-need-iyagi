@@ -35,6 +35,13 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .stepbox[data-step="0"] h2{color:#f03832}.stepbox[data-step="1"] h2{color:#fef8d6}.stepbox[data-step="2"] h2{color:#ad5604}.stepbox[data-step="3"] h2{color:#fdfdfd}.stepbox[data-step="4"] h2{color:#4ebdfc}.stepbox[data-step="5"] h2{color:#fdfeed}
 .stepbox[data-step="5"] .eyebrow{color:#fd9191}
 .stepbox[data-step="0"] .lead{min-height:40px}
+/* 한 화면(약 390×654)에 그림까지 보이게 줄인 배치: 책, 영화 */
+.stepbox[data-step="1"] .lead,.stepbox[data-step="2"] .lead{margin-bottom:16px}
+.stepbox[data-step="1"] .card,.stepbox[data-step="2"] .card{padding:14px 16px}
+.stepbox[data-step="1"] .f,.stepbox[data-step="2"] .f{margin-top:6px}
+.stepbox[data-step="1"] .f.why,.stepbox[data-step="2"] .f.why{margin-top:14px}
+.stepbox[data-step="1"] input,.stepbox[data-step="2"] input{padding-top:6px;padding-bottom:6px}
+.stepbox[data-step="1"] textarea,.stepbox[data-step="2"] textarea{min-height:56px;height:56px}
 ::placeholder{color:#a39890}
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
@@ -181,10 +188,10 @@ const ILLUST = {
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
     { src: 'img/step0-char.png', left: 98, top: 416, w: 164, h: 218, cover: true },
   ] },
-  step1: { bg: '#b0c951', gap: 93, height: 234, layers: [
+  step1: { bg: '#b0c951', overlap: -8, height: 233, layers: [
     { src: 'img/step1-char.jpg?v=2', left: 69, top: 0, w: 258, h: 233, cover: true } ] },  // 올해 본 책: 단색 배경 + 가운데 그림
-  step2: { bg: '#fed66d', gap: 94, height: 234, layers: [
-    { src: 'img/step2-char.jpg', left: 16, top: 0, w: 373, h: 234, imgTop: '0%', imgH: '165.81%' } ] },  // 올해 본 영화: 노란 배경 + 그림
+  step2: { bg: '#fed66d', overlap: -8, height: 388, layers: [
+    { src: 'img/step2-char.jpg', left: 16, top: 0, w: 373, h: 388, cover: true } ] },  // 올해 본 영화: 노란 배경 + 그림
   step3: { bg: '#9ae0fe', overlap: 23.4, height: 330, layers: [
     { src: 'img/step3-char.jpg', left: -172, top: 0, w: 576, h: 311, imgTop: '0%', imgH: '103.37%' } ] },  // 올해 본 드라마: 하늘색 배경 + 그림
   step4: { bg: '#fdf7e7', gap: 35, height: 265, layers: [
