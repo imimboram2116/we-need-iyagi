@@ -156,9 +156,10 @@ const ILLUST = {
   login: { gap: 31, height: 299, layers: [
     { src: 'img/start.png', left: 20, top: 0, w: 349, h: 299, imgTop: '0.11%', imgH: '142.8%' },
   ] },
-  step0: { bg: '#fef5e9', height: 461, overlap: 190, layers: [
-    { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 461, imgTop: '-17.74%' },
-    { src: 'img/step0-char.png', left: 89, top: 162, w: 212, h: 282, cover: true },
+  step0: { bg: '#fef5e9', height: 644, overlap: 447, layers: [
+    { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
+    { color: '#fdf6ee', left: 105, top: 482, w: 181, h: 15 },
+    { src: 'img/step0-char.png', left: 98, top: 416, w: 164, h: 218, cover: true },
   ] },
   step1: '', step2: '', step3: '', step4: '', step5: '', step6: '', step7: '', step8: '', step9: '',
   review: '', done: '',
@@ -279,8 +280,8 @@ function sceneHtml(sc) {
   const k = n => `calc(var(--w) * ${n} / 390)`;
   const mt = sc.gap != null ? k(sc.gap) : `calc(-1 * ${k(sc.overlap)} - 16px)`;
   return `<div class="scene" style="height:${k(sc.height)};margin-top:${mt}">` + sc.layers.map(l =>
-    `<div class="layer" style="left:${k(l.left)};top:${k(l.top)};width:${k(l.w)};height:${k(l.h)}">` +
-    `<img src="${l.src}" alt="" style="${l.cover ? 'height:100%;object-fit:cover;top:0' : 'top:' + (l.imgTop || 0) + (l.imgH ? ';height:' + l.imgH : '')}"></div>`).join('') + '</div>';
+    `<div class="layer" style="left:${k(l.left)};top:${k(l.top)};width:${k(l.w)};height:${k(l.h)}${l.color ? ';background:' + l.color : ''}">` + (l.color ? '</div>' :
+    `<img src="${l.src}" alt="" style="${l.cover ? 'height:100%;object-fit:cover;top:0' : 'top:' + (l.imgTop || 0) + (l.imgH ? ';height:' + l.imgH : '')}"></div>`)).join('') + '</div>';
 }
 function setIllust() {
   if (!$('loginScene').innerHTML) $('loginScene').innerHTML = sceneHtml(ILLUST.login);
