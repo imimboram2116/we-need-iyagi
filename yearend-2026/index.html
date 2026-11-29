@@ -55,7 +55,9 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .stars span{flex:1;color:#a39890;font-size:14px}
 .stars button{position:relative;width:41.8px;height:45px;padding:0;margin:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .stars svg{width:36px;height:36px;flex:none;fill:none;stroke:#e6e8cf;stroke-width:1.2;stroke-linejoin:round}
-.stars i{position:absolute;left:2.9px;top:4.5px;height:36px;overflow:hidden;pointer-events:none}  /* 채운 별: 폭만큼만 보여서 반 별도 된다 */
+.stars b{position:relative;display:block;width:36px;height:36px}
+.stars b svg{display:block}
+.stars i{position:absolute;left:0;top:0;height:36px;overflow:hidden;pointer-events:none}  /* 채운 별: 폭만큼만 보여서 반 별도 된다 */
 .stars i svg{fill:#fee335;stroke:#f0c800}
 .stepbox .f.more{margin-top:8px}
 .stepbox .addmore{display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;margin-top:15px;padding:0 15px 0 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:#a39890;font:inherit;font-size:14px;text-align:left;cursor:pointer}
@@ -490,7 +492,7 @@ function fieldHtml(f) {
     const cur = +data[f.key] || 0;
     const star = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>';
     input = `<div class="stars"><span>${cur ? '별점 ' + cur + '점' : '별점'}</span><input type="hidden" id="${id}" data-key="${f.key}" value="${cur || ''}">` +
-      [1, 2, 3, 4, 5].map(n => `<button type="button" aria-label="${n}점" onclick="setStars(this, ${n}, event)">${star}<i style="width:${Math.max(0, Math.min(1, cur - n + 1)) * 100}%">${star}</i></button>`).join('') + '</div>';
+      [1, 2, 3, 4, 5].map(n => `<button type="button" aria-label="${n}점" onclick="setStars(this, ${n}, event)"><b>${star}<i style="width:${Math.max(0, Math.min(1, cur - n + 1)) * 100}%">${star}</i></b></button>`).join('') + '</div>';
   }
   else if (f.type === 'number') input = `<input type="number" min="0" max="100" inputmode="numeric" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
   else if (f.ac) {
@@ -608,7 +610,7 @@ function fitScene() {
   const full = scene.offsetHeight;
   const top = scene.getBoundingClientRect().top + document.body.scrollTop;
   const cardEnd = box.querySelector('.card').getBoundingClientRect().bottom + document.body.scrollTop + $('bottombar').offsetHeight;
-  const limit = Math.max(screenH(), cardEnd);
+  const limit = Infinity;  // 그림은 자르지 않는다 (2026-11-29 람보님 요청)
   scene.style.height = Math.min(full, limit - top) + 'px';
   // 화면이 짧으면 그림은 Figma 위치·크기 그대로 두고 화면 아래 끝에서 잘라낸다
   scene.querySelectorAll('.layer').forEach(l => {
