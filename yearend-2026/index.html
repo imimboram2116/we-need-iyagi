@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>2026 연말결산 미리 답하기</title>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
@@ -12,7 +12,7 @@
 }
 @font-face{font-family:"BR B";src:url("fonts/BR-B.otf") format("opentype");font-display:swap}
 *{box-sizing:border-box}
-html{overflow-y:scroll}
+html{overflow-y:scroll;overscroll-behavior-y:none;touch-action:pan-x pan-y}  /* 확대 막기, 끝에서 튕기며 더 보이는 것 막기 */
 body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;font-size:16px;line-height:1.6}
 .wrap{max-width:680px;margin:0 auto;padding:24px 16px 120px}
 h1,h2{font-family:"BR B","Pretendard Variable",sans-serif;font-weight:400;color:var(--primary);line-height:1.25}
@@ -54,6 +54,7 @@ table.ref td:first-child{white-space:nowrap}
 #login .f{margin-top:0}
 .f label{display:block;font-size:14px;line-height:1.4;color:var(--sub);margin-bottom:4px}
 .scene{--w:min(100vw,680px);position:relative;z-index:0;width:var(--w);margin-left:calc((100% - var(--w)) / 2);margin-bottom:-120px}
+.scene{overflow:hidden}
 .scene .layer{position:absolute;overflow:hidden}
 .scene .layer img{position:absolute;left:0;width:100%;display:block}
 input[type=text],input[type=password],input[type=number],select,textarea{
@@ -431,7 +432,7 @@ function fieldHtml(f) {
   }
   else input = `<input type="text" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
   return `<div class="f${f.why ? ' why' : ''}" data-f="${f.key}">${f.label ? `<label for="${id}">${f.label}</label>` : ''}${input}` +
-    (f.nudge ? '<div class="nudge">한 단어라도 적어 주세요</div>' : '') + '</div>';
+    '</div>';
 }
 // 부록: 참고용 표 (입력 칸 없음)
 function refHtml(items) {
@@ -490,7 +491,22 @@ function go(i) {
   const sc = ILLUST['step' + i];
   setBg(sc && sc.bg, sc && sc.top);
   window.scrollTo(0, 0);
+  fitScene();
 }
+// 그림은 화면 아래 끝에서 자른다 (끌어올려도 그림이 더 안 보이게). 카드는 하단 버튼에 안 가리게 늘 끝까지 보인다.
+function fitScene() {
+  const box = $('form').querySelector('.stepbox:not(.hidden)');
+  const scene = box && !$('form').classList.contains('hidden') && box.querySelector('.scene');
+  if (!scene) return;
+  scene.style.height = scene.dataset.h || scene.style.height;
+  scene.dataset.h = scene.style.height;
+  const full = scene.offsetHeight;
+  const top = scene.getBoundingClientRect().top + window.scrollY;
+  const cardEnd = box.querySelector('.card').getBoundingClientRect().bottom + window.scrollY + $('bottombar').offsetHeight;
+  scene.style.height = Math.min(full, Math.max(window.innerHeight, cardEnd) - top) + 'px';
+}
+window.addEventListener('resize', fitScene);
+document.addEventListener('gesturestart', e => e.preventDefault());  // iOS 두 손가락 확대 막기
 $('prevBtn').onclick = () => step === 0 ? backToStart() : go(step - 1);
 // 첫 질문에서 [이전]을 누르면 시작 화면으로
 function backToStart() {
