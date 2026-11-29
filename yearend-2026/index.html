@@ -233,79 +233,79 @@ const ILLUST = {
 
 const W = '이유는요?';
 const STEPS = [
-  { eyebrow: '{name}님의 2026년 요약', title: '2026년 요약', note: '몸 풀기로 올해를 간단하게 돌아 보세요', qs: [
+  { eyebrow: '{name}님의', title: '2026년 요약', note: '몸 풀기로 올해를 간단하게 돌아 보세요', qs: [
     { no: '1', title: '올해를 한 단어로 줄이면?', fields: [
       { key: 'q1', label: '', type: 'text' } ] },
     { no: '2', title: '가장 인상에 남는 달?', fields: [
       { key: 'q2_month', label: '', type: 'month' },
       { key: 'q1_why', label: '조금 더 설명해 주세요', type: 'area', why: true } ] },
   ]},
-  { eyebrow: '{name}님의 2026년 책', title: '책책책 책을 읽읍시다', note: '읽었던 책 중에 가장 좋았던 건 뭐였어요?', qs: [
+  { eyebrow: '{name}님의', title: '책책책 책을 읽읍시다', note: '읽었던 책 중에 가장 좋았던 건 뭐였어요?', qs: [
     { no: '3', title: '올해 본 책 3권', fields: [
       { key: 'b_book1', label: '', ph: '1위', type: 'text', nudge: true, ac: 'book' },
       { key: 'b_book2', label: '', ph: '2위', type: 'text', nudge: true, ac: 'book' },
       { key: 'b_book3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'book' },
       { key: 'b_book_why', label: '1위일 수 밖에 없는 이유가 있나요?', type: 'area', why: true } ] },
   ]},
-  { eyebrow: '{name}님의 2026년 영화', title: '재밌게 본 영화가 있다면', note: '추천하고 싶은 영화가 있나요?', qs: [
+  { eyebrow: '{name}님의', title: '재밌게 본 영화가 있다면', note: '추천하고 싶은 영화가 있나요?', qs: [
     { no: '4', title: '올해 본 영화 3편', fields: [
       { key: 'b_movie', label: '', ph: '1위', type: 'text', nudge: true, ac: 'movie' },
       { key: 'b_movie2', label: '', ph: '2위', type: 'text', nudge: true, ac: 'movie' },
       { key: 'b_movie3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'movie' },
       { key: 'b_movie_why', label: '1위일 수 밖에 없는 이유가 있나요?', type: 'area', why: true } ] },
   ]},
-  { eyebrow: '{name}님의 2026년 드라마', title: '마음에 담아 둔 드라마', note: '재밌게 봤던 드라마가 있나요?', qs: [
+  { eyebrow: '{name}님의', title: '마음에 담아 둔 드라마', note: '재밌게 봤던 드라마가 있나요?', qs: [
     { no: '5', title: '올해 본 드라마 3편', fields: [
       { key: 'b_ott', label: '', ph: '1위', type: 'text', nudge: true, ac: 'ott' },
       { key: 'b_ott2', label: '', ph: '2위', type: 'text', nudge: true, ac: 'ott' },
       { key: 'b_ott3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'ott' },
       { key: 'b_ott_why', label: '1위일 수 밖에 없는 이유가 있나요?', type: 'area', why: true } ] },
   ]},
-  { eyebrow: '{name}님의 2026년 음악', title: '즐겨 들었던 노래들', note: '올해 가장 많이 들은 노래를 알려 주세요', qs: [
+  { eyebrow: '{name}님의', title: '즐겨 들었던 노래들', note: '올해 가장 많이 들은 노래를 알려 주세요', qs: [
     { no: '6', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'song' }] },
     { no: '7', title: '올해의 가수', fields: [{ key: 'b_singer', label: '', ph: '가수 이름', type: 'text', nudge: true }] },
   ]},
-  { eyebrow: '{name}님의 2026년 깔깔이', title: '웃게 해 준 콘텐츠', note: '배꼽 잡고 웃었던 것들을 적어 주세요', qs: [
+  { eyebrow: '{name}님의', title: '웃게 해 준 콘텐츠', note: '배꼽 잡고 웃었던 것들을 적어 주세요', qs: [
     { no: '8', title: '올해의 유튜브 채널', fields: [{ key: 'b_youtube', label: '', ph: '채널이나 영상 이름', type: 'text', nudge: true }] },
     { no: '9', title: '올해의 예능', fields: [{ key: 'b_variety', label: '', ph: '예능 이름 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'ott' }] },
     { no: '10', title: '올해의 유명인', fields: [{ key: 'b_celeb', label: '', ph: '이름', type: 'text', nudge: true }] },
   ]},
-  { eyebrow: '{name}님의 2026년 음식', title: '올해의 음식', note: '올해 맛있게 먹은 걸 떠올려 보세요', qs: [
+  { eyebrow: '{name}님의', title: '올해의 음식', note: '올해 맛있게 먹은 걸 떠올려 보세요', qs: [
     { no: '11', title: '가장 맛있었던 음식', fields: [{ key: 'b_food_best', label: '', type: 'text', nudge: true }] },
     { no: '12', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', type: 'text', nudge: true }] },
     { no: '13', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', type: 'text', nudge: true }] },
   ]},
-  { eyebrow: '{name}님의 2026년 공간', title: '올해의 공간', note: '올해 가장 기억에 남는 곳은 어디였어요?', qs: [
+  { eyebrow: '{name}님의', title: '올해의 공간', note: '올해 가장 기억에 남는 곳은 어디였어요?', qs: [
     { no: '14', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '장소 이름', type: 'text', nudge: true }] },
     { no: '15', title: '올해의 여행', fields: [{ key: 'b_trip', label: '', ph: '어디로', type: 'text', nudge: true }, { key: 'b_trip_why', label: '언제 누구와 함께 갔나요?', type: 'area', why: true }] },
   ]},
-  { eyebrow: '{name}님의 2026년 한 마디', title: '올해의 한 마디', note: '마음에 남은 문장을 적어 주세요', qs: [
+  { eyebrow: '{name}님의', title: '올해의 한 마디', note: '마음에 남은 문장을 적어 주세요', qs: [
     { no: '16', title: '올해의 한 마디 (명문장)', fields: [{ key: 'b_quote', label: '', ph: '문장, 누가 한 말인지도요', type: 'area', nudge: true }, { key: 'b_quote_why', label: W, type: 'area', why: true }] },
   ]},
-  { eyebrow: '{name}님의 2026년 도전', title: '올해의 도전', note: '새로 시작한 것과 그만둔 것을 적어 주세요', qs: [
+  { eyebrow: '{name}님의', title: '올해의 도전', note: '새로 시작한 것과 그만둔 것을 적어 주세요', qs: [
     { no: '17', title: '올해 새로 시작한 것', fields: [{ key: 'q6_start', label: '', type: 'area' }] },
     { no: '18', title: '올해 드디어 그만둔 것', fields: [{ key: 'q6_stop', label: '', type: 'area' }] },
   ]},
-  { eyebrow: '{name}님의 2026년 사람', title: '올해의 사람', note: '올해 내 곁에 있던 사람들을 떠올려 보세요', qs: [
+  { eyebrow: '{name}님의', title: '올해의 사람', note: '올해 내 곁에 있던 사람들을 떠올려 보세요', qs: [
     { no: '19', title: '올해 새로 알게 된 사람', fields: [{ key: 'q7_new', label: '', type: 'text' }] },
     { no: '20', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', type: 'text' }] },
     { no: '21', title: '올해 가장 고마웠던 사람', fields: [{ key: 'q7', label: '', type: 'text' }] },
   ]},
-  { eyebrow: '{name}님의 2026년 나', title: '나', note: '올해의 나를 돌아보는 시간이에요', qs: [
+  { eyebrow: '{name}님의', title: '나', note: '올해의 나를 돌아보는 시간이에요', qs: [
     { no: '22', title: '올해의 나에게 점수를 준다면 몇 점, 그 이유는?', fields: [
       { key: 'q11_score', label: '', ph: '점수 (100점 만점)', type: 'number' },
       { key: 'q11_why', label: '', ph: '이유', type: 'area' } ] },
   ]},
-  { eyebrow: '{name}님의 2026년 나', title: '나', note: '떠오르는 대로 편하게 적어 주세요', qs: [
+  { eyebrow: '{name}님의', title: '나', note: '떠오르는 대로 편하게 적어 주세요', qs: [
     { no: '23', title: '올해 나한테 가장 힘이 되었던 말은?', fields: [{ key: 'q_word', label: '', type: 'area' }] },
     { no: '24', title: '올해 내가 뒤바꾼 생각이 있다면?', fields: [{ key: 'q10', label: '', type: 'area' }] },
   ]},
-  { eyebrow: '{name}님의 2026년 팟캐스트', title: '이야기가 필요해', note: '녹음하며 좋았던 회차를 떠올려 보세요', qs: [
+  { eyebrow: '{name}님의', title: '이야기가 필요해', note: '녹음하며 좋았던 회차를 떠올려 보세요', qs: [
     { no: '25', title: '올해 우리가 다룬 작품 중 가장 기억에 남는 회차와 그 이유', fields: [
       { key: 'q12', label: '회차', type: 'text' },
       { key: 'q12_why', label: '이유', type: 'area' } ] },
   ]},
-  { eyebrow: '{name}님의 2027년', title: '내년', note: '내년의 나를 미리 응원해 주세요', qs: [
+  { eyebrow: '{name}님의', title: '내년', note: '내년의 나를 미리 응원해 주세요', qs: [
     { no: '26', title: '꼭 이루어졌으면 하는 목표 또는 꿈', fields: [{ key: 'q_goal', label: '', type: 'area' }] },
     { no: '27', title: '내년의 나에게 한 마디를 해준다면', fields: [{ key: 'q17', label: '', type: 'area' }] },
   ]},
