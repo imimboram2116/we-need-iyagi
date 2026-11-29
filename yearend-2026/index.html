@@ -50,7 +50,7 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .stepbox[data-step="8"] :is(h2,.eyebrow){color:#0397db}
 #login .lead{font-size:14px}
 /* 책: 별점, 한권 더, 건너뛰기 */
-.stepbox[data-step="1"] textarea{display:block}
+.stepbox:is([data-step="1"],[data-step="2"],[data-step="3"]) textarea{display:block}
 .stars{display:flex;align-items:center;height:45px;padding-left:13px}
 .stars span{flex:1;color:#a39890;font-size:14px}
 .stars button{position:relative;width:41.8px;height:45px;padding:0;margin:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -64,7 +64,7 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .addmore i{position:relative;width:18px;height:18px;border:1px solid #a39890;border-radius:50%}
 .addmore i::before,.addmore i::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:1px;background:#a39890;transform:translate(-50%,-50%)}
 .addmore i::after{transform:translate(-50%,-50%) rotate(90deg)}
-.skip{position:relative;z-index:2;display:block;margin:20px auto 0;padding:0 0 1px;border:0;border-bottom:1px solid #1c1c18;background:none;color:#1c1c18;font:inherit;font-size:14px;cursor:pointer}
+.skip{position:relative;z-index:0;display:block;margin:20px auto 0;padding:0 0 1px;border:0;border-bottom:1px solid #1c1c18;background:none;color:#1c1c18;font:inherit;font-size:14px;cursor:pointer}
 .score output{display:block;font-family:"BR B","Pretendard Variable",sans-serif;font-size:28px;line-height:35px;color:#6cb9db}
 .score input[type=range]{width:100%;height:28px;padding:0;margin:4px 0 0;accent-color:#6cb9db;background:none;border:0}
 /* 나: 점수는 상자 없이 큰 글씨로 */
@@ -225,9 +225,9 @@ const ILLUST = {
   ] },
   step1: { bg: '#b0c951', fixTop: 496, overlap: 0, height: 297, layers: [
     { src: 'img/step1-char-v3.jpg', left: 69, top: 0, w: 258, h: 297, cover: true } ] },  // 올해 본 책 (Page 8 조정본)
-  step2: { bg: '#fed66d', overlap: -60, height: 316, layers: [  // 카드와 20px 띄움 (띄우는 거리가 16px을 넘으면 카드 아래 여백과 겹쳐 16을 더 빼서 적는다)
+  step2: { bg: '#fed66d', fixTop: 509, overlap: 0, height: 316, layers: [  // 카드와 20px 띄움 (띄우는 거리가 16px을 넘으면 카드 아래 여백과 겹쳐 16을 더 빼서 적는다)
     { src: 'img/step2-char.jpg', left: 46, top: 0, w: 304, h: 316, cover: true } ] },  // 올해 본 영화 (Page 8 최신 줄)
-  step3: { bg: '#9ae0fe', overlap: 396, height: 643, layers: [
+  step3: { bg: '#9ae0fe', fixTop: 69, overlap: 0, height: 643, layers: [
     { src: 'img/step3-cloud.png', left: 291, top: 0, w: 99, h: 100, cover: true },
     { src: 'img/step3-char-v3.jpg', left: 7, top: 322, w: 387, h: 321, imgTop: '-2.804%', imgH: '102.804%' } ] },  // 그림 387×330 중 위 9px는 잘림  // 올해 본 드라마: 제목 옆 구름 + 아래 그림 (Page 8 조정본)
   step4: { bg: '#fdf7e7', overlap: -51, height: 214, layers: [
@@ -280,19 +280,23 @@ const STEPS = [
       { type: 'addmore', ph: '하나만 추천하기 아쉽다면 한권 더' } ] },
   ], skip: '읽은 책이 없어도 괜찮아요' },
   { eyebrow: '{name}님이', title: '재밌게 본 영화가 있다면', note: '꼭 올해 개봉한 작품이 아니어도 괜찮아요', qs: [
-    { no: '4', title: '가장 좋았던 영화는?', fields: [
-      { key: 'b_movie', label: '', ph: '1위', type: 'text', nudge: true, ac: 'movie' },
-      { key: 'b_movie2', label: '', ph: '2위', type: 'text', nudge: true, ac: 'movie' },
-      { key: 'b_movie3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'movie' },
-      { key: 'b_movie_why', label: '1위일 수 밖에 없는 이유가 있어요?', type: 'area', why: true } ] },
-  ]},
+    { no: '4', title: '가장 재밌게 본 영화', fields: [
+      { key: 'b_movie', label: '1위', ph: '영화 제목을 입력해요', type: 'text', nudge: true, ac: 'movie' },
+      { key: 'b_movie_rate', label: '별점', type: 'stars' },
+      { key: 'b_movie_why', label: '추천사', ph: '{name}님이 1위로 선정한 영화에 추천사를 써주세요', type: 'area' },
+      { key: 'b_movie2', label: '2위', ph: '영화 제목을 입력해요', type: 'text', ac: 'movie', more: true, opt: true },
+      { key: 'b_movie3', label: '3위', ph: '영화 제목을 입력해요', type: 'text', ac: 'movie', more: true, opt: true },
+      { type: 'addmore', ph: '하나만 추천하기 아쉽다면 한편 더' } ] },
+  ], skip: '본 영화가 없어도 괜찮아요' },
   { eyebrow: '{name}님의', title: '마음에 담아 둔 드라마', note: '연초에 봤던 것도 잘 떠올려 보세요', qs: [
-    { no: '5', title: '올해 본 드라마 3편', fields: [
-      { key: 'b_ott', label: '', ph: '1위', type: 'text', nudge: true, ac: 'ott' },
-      { key: 'b_ott2', label: '', ph: '2위', type: 'text', nudge: true, ac: 'ott' },
-      { key: 'b_ott3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'ott' },
-      { key: 'b_ott_why', label: '1위일 수 밖에 없는 이유가 있어요?', type: 'area', why: true } ] },
-  ]},
+    { no: '5', title: '가장 재밌게 본 드라마', fields: [
+      { key: 'b_ott', label: '1위', ph: '드라마 제목을 입력해요', type: 'text', nudge: true, ac: 'ott' },
+      { key: 'b_ott_rate', label: '별점', type: 'stars' },
+      { key: 'b_ott_why', label: '추천사', ph: '{name}님이 1위로 선정한 드라마에 추천사를 써주세요', type: 'area' },
+      { key: 'b_ott2', label: '2위', ph: '드라마 제목을 입력해요', type: 'text', ac: 'ott', more: true, opt: true },
+      { key: 'b_ott3', label: '3위', ph: '드라마 제목을 입력해요', type: 'text', ac: 'ott', more: true, opt: true },
+      { type: 'addmore', ph: '하나만 추천하기 아쉽다면 한편 더' } ] },
+  ], skip: '본 드라마가 없어도 괜찮아요' },
   { eyebrow: '{name}님이', title: '즐겨 들었던 멜로디', note: '걷거나 운전하면서 또는 자기 전에 마음을 달래준 노래가 있나요', qs: [
     { no: '6', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'song' }] },
     { no: '7', title: '올해의 가수', fields: [{ key: 'b_singer', label: '', ph: '가수 이름', type: 'text', nudge: true }] },
@@ -312,8 +316,8 @@ const STEPS = [
     { no: '15', title: '올해의 여행', fields: [{ key: 'b_trip', label: '', ph: '어디로', type: 'text', nudge: true }, { key: 'b_trip_why', label: '언제 누구와 함께 갔나요?', type: 'area', why: true }] },
   ]},
   { eyebrow: '{name}님의', title: '도전, 2026', note: '뭐든 큰 결심이 필요했을테니까 :)', qs: [
-    { no: '16', title: '올해 새로 시작한 것', fields: [{ key: 'q6_start', label: '', type: 'area' }] },
-    { no: '17', title: '올해 드디어 그만둔 것', fields: [{ key: 'q6_stop', label: '', type: 'area' }] },
+    { no: '16', title: '올해 새로 시작한 것', fields: [{ key: 'q6_start', label: '', ph: '또는 시작하고 싶었지만 하지 못했던 것을 적어도 좋아요', type: 'area' }] },
+    { no: '17', title: '올해 드디어 그만둔 것', fields: [{ key: 'q6_stop', label: '', ph: '아직 용기를 내지 못했어도 괜찮으니까, 그만두고 싶었던 것을 적어도 좋아요', type: 'area' }] },
   ]},
   { eyebrow: '{name}님의', title: '그 사람', note: '곁에 있던 소중한 사람들을 떠올려 보세요', qs: [
     { no: '18', title: '올해 새로 알게 된 사람', fields: [{ key: 'q7_new', label: '', type: 'text' }] },
@@ -605,10 +609,12 @@ function fitScene() {
   if (!scene) return;
   const sc = ILLUST['step' + box.dataset.step];
   if (sc && sc.fixTop != null) {  // 그림을 화면 위에서 정한 자리에 고정: 상자가 길어져도 그림은 안 밀리고 상자가 그림 위를 덮는다
-    scene.style.marginTop = '0px'; scene.style.top = '0px';  // 여백 겹침(margin collapse)을 피하려고 margin 대신 top으로 옮긴다
+    scene.style.marginTop = '0px';  // 카드 아래 16px 여백과 겹친(margin collapse) 자리에서 잰다
     const off = sc.fixTop - (scene.getBoundingClientRect().top + document.body.scrollTop);
-    scene.style.top = off + 'px';
-    scene.style.marginBottom = (off - 120) + 'px';  // 옮긴 만큼 아래 자리도 맞춰 페이지가 괜히 길어지지 않게
+    scene.style.marginTop = off + 'px';
+    // 앞 요소 여백과 겹치면(margin collapse) 어긋날 수 있어 한 번 더 재서 맞춘다
+    const miss = sc.fixTop - (scene.getBoundingClientRect().top + document.body.scrollTop);
+    if (miss) scene.style.marginTop = (off + miss) + 'px';
   }
   scene.style.height = scene.dataset.h || scene.style.height;
   scene.dataset.h = scene.style.height;
