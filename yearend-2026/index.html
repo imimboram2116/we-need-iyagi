@@ -25,7 +25,7 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .illust{display:block;width:calc(100% + 19px);max-width:377px;height:auto;margin:0}
 #login .card{margin-bottom:0}
 #login .illust{margin-bottom:-120px}
-.card{position:relative;z-index:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
 .stepbox .card{padding:16px;min-height:0;background:rgba(255,255,255,.86)}  /* 문답 상자: 배경색이 살짝 비치게 */
 /* 모든 질문 화면 같은 크기·간격 */
 .stepbox .lead{margin-bottom:16px}
@@ -81,7 +81,7 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .addmore i{position:relative;width:18px;height:18px;border:1px solid #a39890;border-radius:50%}
 .addmore i::before,.addmore i::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:1px;background:#a39890;transform:translate(-50%,-50%)}
 .addmore i::after{transform:translate(-50%,-50%) rotate(90deg)}
-.skip{position:relative;z-index:0;display:block;margin:20px auto 0;padding:0 0 1px;border:0;border-bottom:1px solid #1c1c18;background:none;color:#1c1c18;font:inherit;font-size:14px;cursor:pointer}
+.skip{position:relative;z-index:1;display:block;width:max-content;text-decoration:none;margin:20px auto 0;padding:0 0 1px;border:0;border-bottom:1px solid #1c1c18;background:none;color:#1c1c18;font:inherit;font-size:14px;cursor:pointer}
 .score output{display:block;font-family:"BR B","Pretendard Variable",sans-serif;font-size:28px;line-height:35px;color:#6cb9db}
 .score input[type=range]{width:100%;height:28px;padding:0;margin:4px 0 0;accent-color:#6cb9db;background:none;border:0}
 /* 나: 점수는 상자 없이 큰 글씨로 */
@@ -94,9 +94,8 @@ select:invalid{color:#a39890}
 .stepbox .eyebrow,#login .eyebrow{color:var(--primary)}  /* 제목 위 글씨는 제목 색과 같게 */
 #login .card{border:0;background:transparent}
 #login .hintp{font-size:12px}
-.stepbox .foot{position:relative;z-index:0;display:block;margin:-4px 0 0;padding:0 2px;font-size:12px;line-height:1.4;color:var(--sub)}
-.stepbox a.foot{text-decoration:underline}
-.stepbox[data-step="14"] .foot{color:#cfe8d6}  /* 진한 초록 배경: 설명글과 같은 색 */
+.stepbox .foot{position:relative;z-index:1;display:block;margin:-4px 0 0;padding:0 2px;font-size:12px;line-height:1.4;color:var(--sub)}
+.stepbox[data-step="14"] .skip{color:#cfe8d6;border-bottom-color:#cfe8d6}  /* 진한 초록 배경: 설명글과 같은 색 */
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
 .q-title{font-weight:500;line-height:25.6px}
@@ -575,7 +574,7 @@ function buildForm() {
       <h2>${esc(s.title.replace('{name}', me ? me.name : ''))}</h2>
       ${s.note ? `<p class="lead">${s.note}</p>` : '<div style="height:16px"></div>'}
       <div class="card">${s.ref ? refHtml(s.ref) : s.qs.map(q => `<div class="q"><div class="q-title">${q.no}. ${q.title}</div>${q.fields.map(fieldHtml).join('')}</div>`).join('')}</div>
-      ${s.foot ? (s.footHref ? `<a class="foot" href="${s.footHref}" target="_blank" rel="noopener">${esc(s.foot)}</a>` : `<p class="foot">${esc(s.foot)}</p>`) : ''}
+      ${s.foot ? (s.footHref ? `<a class="skip" href="${s.footHref}" target="_blank" rel="noopener">${esc(s.foot)}</a>` : `<p class="foot">${esc(s.foot)}</p>`) : ''}
       ${s.skip ? `<button type="button" class="skip" onclick="go(step + 1)">${esc(s.skip)}</button>` : ''}
       ${sceneHtml(ILLUST['step' + i]) || `<img class="illust hidden" data-illust="step${i}" alt="">`}
     </div>`).join('');
