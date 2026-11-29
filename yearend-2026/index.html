@@ -625,6 +625,19 @@ function fitScene() {
 function screenH() { return document.body.clientHeight; }
 window.addEventListener('resize', fitScene);
 document.addEventListener('gesturestart', e => e.preventDefault());  // iOS 두 손가락 확대 막기
+// 키보드가 올라오면 아래에 키보드 높이만큼 빈 자리를 만들고, 입력 중인 칸이 키보드 위로 보이게 올린다
+function keepFieldVisible() {
+  const el = document.activeElement, vv = window.visualViewport;
+  if (!vv || !el || !el.matches('input:not([type=hidden]),textarea')) { document.body.style.paddingBottom = ''; return; }
+  const kb = Math.max(0, window.innerHeight - vv.height);
+  document.body.style.paddingBottom = kb ? kb + 'px' : '';
+  const r = el.getBoundingClientRect(), seeTop = vv.offsetTop + 50, seeBottom = vv.offsetTop + vv.height - 16;
+  if (r.bottom > seeBottom) document.body.scrollBy(0, r.bottom - seeBottom);
+  else if (r.top < seeTop) document.body.scrollBy(0, r.top - seeTop);
+}
+document.addEventListener('focusin', () => setTimeout(keepFieldVisible, 300));
+document.addEventListener('focusout', () => setTimeout(keepFieldVisible, 100));
+if (window.visualViewport) visualViewport.addEventListener('resize', keepFieldVisible);
 $('prevBtn').onclick = () => step === 0 ? backToStart() : go(step - 1);
 // 첫 질문에서 [이전]을 누르면 시작 화면으로
 function backToStart() {
