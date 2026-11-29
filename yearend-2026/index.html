@@ -29,6 +29,8 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .stepbox .card{padding:16px;min-height:0;background:rgba(255,255,255,.86)}  /* 문답 상자: 배경색이 살짝 비치게 */
 /* 모든 질문 화면 같은 크기·간격 */
 .stepbox .lead{margin-bottom:16px}
+.stepbox h2{margin-top:0}  /* 작은 제목과 제목 사이 0 */
+.stepbox .lead{font-size:14px}
 .stepbox .q{margin-bottom:20px}
 .stepbox .q:last-child{margin-bottom:0}
 .stepbox .f{margin-top:8px}
@@ -48,7 +50,7 @@ h1,h2{font-size:28px;margin:4px 0 0}
 ::placeholder{color:#a39890;font-size:14px;letter-spacing:0}  /* 안내 글씨: 모든 칸 같게 */
 select:invalid{color:#a39890}
 .stepbox .eyebrow,#login .eyebrow{color:var(--primary)}  /* 제목 위 글씨는 제목 색과 같게 */
-#login .card{border:0}
+#login .card{border:0;background:transparent}
 #login .hintp{font-size:12px}
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
@@ -192,7 +194,7 @@ const ILLUST = {
   login: { gap: -24, height: 284, layers: [
     { src: 'img/start.png', left: 55, top: 0, w: 279, h: 284, imgTop: '0.09%', imgH: '120.17%' },
   ] },
-  step0: { bg: '#fdf6ed', height: 644, overlap: 453, layers: [
+  step0: { bg: '#fdf6ed', height: 644, overlap: 447, layers: [
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
     { src: 'img/step0-char.png', left: 85, top: 452, w: 164, h: 218, cover: true },
   ] },
@@ -200,7 +202,7 @@ const ILLUST = {
     { src: 'img/step1-char-v3.jpg', left: 69, top: 0, w: 258, h: 297, cover: true } ] },  // 올해 본 책 (Page 8 조정본)
   step2: { bg: '#fed66d', overlap: -60, height: 316, layers: [  // 카드와 20px 띄움 (띄우는 거리가 16px을 넘으면 카드 아래 여백과 겹쳐 16을 더 빼서 적는다)
     { src: 'img/step2-char.jpg', left: 46, top: 0, w: 304, h: 316, cover: true } ] },  // 올해 본 영화 (Page 8 최신 줄)
-  step3: { bg: '#9ae0fe', overlap: 402, height: 643, layers: [
+  step3: { bg: '#9ae0fe', overlap: 396, height: 643, layers: [
     { src: 'img/step3-cloud.png', left: 291, top: 0, w: 99, h: 100, cover: true },
     { src: 'img/step3-char-v3.jpg', left: 7, top: 322, w: 387, h: 321, imgTop: '-2.804%', imgH: '102.804%' } ] },  // 그림 387×330 중 위 9px는 잘림  // 올해 본 드라마: 제목 옆 구름 + 아래 그림 (Page 8 조정본)
   step4: { bg: '#fdf7e7', overlap: -51, height: 214, layers: [
@@ -209,10 +211,10 @@ const ILLUST = {
     { src: 'img/step5-char-v3.jpg', left: 0, top: 0, w: 357, h: 406, cover: true } ] },  // 올해의 콘텐츠 (Page 8 조정본), 상단 바는 흰색
   step6: { bg: '#1f1e1f url(img/step8-pattern.png) 0 0 / 150px 150px', top: '#fffffd', overlap: -16, height: 377, layers: [
     { src: 'img/step8-char.jpg', left: 57, top: 0, w: 267, h: 377, cover: true } ] },  // 올해의 음식: 케이크 그림의 점·반짝이 무늬를 배경에 깐다, 상단 바는 흰색
-  step7: { bg: '#fcdd34', top: '#fffffd', overlap: 388, height: 729, layers: [
+  step7: { bg: '#fcdd34', top: '#fffffd', overlap: 382, height: 729, layers: [
     { src: 'img/step7-girl.png', left: 256, top: 0, w: 134, h: 128, cover: true },
     { src: 'img/step7-main.png', left: 0, top: 387, w: 363, h: 342, cover: true } ] },  // 올해의 공간: 제목 옆 아이 + 아래 음표 (Page 8 최신 줄 조정본), 상단 바는 흰색
-  step8: { bg: '#fdf5e0', overlap: 402, height: 696, layers: [
+  step8: { bg: '#fdf5e0', overlap: 395, height: 696, layers: [
     { src: 'img/challenge-bird1.png', left: 154, top: 0, w: 98, h: 74, cover: true },
     { src: 'img/challenge-bird2.png', left: 300, top: 54, w: 79, h: 62, cover: true },
     { src: 'img/challenge-char.png', left: 48, top: 428, w: 294, h: 268, cover: true } ] },  // 올해의 도전: 위 새 두 마리 + 아래 그림, 위치는 Page 8과 같게 (새 y 39, 그림 y 467)
@@ -220,12 +222,12 @@ const ILLUST = {
     { src: 'img/people-char.jpg', left: 0, top: 0, w: 390, h: 480, cover: true } ] },  // 올해의 사람: 하늘색 배경 + 바다 별 그림, 윗부분이 카드 뒤로 38px (Page 8 최신 줄)
   step10: { bg: '#81331d', top: '#fffffd', overlap: -3, height: 318, layers: [
     { src: 'img/step12-char.png', left: 61, top: 0, w: 255, h: 318, cover: true } ] },  // 나: 갈색 배경 + 그림, 카드 아래 3px (Page 8 최신 줄)
-  step11: { bg: '#f3eee8', top: '#fffffd', overlap: 388, height: 215, layers: [
+  step11: { bg: '#f3eee8', top: '#fffffd', overlap: 381, height: 215, layers: [
     { src: 'img/me2-char.png', left: 196, top: 0, w: 194, h: 215, cover: true } ] },  // 나 (두 번째): 밝은 베이지 배경 + 제목 옆 그림, 카드 뒤로 들어감 (Page 8 최신 줄)
   step12: { bg: '#19763b', top: '#fffffd', overlap: -59, height: 200, layers: [
     { src: 'img/step13-book.png', left: 33, top: 9, w: 357, h: 191, cover: true },
     { src: 'img/step13-pin.png', left: 238, top: 0, w: 102, h: 64, cover: true } ] },  // 웃는 얼굴은 책 위에 (나중에 적은 그림이 위로 온다)  // 이야기가 필요해: 초록 배경 + 책 위 골프 그림 (Page 8 최신 줄)
-  step13: { bg: '#282828', top: '#fffffd', overlap: 411, height: 872, layers: [
+  step13: { bg: '#282828', top: '#fffffd', overlap: 404, height: 872, layers: [
     { src: 'img/nextyear-char.jpg', left: 0, top: 349, w: 390, h: 523, cover: true },
     { src: 'img/nextyear-stars1.jpg', left: 0, top: 240, w: 390, h: 181, cover: true },
     { src: 'img/nextyear-stars2.jpg', left: 0, top: 94, w: 390, h: 181, cover: true },
@@ -535,7 +537,14 @@ function fitScene() {
   const full = scene.offsetHeight;
   const top = scene.getBoundingClientRect().top + document.body.scrollTop;
   const cardEnd = box.querySelector('.card').getBoundingClientRect().bottom + document.body.scrollTop + $('bottombar').offsetHeight;
-  scene.style.height = Math.min(full, Math.max(screenH(), cardEnd) - top) + 'px';
+  const limit = Math.max(screenH(), cardEnd);
+  scene.style.height = Math.min(full, limit - top) + 'px';
+  // 화면이 짧아 그림 아래가 잘리면 그만큼 그림을 위로 올린다 (윗부분은 카드 뒤로 들어감)
+  scene.querySelectorAll('.layer').forEach(l => {
+    l.style.transform = '';
+    const over = top + l.offsetTop + l.offsetHeight - limit;
+    if (over > 0) l.style.transform = `translateY(${-over}px)`;
+  });
 }
 // 보이는 화면 높이 (창이 고정이라 브라우저 막대가 접히지 않아 높이가 바뀌지 않는다)
 function screenH() { return document.body.clientHeight; }
