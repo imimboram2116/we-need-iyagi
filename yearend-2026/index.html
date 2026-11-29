@@ -12,8 +12,8 @@
 }
 @font-face{font-family:"BR B";src:url("fonts/BR-B.otf") format("opentype");font-display:swap}
 *{box-sizing:border-box}
-html{overflow-y:scroll;overscroll-behavior-y:none;touch-action:pan-x pan-y}  /* 확대 막기, 끝에서 튕기며 더 보이는 것 막기 */
-body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;font-size:16px;line-height:1.6}
+html{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}  /* 창은 고정(브라우저 주소창·도구 막대가 접혔다 펴지지 않게 → 이전/다음 위치 고정), 확대 막기 */
+body{margin:0;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;font-size:16px;line-height:1.6}
 .wrap{max-width:680px;margin:0 auto;padding:24px 16px 120px}
 h1,h2{font-family:"BR B","Pretendard Variable",sans-serif;font-weight:400;color:var(--primary);line-height:1.25}
 h1,h2{font-size:28px;margin:4px 0 0}
@@ -502,7 +502,7 @@ function go(i) {
   else { $('fillBtn').classList.add('hidden'); $('nextBtn').textContent = i === STEPS.length - 1 ? '제출 전 확인' : '다음'; }
   const sc = ILLUST['step' + i];
   setBg(sc && sc.bg, sc && sc.top);
-  window.scrollTo(0, 0);
+  document.body.scrollTo(0, 0);
   fitScene();
 }
 // 그림은 화면 아래 끝에서 자른다 (끌어올려도 그림이 더 안 보이게). 카드는 하단 버튼에 안 가리게 늘 끝까지 보인다.
@@ -513,19 +513,12 @@ function fitScene() {
   scene.style.height = scene.dataset.h || scene.style.height;
   scene.dataset.h = scene.style.height;
   const full = scene.offsetHeight;
-  const top = scene.getBoundingClientRect().top + window.scrollY;
-  const cardEnd = box.querySelector('.card').getBoundingClientRect().bottom + window.scrollY + $('bottombar').offsetHeight;
+  const top = scene.getBoundingClientRect().top + document.body.scrollTop;
+  const cardEnd = box.querySelector('.card').getBoundingClientRect().bottom + document.body.scrollTop + $('bottombar').offsetHeight;
   scene.style.height = Math.min(full, Math.max(screenH(), cardEnd) - top) + 'px';
 }
-// 주소창·도구 막대가 접혔을 때의 화면 높이(100lvh). 펼쳐진 높이로 자르면 막대가 접힐 때 아래가 빈 띠로 남는다.
-function screenH() {
-  const p = document.createElement('div');
-  p.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden';
-  document.body.appendChild(p);
-  const h = p.offsetHeight;
-  p.remove();
-  return Math.max(h, window.innerHeight);
-}
+// 보이는 화면 높이 (창이 고정이라 브라우저 막대가 접히지 않아 높이가 바뀌지 않는다)
+function screenH() { return document.body.clientHeight; }
 window.addEventListener('resize', fitScene);
 document.addEventListener('gesturestart', e => e.preventDefault());  // iOS 두 손가락 확대 막기
 $('prevBtn').onclick = () => step === 0 ? backToStart() : go(step - 1);
@@ -537,7 +530,7 @@ function backToStart() {
   $('topbar').classList.add('idle');
   $('login').classList.remove('hidden');
   setBg('');
-  window.scrollTo(0, 0);
+  document.body.scrollTo(0, 0);
 }
 $('nextBtn').onclick = () => step < STEPS.length ? go(step + 1) : submit();
 $('saveBtn').onclick = () => saveServer().catch(e => alertBox(e.message));
@@ -630,7 +623,7 @@ function showDone(at) {
   setBg('');
   const t = new Date(at);
   $('doneMsg').textContent = `${me.name}님, ${t.getMonth() + 1}월 ${t.getDate()}일 ${hhmm(at)}에 제출됐어요. 녹음 전까지 같은 이름과 비밀번호로 들어와서 고칠 수 있어요. 고친 뒤에는 다시 최종 제출을 눌러 주세요.`;
-  window.scrollTo(0, 0);
+  document.body.scrollTo(0, 0);
 }
 $('editBtn').onclick = () => go(0);
 
@@ -641,7 +634,7 @@ function showLastYear() {
     `<p class="lead">${s.note}</p><div class="card">${refHtml(s.ref)}</div>`;
   ['login', 'form', 'review', 'done'].forEach(id => $(id).classList.add('hidden'));
   $('lastyearView').classList.remove('hidden');
-  window.scrollTo(0, 0);
+  document.body.scrollTo(0, 0);
 }
 if (location.hash === '#lastyear') showLastYear();
 window.addEventListener('hashchange', () => { if (location.hash === '#lastyear') showLastYear(); });
