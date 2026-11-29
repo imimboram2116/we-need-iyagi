@@ -565,6 +565,9 @@ function refreshMore(box) {
   if (!btn) return;
   const first = box.querySelector('.f:not(.more) input[type=text]');
   const has = !!(first && first.value.trim());
+  // 1위를 지웠고 2, 3위도 비어 있으면 처음 화면으로 되돌린다 (추가 칸을 다시 닫는다)
+  const mores = [...box.querySelectorAll('.f.more')];
+  if (!has && mores.every(f => !f.querySelector('input').value.trim())) mores.forEach(f => f.classList.add('hidden'));
   btn.classList.toggle('hidden', !has || !box.querySelector('.f.more.hidden'));
   if (skip) skip.classList.toggle('hidden', has || !!box.querySelector('.f.more:not(.hidden)'));  // 추가 책 칸을 열었으면 1위를 지워도 숨김
   fitScene();
