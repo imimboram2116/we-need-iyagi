@@ -38,11 +38,11 @@ h1,h2{font-size:28px;margin:4px 0 0}
 /* 화면별 제목 색 */
 .stepbox[data-step="0"] :is(h2,.eyebrow){color:#f03832}.stepbox[data-step="1"] :is(h2,.eyebrow){color:#fee335}.stepbox[data-step="2"] :is(h2,.eyebrow){color:#ad5604}.stepbox[data-step="3"] :is(h2,.eyebrow){color:#fdfdfd}.stepbox[data-step="4"] :is(h2,.eyebrow){color:#4ebdfc}.stepbox[data-step="5"] :is(h2,.eyebrow){color:#fdfeed}
 .stepbox[data-step="5"] .lead{color:#c9d2e3}
-.stepbox[data-step="10"] :is(h2,.eyebrow){color:#ffffff}
-.stepbox[data-step="11"] :is(h2,.eyebrow){color:#6cb9db}.stepbox[data-step="11"] .lead{color:#f1d3c6}
-.stepbox[data-step="13"] :is(h2,.eyebrow){color:#f791c6}.stepbox[data-step="13"] .lead{color:#cfe8d6}
-.stepbox[data-step="12"] :is(h2,.eyebrow){color:#6cb9db}
-.stepbox[data-step="14"] :is(h2,.eyebrow){color:#fde25a}
+.stepbox[data-step="9"] :is(h2,.eyebrow){color:#ffffff}
+.stepbox[data-step="10"] :is(h2,.eyebrow){color:#6cb9db}.stepbox[data-step="10"] .lead{color:#f1d3c6}
+.stepbox[data-step="12"] :is(h2,.eyebrow){color:#f791c6}.stepbox[data-step="12"] .lead{color:#cfe8d6}
+.stepbox[data-step="11"] :is(h2,.eyebrow){color:#6cb9db}
+.stepbox[data-step="13"] :is(h2,.eyebrow){color:#fde25a}
 /* 한 화면(약 390×654)에 그림까지 보이게 줄인 배치: 그림이 있는 1~6번째 질문 화면 */
 .stepbox .eyebrow,.stepbox h2,.stepbox .lead{position:relative;z-index:1}  /* 배경 그림이 제목을 덮지 않게 */
 ::placeholder{color:#a39890;font-size:14px;letter-spacing:0}  /* 안내 글씨: 모든 칸 같게 */
@@ -212,21 +212,20 @@ const ILLUST = {
   step7: { bg: '#fcdd34', top: '#fffffd', overlap: 388, height: 729, layers: [
     { src: 'img/step7-girl.png', left: 256, top: 0, w: 134, h: 128, cover: true },
     { src: 'img/step7-main.png', left: 0, top: 387, w: 363, h: 342, cover: true } ] },  // 올해의 공간: 제목 옆 아이 + 아래 음표 (Page 8 최신 줄 조정본), 상단 바는 흰색
-  step8: '',
-  step9: { bg: '#fdf5e0', overlap: 402, height: 696, layers: [
+  step8: { bg: '#fdf5e0', overlap: 402, height: 696, layers: [
     { src: 'img/challenge-bird1.png', left: 154, top: 0, w: 98, h: 74, cover: true },
     { src: 'img/challenge-bird2.png', left: 300, top: 54, w: 79, h: 62, cover: true },
     { src: 'img/challenge-char.png', left: 48, top: 428, w: 294, h: 268, cover: true } ] },  // 올해의 도전: 위 새 두 마리 + 아래 그림, 위치는 Page 8과 같게 (새 y 39, 그림 y 467)
-  step10: { bg: '#8ed7fe', top: '#fffffd', overlap: 38, height: 480, layers: [
+  step9: { bg: '#8ed7fe', top: '#fffffd', overlap: 38, height: 480, layers: [
     { src: 'img/people-char.jpg', left: 0, top: 0, w: 390, h: 480, cover: true } ] },  // 올해의 사람: 하늘색 배경 + 바다 별 그림, 윗부분이 카드 뒤로 38px (Page 8 최신 줄)
-  step11: { bg: '#81331d', top: '#fffffd', overlap: -3, height: 318, layers: [
+  step10: { bg: '#81331d', top: '#fffffd', overlap: -3, height: 318, layers: [
     { src: 'img/step12-char.png', left: 61, top: 0, w: 255, h: 318, cover: true } ] },  // 나: 갈색 배경 + 그림, 카드 아래 3px (Page 8 최신 줄)
-  step12: { bg: '#f3eee8', top: '#fffffd', overlap: 388, height: 215, layers: [
+  step11: { bg: '#f3eee8', top: '#fffffd', overlap: 388, height: 215, layers: [
     { src: 'img/me2-char.png', left: 196, top: 0, w: 194, h: 215, cover: true } ] },  // 나 (두 번째): 밝은 베이지 배경 + 제목 옆 그림, 카드 뒤로 들어감 (Page 8 최신 줄)
-  step13: { bg: '#19763b', top: '#fffffd', overlap: -59, height: 200, layers: [
+  step12: { bg: '#19763b', top: '#fffffd', overlap: -59, height: 200, layers: [
     { src: 'img/step13-book.png', left: 33, top: 9, w: 357, h: 191, cover: true },
     { src: 'img/step13-pin.png', left: 238, top: 0, w: 102, h: 64, cover: true } ] },  // 웃는 얼굴은 책 위에 (나중에 적은 그림이 위로 온다)  // 이야기가 필요해: 초록 배경 + 책 위 골프 그림 (Page 8 최신 줄)
-  step14: { bg: '#282828', top: '#fffffd', overlap: 411, height: 872, layers: [
+  step13: { bg: '#282828', top: '#fffffd', overlap: 411, height: 872, layers: [
     { src: 'img/nextyear-char.jpg', left: 0, top: 349, w: 390, h: 523, cover: true },
     { src: 'img/nextyear-stars1.jpg', left: 0, top: 240, w: 390, h: 181, cover: true },
     { src: 'img/nextyear-stars2.jpg', left: 0, top: 94, w: 390, h: 181, cover: true },
@@ -282,35 +281,32 @@ const STEPS = [
     { no: '14', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '장소 이름', type: 'text', nudge: true }] },
     { no: '15', title: '올해의 여행', fields: [{ key: 'b_trip', label: '', ph: '어디로', type: 'text', nudge: true }, { key: 'b_trip_why', label: '언제 누구와 함께 갔나요?', type: 'area', why: true }] },
   ]},
-  { eyebrow: '{name}님의', title: '올해의 한 마디', note: '마음에 남은 문장을 적어 주세요', qs: [
-    { no: '16', title: '올해의 한 마디 (명문장)', fields: [{ key: 'b_quote', label: '', ph: '문장, 누가 한 말인지도요', type: 'area', nudge: true }, { key: 'b_quote_why', label: W, type: 'area', why: true }] },
-  ]},
   { eyebrow: '{name}님의', title: '올해의 도전', note: '새로 시작한 것과 그만둔 것을 적어 주세요', qs: [
-    { no: '17', title: '올해 새로 시작한 것', fields: [{ key: 'q6_start', label: '', type: 'area' }] },
-    { no: '18', title: '올해 드디어 그만둔 것', fields: [{ key: 'q6_stop', label: '', type: 'area' }] },
+    { no: '16', title: '올해 새로 시작한 것', fields: [{ key: 'q6_start', label: '', type: 'area' }] },
+    { no: '17', title: '올해 드디어 그만둔 것', fields: [{ key: 'q6_stop', label: '', type: 'area' }] },
   ]},
   { eyebrow: '{name}님의', title: '올해의 사람', note: '올해 내 곁에 있던 사람들을 떠올려 보세요', qs: [
-    { no: '19', title: '올해 새로 알게 된 사람', fields: [{ key: 'q7_new', label: '', type: 'text' }] },
-    { no: '20', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', type: 'text' }] },
-    { no: '21', title: '올해 가장 고마웠던 사람', fields: [{ key: 'q7', label: '', type: 'text' }] },
+    { no: '18', title: '올해 새로 알게 된 사람', fields: [{ key: 'q7_new', label: '', type: 'text' }] },
+    { no: '19', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', type: 'text' }] },
+    { no: '20', title: '올해 가장 고마웠던 사람', fields: [{ key: 'q7', label: '', type: 'text' }] },
   ]},
   { eyebrow: '{name}님의', title: '나', note: '올해의 나를 돌아보는 시간이에요', qs: [
-    { no: '22', title: '올해의 나에게 점수를 준다면 몇 점, 그 이유는?', fields: [
+    { no: '21', title: '올해의 나에게 점수를 준다면 몇 점, 그 이유는?', fields: [
       { key: 'q11_score', label: '', type: 'score' },
       { key: 'q11_why', label: '', ph: '이유', type: 'area' } ] },
   ]},
   { eyebrow: '{name}님의', title: '나', note: '떠오르는 대로 편하게 적어 주세요', qs: [
-    { no: '23', title: '올해 나한테 가장 힘이 되었던 말은?', fields: [{ key: 'q_word', label: '', type: 'area' }] },
-    { no: '24', title: '올해 내가 뒤바꾼 생각이 있다면?', fields: [{ key: 'q10', label: '', type: 'area' }] },
+    { no: '22', title: '올해 나한테 가장 힘이 되었던 말은?', fields: [{ key: 'q_word', label: '', type: 'area' }] },
+    { no: '23', title: '올해 내가 뒤바꾼 생각이 있다면?', fields: [{ key: 'q10', label: '', type: 'area' }] },
   ]},
   { eyebrow: '{name}님의', title: '이야기가 필요해', note: '녹음하며 좋았던 회차를 떠올려 보세요', qs: [
-    { no: '25', title: '올해 우리가 다룬 작품 중 가장 기억에 남는 회차와 그 이유', fields: [
+    { no: '24', title: '올해 우리가 다룬 작품 중 가장 기억에 남는 회차와 그 이유', fields: [
       { key: 'q12', label: '회차', type: 'text' },
       { key: 'q12_why', label: '이유', type: 'area' } ] },
   ]},
   { eyebrow: '{name}님의', title: '내년', note: '내년의 나를 미리 응원해 주세요', qs: [
-    { no: '26', title: '꼭 이루어졌으면 하는 목표 또는 꿈', fields: [{ key: 'q_goal', label: '', type: 'area' }] },
-    { no: '27', title: '내년의 나에게 한 마디를 해준다면', fields: [{ key: 'q17', label: '', type: 'area' }] },
+    { no: '25', title: '꼭 이루어졌으면 하는 목표 또는 꿈', fields: [{ key: 'q_goal', label: '', type: 'area' }] },
+    { no: '26', title: '내년의 나에게 한 마디를 해준다면', fields: [{ key: 'q17', label: '', type: 'area' }] },
   ]},
   // ---------- 부록: 노션 025 연말특집 기획안의 작년 답 (읽기만) ----------
   { title: '부록 | 작년의 우리', note: '작년 연말결산에서 우리가 한 답이에요.<br>답을 쓸 때 참고해 주세요.', ref: [
