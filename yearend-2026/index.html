@@ -31,16 +31,16 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .stepbox[data-step="5"] .eyebrow{color:#fd9191}
 .stepbox[data-step="5"] .lead{color:#c9d2e3}
 /* 한 화면(약 390×654)에 그림까지 보이게 줄인 배치: 그림이 있는 1~6번째 질문 화면 */
-.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="8"]) .lead{margin-bottom:16px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) .lead{margin-bottom:16px}
 .stepbox .eyebrow,.stepbox h2,.stepbox .lead{position:relative;z-index:1}  /* 배경 그림이 제목을 덮지 않게 */
-.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="8"]) .card{min-height:0;padding:14px 16px}
-.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="8"]) .q{margin-bottom:18px}
-.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="8"]) .q:last-child{margin-bottom:0}
-.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="8"]) .f{margin-top:6px}
-.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="8"]) .f.why{margin-top:14px}
-.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="8"]) input,.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="8"]) select{padding-top:6px;padding-bottom:6px}
-.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="8"]) select{height:39px}
-.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="8"]) textarea{min-height:56px;height:56px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) .card{min-height:0;padding:14px 16px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) .q{margin-bottom:18px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) .q:last-child{margin-bottom:0}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) .f{margin-top:6px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) .f.why{margin-top:14px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) input,.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) select{padding-top:6px;padding-bottom:6px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) select{height:39px}
+.stepbox:is([data-step="0"],[data-step="1"],[data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"],[data-step="6"],[data-step="7"]) textarea{min-height:56px;height:56px}
 ::placeholder{color:#a39890}
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
@@ -199,11 +199,11 @@ const ILLUST = {
     { src: 'img/step4-char-v3.png', left: 49, top: 0, w: 269, h: 240, cover: true } ] },  // 올해의 노래 (Page 8 조정본)
   step5: { bg: '#204079', top: '#fffffd', overlap: -8, height: 406, layers: [
     { src: 'img/step5-char-v3.jpg', left: 0, top: 0, w: 357, h: 406, cover: true } ] },  // 올해의 콘텐츠 (Page 8 조정본), 상단 바는 흰색
-  step6: { bg: '#f8d636', top: '#fffffd', overlap: 16, height: 342, layers: [
-    { src: 'img/step6-char.jpg', left: 0, top: 0, w: 363, h: 342, cover: true } ] },  // 올해의 공간: 노란 배경 + 그림, 상단 바는 흰색
-  step7: '',
-  step8: { bg: '#1f1e1f url(img/step8-pattern.png) 0 0 / 150px 150px', top: '#fffffd', overlap: -3, height: 415, layers: [
+  step6: { bg: '#1f1e1f url(img/step8-pattern.png) 0 0 / 150px 150px', top: '#fffffd', overlap: -3, height: 415, layers: [
     { src: 'img/step8-char.jpg', left: 44, top: 0, w: 294, h: 415, cover: true } ] },  // 올해의 음식: 케이크 그림의 점·반짝이 무늬를 배경에 깐다, 상단 바는 흰색
+  step7: { bg: '#f8d636', top: '#fffffd', overlap: 16, height: 342, layers: [
+    { src: 'img/step6-char.jpg', left: 0, top: 0, w: 363, h: 342, cover: true } ] },  // 올해의 공간: 노란 배경 + 그림, 상단 바는 흰색
+  step8: '',
   step9: '',
   review: '', done: '',
 };
@@ -247,17 +247,17 @@ const STEPS = [
     { no: '9', title: '올해의 예능', fields: [{ key: 'b_variety', label: '', ph: '예능 이름 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'ott' }] },
     { no: '10', title: '올해의 유명인', fields: [{ key: 'b_celeb', label: '', ph: '이름', type: 'text', nudge: true }] },
   ]},
+  { eyebrow: '{name}님의 2026년 음식', title: '올해의 음식', note: '디저트도, 집밥도, 동네 식당도 좋아요.<br>올해 맛있게 먹은 걸 떠올려 보세요.', qs: [
+    { no: '11', title: '가장 맛있었던 음식', fields: [{ key: 'b_food_best', label: '', type: 'text', nudge: true }] },
+    { no: '12', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', type: 'text', nudge: true }] },
+    { no: '13', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', type: 'text', nudge: true }] },
+  ]},
   { eyebrow: '{name}님의 2026년 공간', title: '올해의 공간', note: '자주 가던 카페도, 처음 가 본 도시도 좋아요.<br>올해 가장 기억에 남는 곳은 어디였어요?', qs: [
-    { no: '11', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '장소 이름', type: 'text', nudge: true }] },
-    { no: '12', title: '올해의 여행', fields: [{ key: 'b_trip', label: '', ph: '어디로', type: 'text', nudge: true }, { key: 'b_trip_why', label: '언제 누구와 함께 갔나요?', type: 'area', why: true }] },
+    { no: '14', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '장소 이름', type: 'text', nudge: true }] },
+    { no: '15', title: '올해의 여행', fields: [{ key: 'b_trip', label: '', ph: '어디로', type: 'text', nudge: true }, { key: 'b_trip_why', label: '언제 누구와 함께 갔나요?', type: 'area', why: true }] },
   ]},
   { title: '올해의 한 마디', qs: [
-    { no: '13', title: '올해의 한 마디 (명문장)', fields: [{ key: 'b_quote', label: '', ph: '문장, 누가 한 말인지도요', type: 'area', nudge: true }, { key: 'b_quote_why', label: W, type: 'area', why: true }] },
-  ]},
-  { eyebrow: '{name}님의 2026년 음식', title: '올해의 음식', note: '디저트도, 집밥도, 동네 식당도 좋아요.<br>올해 맛있게 먹은 걸 떠올려 보세요.', qs: [
-    { no: '14', title: '가장 맛있었던 음식', fields: [{ key: 'b_food_best', label: '', type: 'text', nudge: true }] },
-    { no: '15', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', type: 'text', nudge: true }] },
-    { no: '16', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', type: 'text', nudge: true }] },
+    { no: '16', title: '올해의 한 마디 (명문장)', fields: [{ key: 'b_quote', label: '', ph: '문장, 누가 한 말인지도요', type: 'area', nudge: true }, { key: 'b_quote_why', label: W, type: 'area', why: true }] },
   ]},
   { title: '올해의 기억과 발견', qs: [
     { no: '17', title: '올해의 기억', fields: [{ key: 'b_memory', label: '', type: 'text', nudge: true }, { key: 'b_memory_why', label: W, type: 'area', why: true }] },
