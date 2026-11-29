@@ -52,12 +52,15 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .stepbox[data-step="6"] :is(h2,.eyebrow){color:#fef3a1}.stepbox[data-step="6"] .lead{color:#ffffff}
 /* 공연: 1~3위 줄 (순위 글씨를 끌어 순서 바꾸기) */
 .rank3{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.rank3 .row{display:flex;align-items:center;gap:15px;background:transparent;border-radius:10px}
+.rank3 .row{display:flex;align-items:center;gap:8px;background:transparent;border-radius:10px}
 .rank3 .row.drag{opacity:.6}
-.rank3 .no{width:23px;flex:none;white-space:nowrap;font-weight:500;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.stepbox .rank3 select{width:65px;flex:none;height:33px;padding:0 6px;font-size:14px;margin-left:0}
-.stepbox .rank3 input{flex:1;min-width:0;height:33px;padding:0 10px;font-size:14px}
-.nope{display:flex;align-items:center;gap:8px;margin-top:4px;color:#6b5e58;font-size:14px;cursor:pointer}
+.rank3 .no{width:26px;flex:none;white-space:nowrap;font-weight:500}
+.rank3 .grip{flex:none;width:24px;height:44px;padding:0;margin:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.rank3 .grip svg{width:12px;height:16px;fill:#8d8580}
+.rank3 .row:not(.filled) .grip{visibility:hidden}
+.stepbox .rank3 select{width:84px;flex:none;height:44px;padding:0 24px 0 10px;font-size:14px;margin-left:0;background-position:right 9px center}
+.stepbox .rank3 input{flex:1;min-width:0;height:44px;padding:0 12px;font-size:14px}
+.f .nope{display:flex;margin-bottom:0;align-items:center;gap:8px;margin-top:4px;color:#6b5e58;font-size:14px;line-height:18px;cursor:pointer}
 .stepbox .nope input{width:18px;height:18px;margin:0;padding:0;accent-color:#2e9853}
 .f.dim{opacity:.4}
 /* 책: 별점, 한권 더, 건너뛰기 */
@@ -320,14 +323,14 @@ const STEPS = [
     { no: '9', title: '올해의 예능', fields: [{ key: 'b_variety', label: '', ph: '예능 제목을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'ott' }] },
     { no: '10', title: '올해의 유명인', fields: [{ key: 'b_celeb', label: '', ph: '이름', type: 'text', nudge: true }] },
   ]},
-  { eyebrow: '{name}님의', title: '공연', note: '콘서트, 연극, 뮤지컬부터 길거리 버스킹까지도', qs: [
+  { eyebrow: '{name}님의', title: '푹 빠졌던 공연', note: '콘서트, 연극, 뮤지컬부터 길거리 버스킹까지도', qs: [
     { no: '11', title: '좋았던 공연을 떠올려 보세요', fields: [
       { key: 'perf', label: '', type: 'rank3', kinds: ['콘서트', '뮤지컬', '연극', '팝업', '전시', '스포츠', '클래식', '무용', '아동극', '기타'] } ] },
   ]},
   { eyebrow: '{name}님을', title: '기쁘게 해준 맛도리', note: '맛있었던 순간을 떠올려 보세요', qs: [
-    { no: '12', title: '가장 맛있었던 음식', fields: [{ key: 'b_food_best', label: '', type: 'text', nudge: true }] },
-    { no: '13', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', type: 'text', nudge: true }] },
-    { no: '14', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', type: 'text', nudge: true }] },
+    { no: '12', title: '가장 맛있었던 음식', fields: [{ key: 'b_food_best', label: '', ph: '올해도 소울푸드가 가장 맛있었을지도?', type: 'text', nudge: true }] },
+    { no: '13', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
+    { no: '14', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
   ]},
   { eyebrow: '{name}님에게', title: '좋았던 공간', note: '자주 갔던 곳도 감동을 줬던 곳도 좋아요', qs: [
     { no: '15', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '장소 이름', type: 'text', nudge: true }] },
@@ -505,7 +508,8 @@ function fieldHtml(f) {
     const k = `${f.key}_kind${n}`, nm = `${f.key}_name${n}`;
     return `<div class="row"><span class="no">${n}위</span>` +
       `<select data-key="${k}" required><option value="">종류</option>${f.kinds.map(o => `<option${data[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>` +
-      `<input type="text" data-key="${nm}" value="${esc(data[nm] || '')}" placeholder="공연 이름"></div>`;
+      `<input type="text" data-key="${nm}" value="${esc(data[nm] || '')}" placeholder="공연 이름">` +
+      `<button type="button" class="grip" aria-label="${n}위 순서 바꾸기"><svg viewBox="0 0 12 16"><path d="M6 1l5 5.5H1zM6 15l-5-5.5h10z"/></svg></button></div>`;
   }).join('') + '</div>';
   if (f.type === 'addmore') return `<button type="button" class="f addmore" onclick="addMore(this)">${esc(f.ph)}<i></i></button>`;
   const v = esc(data[f.key] || '');
@@ -587,7 +591,7 @@ function dimPrev(cb) {
   inp.disabled = cb.checked;
   prev.classList.toggle('dim', cb.checked);
 }
-// 공연 1~3위: '1위' 같은 순위 글씨를 잡고 위아래로 끌면 그 줄과 자리를 바꾼다 (값만 맞바꾼다)
+// 공연 1~3위: 오른쪽 손잡이(⇅)를 잡고 위아래로 끌면 그 줄(종류+이름)과 자리를 바꾼다 (값만 맞바꾼다)
 function setupRank(box) {
   const rows = [...box.querySelectorAll('.row')];
   const swap = (a, b) => {
@@ -595,8 +599,11 @@ function setupRank(box) {
     fa.forEach((el, i) => { const t = el.value; el.value = fb[i].value; fb[i].value = t; });
     [...fa, ...fb].forEach(el => el.dispatchEvent(new Event('change')));
   };
+  // 종류나 이름 중 하나라도 적은 줄에만 손잡이(⇅)를 보인다
+  const mark = () => rows.forEach(r => r.classList.toggle('filled', [...r.querySelectorAll('[data-key]')].some(el => el.value.trim())));
+  box.addEventListener('input', mark, true); box.addEventListener('change', mark, true); mark();
   rows.forEach((row, i) => {
-    const h = row.querySelector('.no');
+    const h = row.querySelector('.grip');
     h.addEventListener('pointerdown', e => {
       e.preventDefault(); h.setPointerCapture(e.pointerId);
       let cur = i; row.classList.add('drag');

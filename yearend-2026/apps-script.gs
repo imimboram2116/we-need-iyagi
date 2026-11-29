@@ -52,6 +52,18 @@ function search_(kind, q) {
       const a = (x.authors || []).join(', ');
       return { title: x.title, sub: [a, (x.datetime || '').slice(0, 4)].filter(String).join(' '), value: x.title + (a ? ' (' + a + ')' : ''), img: x.thumbnail || '' };
     });
+  } else if (kind === 'place') {
+    // 카카오 지도 장소 검색 (같은 KAKAO_KEY). 음식점 칸에서 쓴다
+    const key = PropertiesService.getScriptProperties().getProperty('KAKAO_KEY');
+    if (!key) return { ok: true, items: [] };
+    const r = JSON.parse(UrlFetchApp.fetch('https://dapi.kakao.com/v2/local/search/keyword.json?size=10&query=' + encodeURIComponent(q), {
+      headers: { Authorization: 'KakaoAK ' + key },
+    }).getContentText());
+    items = (r.documents || []).map(function (x) {
+      const area = (x.road_address_name || x.address_name || '').split(' ').slice(0, 2).join(' ');
+      const cat = (x.category_name || '').split(' > ').pop();
+      return { title: x.place_name, sub: [cat, area].filter(String).join(' · '), value: x.place_name + (area ? ' (' + area + ')' : '') };
+    });
   } else if (kind === 'movie' || kind === 'ott') {
     const key = PropertiesService.getScriptProperties().getProperty('TMDB_KEY');
     if (!key) return { ok: true, items: [] };
