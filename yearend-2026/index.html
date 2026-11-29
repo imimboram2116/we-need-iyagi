@@ -562,7 +562,7 @@ function refreshMore(box) {
   const first = box.querySelector('.f:not(.more) input[type=text]');
   const has = !!(first && first.value.trim());
   btn.classList.toggle('hidden', !has || !box.querySelector('.f.more.hidden'));
-  if (skip) skip.classList.toggle('hidden', has);
+  if (skip) skip.classList.toggle('hidden', has || !!box.querySelector('.f.more:not(.hidden)'));  // 추가 책 칸을 열었으면 1위를 지워도 숨김
   fitScene();
 }
 function markNudges(i) {
