@@ -64,6 +64,19 @@ function search_(kind, q) {
       const cat = (x.category_name || '').split(' > ').pop();
       return { title: x.place_name, sub: [cat, area].filter(String).join(' · '), value: x.place_name + (area ? ' (' + area + ')' : '') };
     });
+  } else if (kind === 'show') {
+    // 공연예술통합전산망(KOPIS) 공연 검색. 스크립트 속성 KOPIS_KEY. 2026년에 하는 공연에서 찾는다
+    const key = PropertiesService.getScriptProperties().getProperty('KOPIS_KEY');
+    if (!key) return { ok: true, items: [] };
+    const xml = UrlFetchApp.fetch('http://www.kopis.or.kr/openApi/restful/pblprfr?service=' + encodeURIComponent(key) +
+      '&stdate=20260101&eddate=20261231&cpage=1&rows=20&shprfnm=' + encodeURIComponent(q), { muteHttpExceptions: true }).getContentText();
+    const root = XmlService.parse(xml).getRootElement();
+    items = root.getChildren('db').map(function (d) {
+      const t = d.getChildText('prfnm') || '';
+      const genre = d.getChildText('genrenm') || '';
+      const place = d.getChildText('fcltynm') || '';
+      return { title: t, sub: [genre, place].filter(String).join(' · '), value: t, img: d.getChildText('poster') || '', genre: genre };
+    });
   } else if (kind === 'movie' || kind === 'ott') {
     const key = PropertiesService.getScriptProperties().getProperty('TMDB_KEY');
     if (!key) return { ok: true, items: [] };

@@ -59,7 +59,9 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .rank3 .grip svg{width:12px;height:16px;fill:#8d8580}
 .rank3 .row:not(.filled) .grip{visibility:hidden}
 .stepbox .rank3 select{width:84px;flex:none;height:44px;padding:0 24px 0 10px;font-size:14px;margin-left:0;background-position:right 9px center}
-.stepbox .rank3 input{flex:1;min-width:0;height:44px;padding:0 12px;font-size:14px}
+.rank3 .acwrap{flex:1;min-width:0}
+.stepbox .rank3 input{width:100%;min-width:0;height:44px;padding:0 12px;font-size:14px}
+.stepbox .rank3 input.has-cover{padding-left:44px}
 .f .nope{display:flex;margin-bottom:0;align-items:center;gap:8px;margin-top:4px;color:#6b5e58;font-size:14px;line-height:18px;cursor:pointer}
 .stepbox .nope input{width:18px;height:18px;margin:0;padding:0;accent-color:#2e9853}
 .f.dim{opacity:.4}
@@ -319,9 +321,9 @@ const STEPS = [
     { no: '7', title: '올해의 가수', fields: [{ key: 'b_singer', label: '', ph: '가수 이름', type: 'text', nudge: true }] },
   ]},
   { eyebrow: '{name}님을', title: '웃게 해 준 콘텐츠', note: '재밌는 것은 같이 보면 더 재밌으니까', qs: [
-    { no: '8', title: '올해의 유튜브 채널', fields: [{ key: 'b_youtube', label: '', ph: '채널이나 영상 이름', type: 'text', nudge: true }] },
+    { no: '8', title: '올해의 유튜브 채널', fields: [{ key: 'b_youtube', label: '', ph: '유튜브 채널이나 영상 제목을 알려주세요', type: 'text', nudge: true }] },
     { no: '9', title: '올해의 예능', fields: [{ key: 'b_variety', label: '', ph: '예능 제목을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'ott' }] },
-    { no: '10', title: '올해의 유명인', fields: [{ key: 'b_celeb', label: '', ph: '이름', type: 'text', nudge: true }] },
+    { no: '10', title: '올해의 유명인', fields: [{ key: 'b_celeb', label: '', ph: '이름(또는 활동명)을 입력해 주세요', type: 'text', nudge: true }] },
   ]},
   { eyebrow: '{name}님의', title: '푹 빠졌던 공연', note: '콘서트, 연극, 뮤지컬부터 길거리 버스킹까지도', qs: [
     { no: '11', title: '좋았던 공연을 떠올려 보세요', fields: [
@@ -333,8 +335,8 @@ const STEPS = [
     { no: '14', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
   ]},
   { eyebrow: '{name}님에게', title: '좋았던 공간', note: '자주 갔던 곳도 감동을 줬던 곳도 좋아요', qs: [
-    { no: '15', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '장소 이름', type: 'text', nudge: true }] },
-    { no: '16', title: '올해의 여행', fields: [{ key: 'b_trip', label: '', ph: '어디로', type: 'text', nudge: true }, { key: 'b_trip_why', label: '언제 누구와 함께 갔나요?', type: 'area', why: true }] },
+    { no: '15', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '어떤 곳이었어요?', type: 'text', nudge: true }] },
+    { no: '16', title: '올해의 여행', fields: [{ key: 'b_trip', label: '', ph: '딱 한 곳의 여행지를 뽑는다면?', type: 'text', nudge: true }, { key: 'b_trip_why', label: '언제 누구와 함께 갔나요?', type: 'area', why: true }] },
   ]},
   { eyebrow: '{name}님의', title: '도전, 2026', note: '뭐든 큰 결심이 필요했을테니까 :)', qs: [
     { no: '17', title: '올해 새로 시작한 것', fields: [{ key: 'q6_start', label: '', ph: '시작하고 싶었지만 하지 못했던 것을 적어도 좋아요', type: 'area' }] },
@@ -508,7 +510,7 @@ function fieldHtml(f) {
     const k = `${f.key}_kind${n}`, nm = `${f.key}_name${n}`;
     return `<div class="row"><span class="no">${n}위</span>` +
       `<select data-key="${k}" required><option value="">종류</option>${f.kinds.map(o => `<option${data[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>` +
-      `<input type="text" data-key="${nm}" value="${esc(data[nm] || '')}" placeholder="공연 이름">` +
+      `<div class="acwrap">${data[nm + '_img'] ? `<img class="cover" src="${esc(data[nm + '_img'])}" alt="">` : ''}<input type="text" data-key="${nm}" data-ac="show" autocomplete="off" value="${esc(data[nm] || '')}" placeholder="공연 이름"${data[nm + '_img'] ? ' class="has-cover"' : ''}><div class="ac hidden"></div></div>` +
       `<button type="button" class="grip" aria-label="${n}위 순서 바꾸기"><svg viewBox="0 0 12 16"><path d="M6 1l5 5.5H1zM6 15l-5-5.5h10z"/></svg></button></div>`;
   }).join('') + '</div>';
   if (f.type === 'addmore') return `<button type="button" class="f addmore" onclick="addMore(this)">${esc(f.ph)}<i></i></button>`;
@@ -597,6 +599,16 @@ function setupRank(box) {
   const swap = (a, b) => {
     const fa = rows[a].querySelectorAll('[data-key]'), fb = rows[b].querySelectorAll('[data-key]');
     fa.forEach((el, i) => { const t = el.value; el.value = fb[i].value; fb[i].value = t; });
+    // 포스터도 같이 옮긴다
+    const wa = rows[a].querySelector('.acwrap'), wb = rows[b].querySelector('.acwrap');
+    const ka = wa.querySelector('input').dataset.key + '_img', kb = wb.querySelector('input').dataset.key + '_img';
+    const ia = data[ka] || '', ib = data[kb] || '';
+    [[wa, ka, ib], [wb, kb, ia]].forEach(([w, k, src]) => {
+      data[k] = src;
+      let img = w.querySelector('.cover');
+      if (src) { if (!img) { img = document.createElement('img'); img.className = 'cover'; img.alt = ''; w.prepend(img); } img.src = src; } else if (img) img.remove();
+      w.querySelector('input').classList.toggle('has-cover', !!src);
+    });
     [...fa, ...fb].forEach(el => el.dispatchEvent(new Event('change')));
   };
   // 종류나 이름 중 하나라도 적은 줄에만 손잡이(⇅)를 보인다
