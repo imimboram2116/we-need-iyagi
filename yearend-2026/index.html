@@ -94,6 +94,9 @@ select:invalid{color:#a39890}
 .stepbox .eyebrow,#login .eyebrow{color:var(--primary)}  /* 제목 위 글씨는 제목 색과 같게 */
 #login .card{border:0;background:transparent}
 #login .hintp{font-size:12px}
+.stepbox .foot{position:relative;z-index:0;display:block;margin:-4px 0 0;padding:0 2px;font-size:12px;line-height:1.4;color:var(--sub)}
+.stepbox a.foot{text-decoration:underline}
+.stepbox[data-step="14"] .foot{color:#cfe8d6}  /* 진한 초록 배경: 설명글과 같은 색 */
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
 .q-title{font-weight:500;line-height:25.6px}
@@ -331,7 +334,7 @@ const STEPS = [
   { eyebrow: '{name}님의', title: '푹 빠졌던 공연', note: '콘서트, 연극, 뮤지컬부터 길거리 버스킹까지도', qs: [
     { no: '11', title: '좋았던 공연을 떠올려 보세요', fields: [
       { key: 'perf', label: '', type: 'rank3', kinds: ['콘서트', '뮤지컬', '연극', '팝업', '전시', '스포츠', '클래식', '무용', '아동극', '기타'] } ] },
-  ]},
+  ], skip: '봤던 공연이 없어도 괜찮아요' },
   { eyebrow: '{name}님을', title: '기쁘게 해준 맛도리', note: '맛있었던 순간을 떠올려 보세요', qs: [
     { no: '12', title: '가장 맛있었던 음식', fields: [{ key: 'b_food_best', label: '', ph: '올해도 소울푸드가 가장 맛있었을지도?', type: 'text', nudge: true }] },
     { no: '13', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
@@ -354,7 +357,7 @@ const STEPS = [
     { no: '22', title: '가장 많이 다퉜던 사람', fields: [{ key: 'q_fight', label: '', type: 'text' }] },
     { no: '23', title: '끝내 이해하지 못했던 사람', fields: [{ key: 'q_misunderstood', label: '', type: 'text' }] },
     { no: '24', title: '사실은 끊어내고 싶었던 사람', fields: [{ key: 'q_cutoff', label: '', type: 'text' }] },
-  ]},
+  ], foot: '비밀보장! 걱정하지 마세요.' },
   { eyebrow: '{name}님이 사랑하는', title: '{name}', note: '올해의 나를 칭찬해 주세요', qs: [
     { no: '23', title: '올해의 나에게 점수를 준다면', fields: [
       { key: 'q11_score', label: '', type: 'score' },
@@ -366,9 +369,9 @@ const STEPS = [
   ]},
   { eyebrow: '{name}님이 들었던', title: '이야기가 필요해', note: '재밌게 들었던 에피소드가 있다면 추천해 주세요', qs: [
     { no: '26', title: '가장 재밌었던 에피소드', fields: [
-      { key: 'q12', label: '회차', type: 'text' },
+      { key: 'q12', label: '회차', type: 'pick', ph: '에피소드 고르기', opts: ['Ep1 이야기가 필요하세요?', 'Ep2 새해에는 무엇을 손절할까?', 'Ep3 명절을 노리는 콘텐츠가 있다?', 'Ep4 잘 사고 있나요?', 'Ep5 봄이 그렇게 좋냐?', 'Ep6 거짓말도 능력일까?', 'Ep7 인공지능과 사랑할 수 있을까?', 'Ep8 「서브스턴스」 외모 특집', 'Ep9 「남매의 여름밤」 가정의 달 특집', 'Ep10 팟캐스트 왜 하냐고요?', 'Ep11 나는 무엇과 싸우고 있나?', 'Ep12 퇴근 후 2시간이 생긴다면?', 'Ep13 서울국제도서전 특집', 'Ep14 롱리스너 특집', 'Ep15 소문난 잔치 특집', 'Ep16 남일구경 특집', 'Ep17 코스피 특집', 'Ep18 영화 오디세이 뒷북 후기', 'Ep19 「더 커뮤니티」 시즌 2 리뷰 (1~4화)', 'Ep20 「더 커뮤니티」 시즌 2 최종화 리뷰', 'Ep21 「가능한 사랑」 리뷰', 'Ep22 왜 일하는가', 'Ep23 스위니토드'] },
       { key: 'q12_why', label: '', ph: '왜 재밌었어요?', type: 'area' } ] },
-  ]},
+  ], foot: '혹시.. 이야기가 필요해를 모르시나요?', footHref: 'https://www.youtube.com/channel/UCRQXu1PqRn_JZzDO_Os9jNA' },
   { eyebrow: '{name}님이 더 잘 될', title: '2027년', note: '내년의 나를 미리 응원해 주세요', qs: [
     { no: '27', title: '꼭 이루어졌으면 하는 목표 또는 꿈', fields: [{ key: 'q_goal', label: '', type: 'area' }] },
     { no: '28', title: '내년의 나에게', fields: [{ key: 'q17', label: '', type: 'area' }] },
@@ -545,6 +548,10 @@ function fieldHtml(f) {
   else if (f.type === 'none') {  // '생각이 안나요': 누르면 바로 위 칸을 흐리게 막고, 풀면 다시 쓸 수 있다
     input = `<label class="nope"><input type="checkbox" id="${id}" data-key="${f.key}"${data[f.key] ? ' checked' : ''}> ${esc(f.label)}</label>`;
   }
+  else if (f.type === 'pick') {  // 정해진 목록에서 고르기 (에피소드)
+    input = `<select id="${id}" data-key="${f.key}" required><option value="">${esc(f.ph || '고르기')}</option>` +
+      f.opts.map(o => `<option${data[f.key] === o ? ' selected' : ''}>${esc(o)}</option>`).join('') + '</select>';
+  }
   else if (f.type === 'number') input = `<input type="number" min="0" max="100" inputmode="numeric" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
   else if (f.ac) {
     const img = data[f.key + '_img'];
@@ -568,6 +575,7 @@ function buildForm() {
       <h2>${esc(s.title.replace('{name}', me ? me.name : ''))}</h2>
       ${s.note ? `<p class="lead">${s.note}</p>` : '<div style="height:16px"></div>'}
       <div class="card">${s.ref ? refHtml(s.ref) : s.qs.map(q => `<div class="q"><div class="q-title">${q.no}. ${q.title}</div>${q.fields.map(fieldHtml).join('')}</div>`).join('')}</div>
+      ${s.foot ? (s.footHref ? `<a class="foot" href="${s.footHref}" target="_blank" rel="noopener">${esc(s.foot)}</a>` : `<p class="foot">${esc(s.foot)}</p>`) : ''}
       ${s.skip ? `<button type="button" class="skip" onclick="go(step + 1)">${esc(s.skip)}</button>` : ''}
       ${sceneHtml(ILLUST['step' + i]) || `<img class="illust hidden" data-illust="step${i}" alt="">`}
     </div>`).join('');
