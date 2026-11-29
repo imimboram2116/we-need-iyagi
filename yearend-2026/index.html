@@ -36,17 +36,20 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .stepbox input,.stepbox select{height:44px;padding-top:8px;padding-bottom:8px}
 .stepbox textarea{min-height:68px;height:68px}
 /* 화면별 제목 색 */
-.stepbox[data-step="0"] h2{color:#f03832}.stepbox[data-step="1"] h2{color:#fef8d6}.stepbox[data-step="2"] h2{color:#ad5604}.stepbox[data-step="3"] h2{color:#fdfdfd}.stepbox[data-step="4"] h2{color:#4ebdfc}.stepbox[data-step="5"] h2{color:#fdfeed}
-.stepbox[data-step="5"] .eyebrow{color:#fd9191}
+.stepbox[data-step="0"] :is(h2,.eyebrow){color:#f03832}.stepbox[data-step="1"] :is(h2,.eyebrow){color:#fee335}.stepbox[data-step="2"] :is(h2,.eyebrow){color:#ad5604}.stepbox[data-step="3"] :is(h2,.eyebrow){color:#fdfdfd}.stepbox[data-step="4"] :is(h2,.eyebrow){color:#4ebdfc}.stepbox[data-step="5"] :is(h2,.eyebrow){color:#fdfeed}
 .stepbox[data-step="5"] .lead{color:#c9d2e3}
-.stepbox[data-step="10"] h2{color:#ffffff}
-.stepbox[data-step="11"] h2{color:#6cb9db}.stepbox[data-step="11"] .lead{color:#f1d3c6}
-.stepbox[data-step="13"] h2{color:#f791c6}.stepbox[data-step="13"] .lead{color:#cfe8d6}
-.stepbox[data-step="12"] h2{color:#6cb9db}
-.stepbox[data-step="14"] h2{color:#fde25a}
+.stepbox[data-step="10"] :is(h2,.eyebrow){color:#ffffff}
+.stepbox[data-step="11"] :is(h2,.eyebrow){color:#6cb9db}.stepbox[data-step="11"] .lead{color:#f1d3c6}
+.stepbox[data-step="13"] :is(h2,.eyebrow){color:#f791c6}.stepbox[data-step="13"] .lead{color:#cfe8d6}
+.stepbox[data-step="12"] :is(h2,.eyebrow){color:#6cb9db}
+.stepbox[data-step="14"] :is(h2,.eyebrow){color:#fde25a}
 /* 한 화면(약 390×654)에 그림까지 보이게 줄인 배치: 그림이 있는 1~6번째 질문 화면 */
 .stepbox .eyebrow,.stepbox h2,.stepbox .lead{position:relative;z-index:1}  /* 배경 그림이 제목을 덮지 않게 */
-::placeholder{color:#a39890}
+::placeholder{color:#a39890;font-size:14px;letter-spacing:0}  /* 안내 글씨: 모든 칸 같게 */
+select:invalid{color:#a39890}
+.stepbox .eyebrow,#login .eyebrow{color:var(--primary)}  /* 제목 위 글씨는 제목 색과 같게 */
+#login .card{border:0}
+#login .hintp{font-size:12px}
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
 .q-title{font-weight:500;line-height:25.6px}
@@ -130,7 +133,7 @@ select:invalid{color:var(--sub)}
     <div class="card">
       <div class="f"><label for="name">이름</label><input type="text" id="name" autocomplete="nickname"></div>
       <div class="f" style="margin-top:26px"><label for="pw">비밀번호 (숫자 4자리)</label><input type="password" id="pw" inputmode="numeric" maxlength="4" autocomplete="current-password"></div>
-      <p class="hintp">다시 들어올 때 같은 이름과 비밀번호를 쓰면 저장한 데까지 불러와요.</p>
+      <p class="hintp">다시 들어올 때 같은 이름으로 시작하면 저장한 데까지 불러와요.</p>
       <button class="btn" id="startBtn" type="button">시작하기</button>
       <div class="err" id="loginErr"></div>
     </div>
@@ -186,18 +189,18 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxd3U-zIoXR4BhS9PPKho56
 // 한 장짜리 그림은 경로만, 카드 뒤에 겹치는 장면은 { bg, height, overlap, layers } 로 적는다.
 //   overlap: 카드 아래쪽과 겹치는 높이(gap 이면 카드 아래로 띄우는 거리), layers: 장면 안 위치(left, top, w, h)와 그림 자르기(imgTop, imgH)
 const ILLUST = {
-  login: { gap: 82, height: 284, layers: [
-    { src: 'img/start.png', left: 64, top: 0, w: 279, h: 284, imgTop: '0.09%', imgH: '120.17%' },
+  login: { gap: -24, height: 284, layers: [
+    { src: 'img/start.png', left: 55, top: 0, w: 279, h: 284, imgTop: '0.09%', imgH: '120.17%' },
   ] },
-  step0: { bg: '#fdf6ed', height: 644, overlap: 447, layers: [
+  step0: { bg: '#fdf6ed', height: 644, overlap: 453, layers: [
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
-    { src: 'img/step0-char.png', left: 98, top: 416, w: 164, h: 218, cover: true },
+    { src: 'img/step0-char.png', left: 85, top: 452, w: 164, h: 218, cover: true },
   ] },
-  step1: { bg: '#b0c951', overlap: -4, height: 297, layers: [
+  step1: { bg: '#b0c951', overlap: -44, height: 297, layers: [
     { src: 'img/step1-char-v3.jpg', left: 69, top: 0, w: 258, h: 297, cover: true } ] },  // 올해 본 책 (Page 8 조정본)
-  step2: { bg: '#fed66d', overlap: -36, height: 316, layers: [  // 카드와 20px 띄움 (띄우는 거리가 16px을 넘으면 카드 아래 여백과 겹쳐 16을 더 빼서 적는다)
+  step2: { bg: '#fed66d', overlap: -60, height: 316, layers: [  // 카드와 20px 띄움 (띄우는 거리가 16px을 넘으면 카드 아래 여백과 겹쳐 16을 더 빼서 적는다)
     { src: 'img/step2-char.jpg', left: 46, top: 0, w: 304, h: 316, cover: true } ] },  // 올해 본 영화 (Page 8 최신 줄)
-  step3: { bg: '#9ae0fe', overlap: 426, height: 643, layers: [
+  step3: { bg: '#9ae0fe', overlap: 402, height: 643, layers: [
     { src: 'img/step3-cloud.png', left: 291, top: 0, w: 99, h: 100, cover: true },
     { src: 'img/step3-char-v3.jpg', left: 7, top: 322, w: 387, h: 321, imgTop: '-2.804%', imgH: '102.804%' } ] },  // 그림 387×330 중 위 9px는 잘림  // 올해 본 드라마: 제목 옆 구름 + 아래 그림 (Page 8 조정본)
   step4: { bg: '#fdf7e7', overlap: -51, height: 214, layers: [
@@ -206,7 +209,7 @@ const ILLUST = {
     { src: 'img/step5-char-v3.jpg', left: 0, top: 0, w: 357, h: 406, cover: true } ] },  // 올해의 콘텐츠 (Page 8 조정본), 상단 바는 흰색
   step6: { bg: '#1f1e1f url(img/step8-pattern.png) 0 0 / 150px 150px', top: '#fffffd', overlap: -16, height: 377, layers: [
     { src: 'img/step8-char.jpg', left: 57, top: 0, w: 267, h: 377, cover: true } ] },  // 올해의 음식: 케이크 그림의 점·반짝이 무늬를 배경에 깐다, 상단 바는 흰색
-  step7: { bg: '#fcdd34', top: '#fffffd', overlap: 412, height: 729, layers: [
+  step7: { bg: '#fcdd34', top: '#fffffd', overlap: 388, height: 729, layers: [
     { src: 'img/step7-girl.png', left: 256, top: 0, w: 134, h: 128, cover: true },
     { src: 'img/step7-main.png', left: 0, top: 387, w: 363, h: 342, cover: true } ] },  // 올해의 공간: 제목 옆 아이 + 아래 음표 (Page 8 최신 줄 조정본), 상단 바는 흰색
   step8: '',
@@ -233,33 +236,33 @@ const ILLUST = {
 
 const W = '이유는요?';
 const STEPS = [
-  { eyebrow: '{name}님의', title: '2026년 요약', note: '몸 풀기로 올해를 간단하게 돌아 보세요', qs: [
-    { no: '1', title: '올해를 한 단어로 줄이면?', fields: [
-      { key: 'q1', label: '', type: 'text' } ] },
+  { eyebrow: '{name}님의', title: '2026년 요약', note: '올해를 간단하게 돌아 보세요', qs: [
+    { no: '1', title: '올해를 하나의 단어로 말한다면?', fields: [
+      { key: 'q1', label: '', ph: '단어가 어렵다면 짧은 문장도 좋아요', type: 'text' } ] },
     { no: '2', title: '가장 인상에 남는 달?', fields: [
       { key: 'q2_month', label: '', type: 'month' },
-      { key: 'q1_why', label: '조금 더 설명해 주세요', type: 'area', why: true } ] },
+      { key: 'q1_why', label: '', ph: '무슨 일이 있었길래요?', type: 'area', why: true } ] },
   ]},
-  { eyebrow: '{name}님의', title: '책책책 책을 읽읍시다', note: '읽었던 책 중에 가장 좋았던 건 뭐였어요?', qs: [
-    { no: '3', title: '올해 본 책 3권', fields: [
+  { eyebrow: '{name}님의', title: '책책책 책을 읽읍시다', note: '소설, 에세이는 물론 자기 개발서도 다 좋아요', qs: [
+    { no: '3', title: '가장 좋았던 책 3권은?', fields: [
       { key: 'b_book1', label: '', ph: '1위', type: 'text', nudge: true, ac: 'book' },
       { key: 'b_book2', label: '', ph: '2위', type: 'text', nudge: true, ac: 'book' },
       { key: 'b_book3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'book' },
-      { key: 'b_book_why', label: '1위일 수 밖에 없는 이유가 있나요?', type: 'area', why: true } ] },
+      { key: 'b_book_why', label: '1위일 수 밖에 없는 이유가 있어요?', type: 'area', why: true } ] },
   ]},
-  { eyebrow: '{name}님의', title: '재밌게 본 영화가 있다면', note: '추천하고 싶은 영화가 있나요?', qs: [
-    { no: '4', title: '올해 본 영화 3편', fields: [
+  { eyebrow: '{name}님의', title: '재밌게 본 영화가 있다면', note: '꼭 올해 개봉한 작품이 아니어도 괜찮아요', qs: [
+    { no: '4', title: '가장 좋았던 영화는?', fields: [
       { key: 'b_movie', label: '', ph: '1위', type: 'text', nudge: true, ac: 'movie' },
       { key: 'b_movie2', label: '', ph: '2위', type: 'text', nudge: true, ac: 'movie' },
       { key: 'b_movie3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'movie' },
-      { key: 'b_movie_why', label: '1위일 수 밖에 없는 이유가 있나요?', type: 'area', why: true } ] },
+      { key: 'b_movie_why', label: '1위일 수 밖에 없는 이유가 있어요?', type: 'area', why: true } ] },
   ]},
   { eyebrow: '{name}님의', title: '마음에 담아 둔 드라마', note: '재밌게 봤던 드라마가 있나요?', qs: [
     { no: '5', title: '올해 본 드라마 3편', fields: [
       { key: 'b_ott', label: '', ph: '1위', type: 'text', nudge: true, ac: 'ott' },
       { key: 'b_ott2', label: '', ph: '2위', type: 'text', nudge: true, ac: 'ott' },
       { key: 'b_ott3', label: '', ph: '3위', type: 'text', nudge: true, ac: 'ott' },
-      { key: 'b_ott_why', label: '1위일 수 밖에 없는 이유가 있나요?', type: 'area', why: true } ] },
+      { key: 'b_ott_why', label: '1위일 수 밖에 없는 이유가 있어요?', type: 'area', why: true } ] },
   ]},
   { eyebrow: '{name}님의', title: '즐겨 들었던 노래들', note: '올해 가장 많이 들은 노래를 알려 주세요', qs: [
     { no: '6', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목 (치면 목록이 떠요)', type: 'text', nudge: true, ac: 'song' }] },
@@ -293,7 +296,7 @@ const STEPS = [
   ]},
   { eyebrow: '{name}님의', title: '나', note: '올해의 나를 돌아보는 시간이에요', qs: [
     { no: '22', title: '올해의 나에게 점수를 준다면 몇 점, 그 이유는?', fields: [
-      { key: 'q11_score', label: '', ph: '점수 (100점 만점)', type: 'number' },
+      { key: 'q11_score', label: '', type: 'score' },
       { key: 'q11_why', label: '', ph: '이유', type: 'area' } ] },
   ]},
   { eyebrow: '{name}님의', title: '나', note: '떠오르는 대로 편하게 적어 주세요', qs: [
@@ -447,11 +450,16 @@ function fieldHtml(f) {
   const v = esc(data[f.key] || '');
   const id = 'f_' + f.key;
   let input;
-  const ph = f.ph ? ` placeholder="${f.ph}"` : '';
+  const ph = (f.ph || f.label) ? ` placeholder="${esc(f.ph || f.label)}"` : '';  // 칸 위 설명글 대신 칸 안 안내 글씨
   if (f.type === 'area') input = `<textarea id="${id}" data-key="${f.key}"${ph}>${v}</textarea>`;
   else if (f.type === 'month') {
     input = `<select id="${id}" data-key="${f.key}" required><option value="">클릭하고 고르기</option>` +
       Array.from({ length: 12 }, (_, i) => `<option${data[f.key] === (i + 1) + '월' ? ' selected' : ''}>${i + 1}월</option>`).join('') + '</select>';
+  }
+  else if (f.type === 'score') {  // 점수: 10점 단위로 고르기
+    const cur = String(data[f.key] || '').replace('점', '');
+    input = `<select id="${id}" data-key="${f.key}" required><option value="">점수 고르기 (100점 만점)</option>` +
+      Array.from({ length: 11 }, (_, i) => 100 - i * 10).map(n => `<option value="${n}"${cur === String(n) ? ' selected' : ''}>${n}점</option>`).join('') + '</select>';
   }
   else if (f.type === 'number') input = `<input type="number" min="0" max="100" inputmode="numeric" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
   else if (f.ac) {
@@ -459,7 +467,7 @@ function fieldHtml(f) {
     input = `<div class="acwrap">${img ? `<img class="cover" src="${esc(img)}" alt="">` : ''}<input type="text" id="${id}" data-key="${f.key}" data-ac="${f.ac}" value="${v}" autocomplete="off"${img ? ' class="has-cover"' : ''}${ph}><div class="ac hidden"></div></div>`;
   }
   else input = `<input type="text" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
-  return `<div class="f${f.why ? ' why' : ''}" data-f="${f.key}">${f.label ? `<label for="${id}">${f.label}</label>` : ''}${input}` +
+  return `<div class="f${f.why ? ' why' : ''}" data-f="${f.key}">${input}` +
     '</div>';
 }
 // 부록: 참고용 표 (입력 칸 없음)
