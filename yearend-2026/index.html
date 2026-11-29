@@ -49,8 +49,10 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .stepbox[data-step="7"] :is(h2,.eyebrow){color:#fd096b}
 .stepbox[data-step="8"] :is(h2,.eyebrow){color:#0397db}
 #login .lead{font-size:14px}
+.score output{display:block;font-family:"BR B","Pretendard Variable",sans-serif;font-size:28px;line-height:35px;color:#6cb9db}
+.score input[type=range]{width:100%;height:28px;padding:0;margin:4px 0 0;accent-color:#6cb9db;background:none;border:0}
 /* 나: 점수는 상자 없이 큰 글씨로 */
-.stepbox select[data-key="q11_score"]{font-family:"BR B","Pretendard Variable",sans-serif;font-size:28px;color:#6cb9db;border:0;background:transparent;padding:0;height:auto;line-height:35px}
+/* (예전 점수 목록) */ .stepbox select[data-key="q11_score"]{font-family:"BR B","Pretendard Variable",sans-serif;font-size:28px;color:#6cb9db;border:0;background:transparent;padding:0;height:auto;line-height:35px}
 .stepbox select[data-key="q11_score"]:invalid{color:#a39890;font-size:20px}
 /* 한 화면(약 390×654)에 그림까지 보이게 줄인 배치: 그림이 있는 1~6번째 질문 화면 */
 .stepbox .eyebrow,.stepbox h2,.stepbox .lead{position:relative;z-index:1}  /* 배경 그림이 제목을 덮지 않게 */
@@ -227,10 +229,10 @@ const ILLUST = {
     { src: 'img/challenge-char.png', left: 48, top: 428, w: 294, h: 268, cover: true } ] },  // 올해의 도전: 위 새 두 마리 + 아래 그림, 위치는 Page 8과 같게 (새 y 39, 그림 y 467)
   step9: { bg: '#8ed7fe', top: '#fffffd', overlap: 95, height: 480, layers: [
     { src: 'img/people-char.jpg', left: 0, top: 0, w: 390, h: 480, cover: true } ] },  // 올해의 사람: 하늘색 배경 + 바다 별 그림, 윗부분이 카드 뒤로 38px (Page 8 최신 줄)
-  step10: { bg: '#81331d', top: '#fffffd', overlap: -12, height: 318, layers: [
+  step10: { bg: '#81331d', top: '#fffffd', overlap: 28, height: 318, layers: [
     { src: 'img/step12-char.png', left: 61, top: 0, w: 255, h: 318, cover: true } ] },  // 나: 갈색 배경 + 그림, 카드 아래 3px (Page 8 최신 줄)
   step11: { bg: '#f3eee8', top: '#fffffd', overlap: 384, height: 657, layers: [
-    { src: 'img/me2-char.png', left: 249, top: 0, w: 141, h: 156, cover: true },
+    { src: 'img/me2-small.png', left: 249, top: 0, w: 141, h: 156, cover: true },
     { src: 'img/me2-char.png', left: 131, top: 369, w: 260, h: 288, cover: true } ] },  // 나 2: 제목 옆 작은 그림 + 카드 아래 큰 그림  // 나 (두 번째): 밝은 베이지 배경 + 제목 옆 그림, 카드 뒤로 들어감 (Page 8 최신 줄)
   step12: { bg: '#19763b', top: '#fffffd', overlap: -85, height: 200, layers: [
     { src: 'img/step13-book.png', left: 33, top: 9, w: 357, h: 191, cover: true },
@@ -309,7 +311,7 @@ const STEPS = [
     { no: '22', title: '올해 나한테 가장 힘이 되었던 말', fields: [{ key: 'q_word', label: '', type: 'area' }] },
     { no: '23', title: '올해 내가 뒤바꾼 생각', fields: [{ key: 'q10', label: '', type: 'area' }] },
   ]},
-  { eyebrow: '{name}님, 들어본 적 있나요?', title: '이야기가 필요해', note: '재밌게 들었던 에피소드가 있다면 추천해 주세요', qs: [
+  { eyebrow: '{name}님이 들었던', title: '이야기가 필요해', note: '재밌게 들었던 에피소드가 있다면 추천해 주세요', qs: [
     { no: '24', title: '가장 재밌었던 에피소드', fields: [
       { key: 'q12', label: '회차', type: 'text' },
       { key: 'q12_why', label: '', ph: '왜 재밌었어요?', type: 'area' } ] },
@@ -462,10 +464,10 @@ function fieldHtml(f) {
     input = `<select id="${id}" data-key="${f.key}" required><option value="">클릭하고 고르기</option>` +
       Array.from({ length: 12 }, (_, i) => `<option${data[f.key] === (i + 1) + '월' ? ' selected' : ''}>${i + 1}월</option>`).join('') + '</select>';
   }
-  else if (f.type === 'score') {  // 점수: 10점 단위로 고르기
+  else if (f.type === 'score') {  // 점수: 0~100점, 1점 단위로 밀어서 고르기
     const cur = String(data[f.key] || '').replace('점', '');
-    input = `<select id="${id}" data-key="${f.key}" required><option value="">눌러서 고르기</option>` +
-      Array.from({ length: 11 }, (_, i) => 100 - i * 10).map(n => `<option value="${n}"${cur === String(n) ? ' selected' : ''}>${n}점</option>`).join('') + '</select>';
+    input = `<div class="score"><output id="${id}_out">${cur ? cur + '점' : '밀어서 고르기'}</output>` +
+      `<input type="range" min="0" max="100" step="1" id="${id}" data-key="${f.key}" value="${cur || 50}" oninput="this.previousElementSibling.textContent = this.value + '점'"></div>`;
   }
   else if (f.type === 'number') input = `<input type="number" min="0" max="100" inputmode="numeric" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
   else if (f.ac) {
