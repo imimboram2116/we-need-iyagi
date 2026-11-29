@@ -65,7 +65,7 @@ table.ref td:first-child{white-space:nowrap}
 #login .f{margin-top:0}
 .f label{display:block;font-size:14px;line-height:1.4;color:var(--sub);margin-bottom:4px}
 .scene{--w:min(100vw,680px);position:relative;z-index:0;width:var(--w);margin-left:calc((100% - var(--w)) / 2);margin-bottom:-120px}
-.scene{overflow:hidden}
+.scene{overflow:visible}  /* 그림은 각 틀(.layer)이 자른다. 위로 올린 그림이 잘리지 않게 */
 .scene .layer{position:absolute;overflow:hidden}
 .scene .layer img{position:absolute;left:0;width:100%;display:block}
 input[type=text],input[type=password],input[type=number],select,textarea{
@@ -539,7 +539,7 @@ function fitScene() {
   const cardEnd = box.querySelector('.card').getBoundingClientRect().bottom + document.body.scrollTop + $('bottombar').offsetHeight;
   const limit = Math.max(screenH(), cardEnd);
   scene.style.height = Math.min(full, limit - top) + 'px';
-  // 화면이 짧아 그림 아래가 잘리면 그만큼 그림을 위로 올린다 (윗부분은 카드 뒤로 들어감)
+  // 화면이 짧아 그림 아래가 잘리면 그 그림만 위로 올린다 (윗부분은 카드 뒤로 들어감). 제목 옆 장식은 그대로
   scene.querySelectorAll('.layer').forEach(l => {
     l.style.transform = '';
     const over = top + l.offsetTop + l.offsetHeight - limit;
