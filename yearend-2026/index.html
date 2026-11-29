@@ -539,11 +539,15 @@ function fitScene() {
   const cardEnd = box.querySelector('.card').getBoundingClientRect().bottom + document.body.scrollTop + $('bottombar').offsetHeight;
   const limit = Math.max(screenH(), cardEnd);
   scene.style.height = Math.min(full, limit - top) + 'px';
-  // 화면이 짧아 그림 아래가 잘리면 그 그림만 위로 올린다 (윗부분은 카드 뒤로 들어감). 제목 옆 장식은 그대로
+  // 화면이 짧으면 그림은 Figma 위치·크기 그대로 두고 화면 아래 끝에서 잘라낸다
   scene.querySelectorAll('.layer').forEach(l => {
-    l.style.transform = '';
-    const over = top + l.offsetTop + l.offsetHeight - limit;
-    if (over > 0) l.style.transform = `translateY(${-over}px)`;
+    const im = l.querySelector('img');
+    if (l.dataset.h) { l.style.height = l.dataset.h; im.style.height = l.dataset.ih; } else { l.dataset.h = l.style.height; l.dataset.ih = im.style.height; }
+    const t = top + l.offsetTop, h = l.offsetHeight;
+    if (t + h > limit && limit > t) {
+      if (im.style.height.endsWith('%')) im.style.height = h * parseFloat(im.style.height) / 100 + 'px';  // 그림 크기는 그대로 두고 틀만 줄인다
+      l.style.height = (limit - t) + 'px';
+    }
   });
 }
 // 보이는 화면 높이 (창이 고정이라 브라우저 막대가 접히지 않아 높이가 바뀌지 않는다)
