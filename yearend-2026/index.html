@@ -606,25 +606,33 @@ function fitScene() {
   const sc = ILLUST['step' + box.dataset.step];
   if (sc && sc.fixTop != null) {  // 그림을 화면 위에서 정한 자리에 고정: 상자가 길어져도 그림은 안 밀리고 상자가 그림 위를 덮는다
     scene.style.marginTop = '0px'; scene.style.top = '0px';  // 여백 겹침(margin collapse)을 피하려고 margin 대신 top으로 옮긴다
-    scene.style.top = (sc.fixTop - (scene.getBoundingClientRect().top + document.body.scrollTop)) + 'px';
+    const off = sc.fixTop - (scene.getBoundingClientRect().top + document.body.scrollTop);
+    scene.style.top = off + 'px';
+    scene.style.marginBottom = (off - 120) + 'px';  // 옮긴 만큼 아래 자리도 맞춰 페이지가 괜히 길어지지 않게
   }
   scene.style.height = scene.dataset.h || scene.style.height;
   scene.dataset.h = scene.style.height;
   const full = scene.offsetHeight;
   const top = scene.getBoundingClientRect().top + document.body.scrollTop;
   const cardEnd = box.querySelector('.card').getBoundingClientRect().bottom + document.body.scrollTop + $('bottombar').offsetHeight;
-  const limit = Infinity;  // 그림은 자르지 않는다 (2026-11-29 람보님 요청)
-  scene.style.height = Math.min(full, limit - top) + 'px';
-  // 화면이 짧으면 그림은 Figma 위치·크기 그대로 두고 화면 아래 끝에서 잘라낸다
-  scene.querySelectorAll('.layer').forEach(l => {
-    const im = l.querySelector('img');
-    if (l.dataset.h) { l.style.height = l.dataset.h; im.style.height = l.dataset.ih; } else { l.dataset.h = l.style.height; l.dataset.ih = im.style.height; }
-    const t = top + l.offsetTop, h = l.offsetHeight;
-    if (t + h > limit && limit > t) {
-      if (im.style.height.endsWith('%')) im.style.height = h * parseFloat(im.style.height) / 100 + 'px';  // 그림 크기는 그대로 두고 틀만 줄인다
-      l.style.height = (limit - t) + 'px';
-    }
-  });
+  // 평소엔 모든 카드를 화면 한 장 크기로 맞추고 그림은 화면 끝에서 자른다.
+  // 상자가 길어져 화면을 넘을 때(책 칸 추가, 키보드 등)만 페이지가 늘어나고, 그때 그림은 자르지 않는다
+  const crop = limit => {
+    scene.style.height = Math.min(full, limit - top) + 'px';
+    // 그림은 Figma 위치·크기 그대로 두고 limit 아래만 잘라낸다
+    scene.querySelectorAll('.layer').forEach(l => {
+      const im = l.querySelector('img');
+      if (l.dataset.h) { l.style.height = l.dataset.h; im.style.height = l.dataset.ih; } else { l.dataset.h = l.style.height; l.dataset.ih = im.style.height; }
+      const t = top + l.offsetTop, h = l.offsetHeight;
+      if (t + h > limit && limit > t) {
+        if (im.style.height.endsWith('%')) im.style.height = h * parseFloat(im.style.height) / 100 + 'px';  // 그림 크기는 그대로 두고 틀만 줄인다
+        l.style.height = (limit - t) + 'px';
+      }
+    });
+  };
+  // 화면 끝에서 잘라 봤는데도 페이지가 화면보다 길면(상자가 늘어남, 키보드 등) 그림을 자르지 않는다
+  crop(screenH());
+  if (cardEnd > screenH() || document.body.style.paddingBottom || document.body.scrollHeight > screenH() + 1) crop(Infinity);
 }
 // 보이는 화면 높이 (창이 고정이라 브라우저 막대가 접히지 않아 높이가 바뀌지 않는다)
 function screenH() { return document.body.clientHeight; }
@@ -633,9 +641,9 @@ document.addEventListener('gesturestart', e => e.preventDefault());  // iOS 두 
 // 키보드가 올라오면 아래에 키보드 높이만큼 빈 자리를 만들고, 입력 중인 칸이 키보드 위로 보이게 올린다
 function keepFieldVisible() {
   const el = document.activeElement, vv = window.visualViewport;
-  if (!vv || !el || !el.matches('input:not([type=hidden]),textarea')) { document.body.style.paddingBottom = ''; return; }
+  if (!vv || !el || !el.matches('input:not([type=hidden]),textarea')) { if (document.body.style.paddingBottom) { document.body.style.paddingBottom = ''; fitScene(); } return; }
   const kb = Math.max(0, window.innerHeight - vv.height);
-  document.body.style.paddingBottom = kb ? kb + 'px' : '';
+  if (document.body.style.paddingBottom !== (kb ? kb + 'px' : '')) { document.body.style.paddingBottom = kb ? kb + 'px' : ''; fitScene(); }
   const r = el.getBoundingClientRect(), seeTop = vv.offsetTop + 50, seeBottom = vv.offsetTop + vv.height - 16;
   if (r.bottom > seeBottom) document.body.scrollBy(0, r.bottom - seeBottom);
   else if (r.top < seeTop) document.body.scrollBy(0, r.top - seeTop);
