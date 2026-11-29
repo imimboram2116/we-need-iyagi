@@ -53,9 +53,10 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .stepbox[data-step="1"] textarea{display:block}
 .stars{display:flex;align-items:center;height:45px;padding-left:13px}
 .stars span{flex:1;color:#a39890;font-size:14px}
-.stars button{width:41.8px;height:45px;padding:0;margin:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.stars svg{width:36px;height:36px;fill:none;stroke:#e6e8cf;stroke-width:1.2;stroke-linejoin:round}
-.stars button.on svg{fill:#fee335;stroke:#f0c800}
+.stars button{position:relative;width:41.8px;height:45px;padding:0;margin:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.stars svg{width:36px;height:36px;flex:none;fill:none;stroke:#e6e8cf;stroke-width:1.2;stroke-linejoin:round}
+.stars i{position:absolute;left:2.9px;top:4.5px;height:36px;overflow:hidden;pointer-events:none}  /* 채운 별: 폭만큼만 보여서 반 별도 된다 */
+.stars i svg{fill:#fee335;stroke:#f0c800}
 .stepbox .f.more{margin-top:8px}
 .stepbox .addmore{display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;margin-top:15px;padding:0 15px 0 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:#a39890;font:inherit;font-size:14px;text-align:left;cursor:pointer}
 .addmore i{position:relative;width:18px;height:18px;border:1px solid #a39890;border-radius:50%}
@@ -485,10 +486,11 @@ function fieldHtml(f) {
     input = `<div class="score"><output id="${id}_out">${cur ? cur + '점' : '밀어서 고르기'}</output>` +
       `<input type="range" min="0" max="100" step="1" id="${id}" data-key="${f.key}" value="${cur || 50}" oninput="this.previousElementSibling.textContent = this.value + '점'"></div>`;
   }
-  else if (f.type === 'stars') {  // 별점 1~5: 누른 별까지 채운다, 같은 별을 다시 누르면 지운다
+  else if (f.type === 'stars') {  // 별점 0.5~5: 별 왼쪽 반을 누르면 0.5점, 오른쪽 반은 1점. 같은 점수를 다시 누르면 지운다
     const cur = +data[f.key] || 0;
-    input = `<div class="stars"><span>별점</span><input type="hidden" id="${id}" data-key="${f.key}" value="${cur || ''}">` +
-      [1, 2, 3, 4, 5].map(n => `<button type="button" class="${n <= cur ? 'on' : ''}" aria-label="${n}점" onclick="setStars(this, ${n})"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg></button>`).join('') + '</div>';
+    const star = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>';
+    input = `<div class="stars"><span>${cur ? '별점 ' + cur + '점' : '별점'}</span><input type="hidden" id="${id}" data-key="${f.key}" value="${cur || ''}">` +
+      [1, 2, 3, 4, 5].map(n => `<button type="button" aria-label="${n}점" onclick="setStars(this, ${n}, event)">${star}<i style="width:${Math.max(0, Math.min(1, cur - n + 1)) * 100}%">${star}</i></button>`).join('') + '</div>';
   }
   else if (f.type === 'number') input = `<input type="number" min="0" max="100" inputmode="numeric" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
   else if (f.ac) {
@@ -517,8 +519,7 @@ function buildForm() {
       ${sceneHtml(ILLUST['step' + i]) || `<img class="illust hidden" data-illust="step${i}" alt="">`}
     </div>`).join('');
   setIllust();
-  $('form').querySelectorAll('.addmore').forEach(b => b.classList.toggle('hidden', !b.parentNode.querySelector('.f.more.hidden')));
-  $('form').querySelectorAll('.addmore').forEach(b => { const sk = b.closest('.stepbox').querySelector('.skip'); if (sk && b.parentNode.querySelector('.f.more:not(.hidden)')) sk.classList.add('hidden'); });
+  $('form').querySelectorAll('.addmore').forEach(b => refreshMore(b.closest('.stepbox')));
   $('form').querySelectorAll('[data-key]').forEach(el => {
     const on = () => {
       data[el.dataset.key] = el.value;
@@ -526,6 +527,7 @@ function buildForm() {
       setStatus('저장 안 됨');
       const box = el.closest('.f');
       if (el.value.trim()) box.classList.remove('empty');
+      if (el.closest('.stepbox').querySelector('.addmore')) refreshMore(el.closest('.stepbox'));
       clearTimeout(on.t); on.t = setTimeout(saveLocal, 400);
     };
     el.addEventListener('input', on);
@@ -537,20 +539,30 @@ function buildForm() {
   $('steps').querySelectorAll('button').forEach(b => b.onclick = () => go(+b.dataset.go));
 }
 // 별점 누르기
-function setStars(btn, n) {
+function setStars(btn, n, e) {
   const box = btn.parentNode, el = box.querySelector('input');
-  const v = +el.value === n ? '' : String(n);
+  const r = btn.getBoundingClientRect();
+  const pick = e && e.clientX - r.left < r.width / 2 ? n - 0.5 : n;
+  const v = +el.value === pick ? '' : String(pick);
   el.value = v;
-  box.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k < +v));
+  box.querySelector('span').textContent = v ? '별점 ' + v + '점' : '별점';
+  box.querySelectorAll('button').forEach((b, k) => b.querySelector('i').style.width = Math.max(0, Math.min(1, +v - k)) * 100 + '%');
   el.dispatchEvent(new Event('change'));
 }
 // '한권 더': 숨은 칸을 하나씩 연다 (1위 포함 최대 3권). 그림은 그대로, 상자만 길어진다
 function addMore(btn) {
   const next = btn.parentNode.querySelector('.f.more.hidden');
   if (next) { next.classList.remove('hidden'); next.querySelector('input').focus(); }
-  const skip = btn.closest('.stepbox').querySelector('.skip');
-  if (skip) skip.classList.add('hidden');  // 책을 적는 중이면 '없어도 괜찮아요'는 숨긴다
-  btn.classList.toggle('hidden', !btn.parentNode.querySelector('.f.more.hidden'));
+  refreshMore(btn.closest('.stepbox'));
+}
+// 1위 제목이 비어 있으면 '없어도 괜찮아요'만, 적으면 '한권 더'만 보인다 (더 열 칸이 없으면 '한권 더'도 숨김)
+function refreshMore(box) {
+  const btn = box.querySelector('.addmore'), skip = box.querySelector('.skip');
+  if (!btn) return;
+  const first = box.querySelector('.f:not(.more) input[type=text]');
+  const has = !!(first && first.value.trim());
+  btn.classList.toggle('hidden', !has || !box.querySelector('.f.more.hidden'));
+  if (skip) skip.classList.toggle('hidden', has);
   fitScene();
 }
 function markNudges(i) {
@@ -586,8 +598,8 @@ function fitScene() {
   if (!scene) return;
   const sc = ILLUST['step' + box.dataset.step];
   if (sc && sc.fixTop != null) {  // 그림을 화면 위에서 정한 자리에 고정: 상자가 길어져도 그림은 안 밀리고 상자가 그림 위를 덮는다
-    scene.style.marginTop = '0px';
-    scene.style.marginTop = (sc.fixTop - (scene.getBoundingClientRect().top + document.body.scrollTop)) + 'px';
+    scene.style.marginTop = '0px'; scene.style.top = '0px';  // 여백 겹침(margin collapse)을 피하려고 margin 대신 top으로 옮긴다
+    scene.style.top = (sc.fixTop - (scene.getBoundingClientRect().top + document.body.scrollTop)) + 'px';
   }
   scene.style.height = scene.dataset.h || scene.style.height;
   scene.dataset.h = scene.style.height;
