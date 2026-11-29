@@ -515,7 +515,16 @@ function fitScene() {
   const full = scene.offsetHeight;
   const top = scene.getBoundingClientRect().top + window.scrollY;
   const cardEnd = box.querySelector('.card').getBoundingClientRect().bottom + window.scrollY + $('bottombar').offsetHeight;
-  scene.style.height = Math.min(full, Math.max(window.innerHeight, cardEnd) - top) + 'px';
+  scene.style.height = Math.min(full, Math.max(screenH(), cardEnd) - top) + 'px';
+}
+// 주소창·도구 막대가 접혔을 때의 화면 높이(100lvh). 펼쳐진 높이로 자르면 막대가 접힐 때 아래가 빈 띠로 남는다.
+function screenH() {
+  const p = document.createElement('div');
+  p.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden';
+  document.body.appendChild(p);
+  const h = p.offsetHeight;
+  p.remove();
+  return Math.max(h, window.innerHeight);
 }
 window.addEventListener('resize', fitScene);
 document.addEventListener('gesturestart', e => e.preventDefault());  // iOS 두 손가락 확대 막기
