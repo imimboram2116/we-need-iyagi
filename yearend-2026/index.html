@@ -100,7 +100,7 @@ select:invalid{color:#a39890}
 .stepbox .eyebrow,#login .eyebrow{color:var(--primary)}  /* 제목 위 글씨는 제목 색과 같게 */
 #login .card{border:0;background:transparent}
 #login .hintp{font-size:12px}
-.stepbox .foot{position:relative;z-index:1;display:block;margin:-4px 0 0;padding:0 2px;font-size:12px;line-height:1.4;color:var(--sub)}
+.stepbox .foot{position:relative;z-index:1;display:block;margin:-4px 0 0;padding:0 2px;font-size:14px;line-height:1.4;text-align:center;color:var(--sub)}  /* Figma: 14px 가운데 */
 body.darkbg .skip{color:#e6ddd3;border-bottom-color:#e6ddd3}  /* 어두운 배경: 설명 글씨와 같은 색 */
 .stepbox[data-step="7"] .skip{color:#cfe8d6;border-bottom-color:#cfe8d6}  /* 진한 초록 배경: 설명글과 같은 색 */
 .q{margin-bottom:26px}
@@ -294,7 +294,7 @@ const ILLUST = {
     { src: 'img/drink3-35.png', left: 316, top: 27, w: 45, h: 34, cover: true },
     { src: 'img/drink3-36.png', left: 292, top: 0, w: 37, h: 68, cover: true },
     { src: 'img/drink3-37.png', left: 65, top: 282, w: 173, h: 74, cover: true } ] },
-  step11: { fixTop: 402, bg: 'url(img/spend-ivory.png) 0 0 / 164.4px 164.4px, #fe91d0', overlap: 30, height: 430, layers: [  // 소비요정 (Figma 745-751): 그림 속 질감 그대로, 그림 위는 분홍, 아래는 아이보리
+  step11: { fixTop: 352, bg: 'url(img/spend-ivory.png) 0 0 / 164.4px 164.4px, #fe91d0', overlap: 30, height: 430, layers: [  // 소비요정 (Figma 745-751): 그림 속 질감 그대로, 그림 위는 분홍, 아래는 아이보리
     { color: 'url(img/spend-pink.png) 0 0 / 164.4px 164.4px', left: -1000, top: -700, w: 2390, h: 1000.9 },  // 분홍 하늘: 화면 위부터 그림 속 눈밭 경계(그림 위에서 301px)까지, 그 아래는 화면 배경(아이보리)
     { src: 'img/spend-char.jpg', left: 0, top: 0, w: 390, h: 430, cover: true, wide: { src: 'img/spend-char-wide.jpg', left: -34.2, top: -58.6, w: 438.3, h: 547.9 } } ] },
   step12: { fixTop: 76.5, bg: '#fcdd34', top: '#fffffd', overlap: 382, height: 729, layers: [
@@ -313,7 +313,7 @@ const ILLUST = {
   step17: { fixTop: 227, bg: '#f7cf6c url(img/thoughts2-texture.png) 0 0 / 95.5px 95.5px', overlap: 206, height: 628, layers: [  // 2026의 생각들 2 (Figma 737-601, 그림 745-792): 그림 속 노란 바탕 질감을 배경에 깐다, 그림 윗부분이 카드 뒤로
     { src: 'img/thoughts2-char-v2.jpg', left: 0, top: 0, w: 390, h: 628, cover: true } ] },
   step18: { fixTop: 359.5, bg: '#81331d', top: '#fffffd', overlap: 28, height: 318, layers: [
-    { src: 'img/step12-char.png', left: 61, top: 0, w: 255, h: 318, cover: true } ] },  // 나: 갈색 배경 + 그림, 카드 아래 3px (Page 8 최신 줄)
+    { src: 'img/step12-char-nobg.png', left: 61, top: 0, w: 255, h: 318, cover: true } ] },  // 나: 갈색 배경 + 그림, 카드 아래 3px (Page 8 최신 줄)
   step19: { fixTop: 50.1, bg: '#f3eee8', top: '#fffffd', overlap: 384, height: 657, layers: [
     { src: 'img/me2-small.png', left: 249, top: 0, w: 141, h: 156, cover: true },
     { src: 'img/me2-char.png', left: 131, top: 369, w: 260, h: 288, cover: true, wide: { src: 'img/me2-char-wide.jpg', left: 131, top: 369.1, w: 310.2, h: 287.9, fade: false } } ] },  // 나 2: 제목 옆 작은 그림 + 카드 아래 큰 그림  // 나 (두 번째): 밝은 베이지 배경 + 제목 옆 그림, 카드 뒤로 들어감 (Page 8 최신 줄)
