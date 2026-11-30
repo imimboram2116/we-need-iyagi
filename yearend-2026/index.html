@@ -40,23 +40,23 @@ body.darkbg .stepbox .lead{color:#e6ddd3}  /* 제목 아래 설명: 밝은 배�
 .stepbox textarea{min-height:68px;height:68px}
 .stepbox textarea:placeholder-shown{overflow:hidden}  /* 비어 있을 때 두 줄 안내 글씨 때문에 스크롤 막대가 생기지 않게 (두 줄은 다 보임) */
 /* 화면별 제목 색 */
-.stepbox[data-step="0"] :is(h2,.eyebrow){color:#f03832}.stepbox[data-step="1"] :is(h2,.eyebrow){color:#fee335}.stepbox[data-step="2"] :is(h2,.eyebrow){color:#ad5604}.stepbox[data-step="3"] :is(h2,.eyebrow){color:#fdfdfd}.stepbox[data-step="4"] :is(h2,.eyebrow){color:#4ebdfc}.stepbox[data-step="5"] :is(h2,.eyebrow){color:#fdfeed}
-.stepbox[data-step="13"] :is(h2,.eyebrow){color:#fdf9eb}
-.stepbox[data-step="14"] :is(h2,.eyebrow){color:#ffffff}
-.stepbox[data-step="17"] :is(h2,.eyebrow){color:#6cb9db}
-.stepbox[data-step="19"] :is(h2,.eyebrow){color:#f791c6}
-.stepbox[data-step="18"] :is(h2,.eyebrow){color:#85492c}
+.stepbox[data-step="0"] :is(h2,.eyebrow){color:#f03832}.stepbox[data-step="3"] :is(h2,.eyebrow){color:#fee335}.stepbox[data-step="1"] :is(h2,.eyebrow){color:#ad5604}.stepbox[data-step="2"] :is(h2,.eyebrow){color:#fdfdfd}.stepbox[data-step="5"] :is(h2,.eyebrow){color:#4ebdfc}.stepbox[data-step="4"] :is(h2,.eyebrow){color:#fdfeed}
+.stepbox[data-step="14"] :is(h2,.eyebrow){color:#fdf9eb}
+.stepbox[data-step="15"] :is(h2,.eyebrow){color:#ffffff}
+.stepbox[data-step="18"] :is(h2,.eyebrow){color:#6cb9db}
+.stepbox[data-step="7"] :is(h2,.eyebrow){color:#f791c6}
+.stepbox[data-step="19"] :is(h2,.eyebrow){color:#85492c}
 .stepbox[data-step="20"] :is(h2,.eyebrow){color:#fde25a}
 .stepbox[data-step="8"] :is(h2,.eyebrow){color:#ff93ad}
-.stepbox[data-step="11"] :is(h2,.eyebrow){color:#fd096b}
-.stepbox[data-step="12"] :is(h2,.eyebrow){color:#0397db}
-.stepbox[data-step="15"] :is(h2,.eyebrow){color:#0397db}
-.stepbox[data-step="6"] :is(h2,.eyebrow){color:#fce58c}
+.stepbox[data-step="12"] :is(h2,.eyebrow){color:#fd096b}
+.stepbox[data-step="13"] :is(h2,.eyebrow){color:#0397db}
+.stepbox[data-step="16"] :is(h2,.eyebrow){color:#0397db}
+.stepbox[data-step="11"] :is(h2,.eyebrow){color:#fce58c}
 .stepbox[data-step="9"] :is(h2,.eyebrow){color:#8e330e}
 .stepbox[data-step="10"] :is(h2,.eyebrow){color:#fefefe}
-.stepbox[data-step="16"] :is(h2,.eyebrow){color:#18693d}
+.stepbox[data-step="17"] :is(h2,.eyebrow){color:#18693d}
 #login .lead{font-size:14px}
-.stepbox[data-step="7"] :is(h2,.eyebrow){color:#fef3a1}
+.stepbox[data-step="6"] :is(h2,.eyebrow){color:#fef3a1}
 /* 공연: 1~3위 줄 (순위 글씨를 끌어 순서 바꾸기) */
 .rank3{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .rank3 .row{display:flex;align-items:center;gap:8px;background:transparent;border-radius:10px}
@@ -73,7 +73,7 @@ body.darkbg .stepbox .lead{color:#e6ddd3}  /* 제목 아래 설명: 밝은 배�
 .stepbox .nope input{width:18px;height:18px;margin:0;padding:0;accent-color:#2e9853}
 .f.dim{opacity:.4}
 /* 책: 별점, 한권 더, 건너뛰기 */
-.stepbox:is([data-step="1"],[data-step="2"],[data-step="3"]) textarea{display:block}
+.stepbox:is([data-step="3"],[data-step="1"],[data-step="2"]) textarea{display:block}
 .stars{display:flex;align-items:center;height:45px;padding-left:13px}
 .stars span{flex:1;color:#a39890;font-size:14px}
 .stars button{position:relative;width:41.8px;height:45px;padding:0;margin:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -102,7 +102,7 @@ select:invalid{color:#a39890}
 #login .hintp{font-size:12px}
 .stepbox .foot{position:relative;z-index:1;display:block;margin:-4px 0 0;padding:0 2px;font-size:12px;line-height:1.4;color:var(--sub)}
 body.darkbg .skip{color:#e6ddd3;border-bottom-color:#e6ddd3}  /* 어두운 배경: 설명 글씨와 같은 색 */
-.stepbox[data-step="19"] .skip{color:#cfe8d6;border-bottom-color:#cfe8d6}  /* 진한 초록 배경: 설명글과 같은 색 */
+.stepbox[data-step="7"] .skip{color:#cfe8d6;border-bottom-color:#cfe8d6}  /* 진한 초록 배경: 설명글과 같은 색 */
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
 .q-title{font-weight:500;line-height:25.6px}
@@ -267,22 +267,22 @@ const ILLUST = {
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
     { src: 'img/step0-char.png', left: 85, top: 452, w: 164, h: 218, cover: true },
   ] },
-  step1: { bg: '#b0c951', fixTop: 496, overlap: 0, height: 297, layers: [
-    { src: 'img/step1-char-v3.jpg', left: 69, top: 0, w: 258, h: 297, cover: true } ] },  // 올해 본 책 (Page 8 조정본)
-  step2: { bg: '#fed66d', fixTop: 509, overlap: 0, height: 316, layers: [  // 카드와 20px 띄움 (띄우는 거리가 16px을 넘으면 카드 아래 여백과 겹쳐 16을 더 빼서 적는다)
+  step1: { bg: '#fed66d', fixTop: 509, overlap: 0, height: 316, layers: [  // 카드와 20px 띄움 (띄우는 거리가 16px을 넘으면 카드 아래 여백과 겹쳐 16을 더 빼서 적는다)
     { src: 'img/step2-char.jpg', left: 46, top: 0, w: 304, h: 316, cover: true } ] },  // 올해 본 영화 (Page 8 최신 줄)
-  step3: { bg: '#9ae0fe', fixTop: 69, overlap: 0, height: 643, layers: [
+  step2: { bg: '#9ae0fe', fixTop: 69, overlap: 0, height: 643, layers: [
     { src: 'img/step3-cloud.png', left: 291, top: 0, w: 99, h: 100, cover: true, wide: { src: 'img/step3-cloud-wide.jpg', left: 290.9, top: -1.9, w: 131.4, h: 101.7, fade: false } },
     { src: 'img/step3-char-v3.jpg', left: 7, top: 322, w: 387, h: 321, imgTop: '-2.804%', imgH: '102.804%', wide: { src: 'img/step3-char.jpg', left: 7, top: 310.8, w: 593.1, h: 334.2 } } ] },  // 그림 387×330 중 위 9px는 잘림  // 올해 본 드라마: 제목 옆 구름 + 아래 그림 (Page 8 조정본)
-  step4: { fixTop: 405.9, bg: '#fdf7e7', overlap: -51, height: 214, layers: [
-    { src: 'img/step4-char-v3.png', left: 63, top: 0, w: 240, h: 214, cover: true } ] },  // 올해의 노래 (Page 8 조정본, 그림 속 내용이 화면 가운데 오게)
-  step5: { fixTop: 476.5, bg: '#204079', top: '#fffffd', overlap: -8, height: 406, layers: [
+  step3: { bg: '#b0c951', fixTop: 496, overlap: 0, height: 297, layers: [
+    { src: 'img/step1-char-v3.jpg', left: 69, top: 0, w: 258, h: 297, cover: true } ] },  // 올해 본 책 (Page 8 조정본)
+  step4: { fixTop: 476.5, bg: '#204079', top: '#fffffd', overlap: -8, height: 406, layers: [
     { src: 'img/step5-char-v3.jpg', left: 0, top: 0, w: 357, h: 406, cover: true, wide: { src: 'img/step5-char-wide.jpg', left: -17.6, top: -31.1, w: 374.6, h: 468.2, fade: false } } ] },  // 올해의 콘텐츠 (Page 8 조정본), 상단 바는 흰색
-  step6: { fixTop: 402, bg: 'url(img/spend-ivory.png) 0 0 / 164.4px 164.4px, #fe91d0', overlap: 30, height: 430, layers: [  // 소비요정 (Figma 745-751): 그림 속 질감 그대로, 그림 위는 분홍, 아래는 아이보리
-    { color: 'url(img/spend-pink.png) 0 0 / 164.4px 164.4px', left: -1000, top: -700, w: 2390, h: 1000.9 },  // 분홍 하늘: 화면 위부터 그림 속 눈밭 경계(그림 위에서 301px)까지, 그 아래는 화면 배경(아이보리)
-    { src: 'img/spend-char.jpg', left: 0, top: 0, w: 390, h: 430, cover: true, wide: { src: 'img/spend-char-wide.jpg', left: -34.2, top: -58.6, w: 438.3, h: 547.9 } } ] },
-  step7: { bg: '#0555c9 url(img/perf-texture.png) 0 0 / 27.6px 27.6px', fixTop: 440, overlap: 0, height: 252, layers: [  // 공연 (Figma 732-521, 그림 745-720): 그림 속 파란 바탕 질감을 배경에 깐다. 사이트 상자가 Figma보다 길어 '봤던 공연이 없어도' 글씨(400~424px) 아래인 440px에 둔다 (Figma는 386)
+  step5: { fixTop: 405.9, bg: '#fdf7e7', overlap: -51, height: 214, layers: [
+    { src: 'img/step4-char-v3.png', left: 63, top: 0, w: 240, h: 214, cover: true } ] },  // 올해의 노래 (Page 8 조정본, 그림 속 내용이 화면 가운데 오게)
+  step6: { bg: '#0555c9 url(img/perf-texture.png) 0 0 / 27.6px 27.6px', fixTop: 440, overlap: 0, height: 252, layers: [  // 공연 (Figma 732-521, 그림 745-720): 그림 속 파란 바탕 질감을 배경에 깐다. 사이트 상자가 Figma보다 길어 '봤던 공연이 없어도' 글씨(400~424px) 아래인 440px에 둔다 (Figma는 386)
     { src: 'img/perf-char-v3.jpg', left: 84, top: 0, w: 236, h: 252, cover: true } ] },
+  step7: { fixTop: 425.9, bg: '#19763b', top: '#fffffd', overlap: -85, height: 200, layers: [
+    { src: 'img/step13-book.png', left: 33, top: 9, w: 357, h: 191, cover: true },
+    { src: 'img/step13-pin.png', left: 238, top: 0, w: 102, h: 64, cover: true } ] },  // 웃는 얼굴은 책 위에 (나중에 적은 그림이 위로 온다)  // 이야기가 필요해: 초록 배경 + 책 위 골프 그림 (Page 8 최신 줄)
   step8: { fixTop: 495.5, bg: '#1f1e1f url(img/step8-pattern.png) 0 0 / 150px 150px', top: '#fffffd', overlap: -43, height: 377, layers: [
     { src: 'img/cake-nobg.png', left: 61, top: 0, w: 267, h: 377, cover: true } ] },  // 올해의 음식: 케이크 그림의 점·반짝이 무늬를 배경에 깐다, 상단 바는 흰색
   step9: { fixTop: 477, bg: '#7db6fc', overlap: 0, height: 283, layers: [  // 배부른 소리 (Figma 737-697)
@@ -293,29 +293,29 @@ const ILLUST = {
     { src: 'img/drink2-35.jpg', left: 316, top: 27, w: 45, h: 34, cover: true },
     { src: 'img/drink2-36.jpg', left: 292, top: 0, w: 37, h: 68, cover: true },
     { src: 'img/drink2-37.jpg', left: 62, top: 302, w: 173, h: 74, cover: true } ] },
-  step11: { fixTop: 76.5, bg: '#fcdd34', top: '#fffffd', overlap: 382, height: 729, layers: [
+  step11: { fixTop: 402, bg: 'url(img/spend-ivory.png) 0 0 / 164.4px 164.4px, #fe91d0', overlap: 30, height: 430, layers: [  // 소비요정 (Figma 745-751): 그림 속 질감 그대로, 그림 위는 분홍, 아래는 아이보리
+    { color: 'url(img/spend-pink.png) 0 0 / 164.4px 164.4px', left: -1000, top: -700, w: 2390, h: 1000.9 },  // 분홍 하늘: 화면 위부터 그림 속 눈밭 경계(그림 위에서 301px)까지, 그 아래는 화면 배경(아이보리)
+    { src: 'img/spend-char.jpg', left: 0, top: 0, w: 390, h: 430, cover: true, wide: { src: 'img/spend-char-wide.jpg', left: -34.2, top: -58.6, w: 438.3, h: 547.9 } } ] },
+  step12: { fixTop: 76.5, bg: '#fcdd34', top: '#fffffd', overlap: 382, height: 729, layers: [
     { src: 'img/step7-girl.png', left: 256, top: 0, w: 134, h: 128, cover: true },
     { src: 'img/step7-main.png', left: 0, top: 387, w: 363, h: 342, cover: true } ] },  // 올해의 공간: 제목 옆 아이 + 아래 음표 (Page 8 최신 줄 조정본), 상단 바는 흰색
-  step12: { fixTop: 39.1, bg: '#fdf5e0', overlap: 395, height: 696, layers: [
+  step13: { fixTop: 39.1, bg: '#fdf5e0', overlap: 395, height: 696, layers: [
     { src: 'img/challenge-bird1.png', left: 154, top: 0, w: 98, h: 74, cover: true },
     { src: 'img/challenge-bird2.png', left: 300, top: 54, w: 79, h: 62, cover: true },
     { src: 'img/challenge-char.png', left: 48, top: 428, w: 294, h: 268, cover: true } ] },  // 올해의 도전: 위 새 두 마리 + 아래 그림, 위치는 Page 8과 같게 (새 y 39, 그림 y 467)
-  step13: { fixTop: 462, bg: '#ff8cc9', top: '#fffffd', overlap: 0, height: 434, layers: [  // 그 사람 (Figma 726-445)
+  step14: { fixTop: 462, bg: '#ff8cc9', top: '#fffffd', overlap: 0, height: 434, layers: [  // 그 사람 (Figma 726-445)
     { src: 'img/people-heart.jpg', left: 27, top: 0, w: 347, h: 434, cover: true } ] },
-  step14: { fixTop: 374, bg: '#8ed7fe', top: '#fffffd', overlap: 0, height: 480, layers: [  // 또 다른 사람 (Figma 725-203)
+  step15: { fixTop: 374, bg: '#8ed7fe', top: '#fffffd', overlap: 0, height: 480, layers: [  // 또 다른 사람 (Figma 725-203)
     { src: 'img/people-char.jpg', left: 0, top: 0, w: 390, h: 480, cover: true, wide: { src: 'img/people-char-wide.jpg', left: -130.3, top: -129.6, w: 652.3, h: 815.4 } } ] },  // 올해의 사람: 하늘색 배경 + 바다 별 그림, 윗부분이 카드 뒤로 38px (Page 8 최신 줄)
-  step15: { fixTop: 434, bg: '#f6f5f1', overlap: 0, height: 225, layers: [  // 2026의 생각들 1 (Figma 737-577)
+  step16: { fixTop: 434, bg: '#f6f5f1', overlap: 0, height: 225, layers: [  // 2026의 생각들 1 (Figma 737-577)
     { src: 'img/thoughts1-char.jpg', left: 50, top: 0, w: 288, h: 225, cover: true } ] },
-  step16: { fixTop: 227, bg: '#f7cf6c url(img/thoughts2-texture.png) 0 0 / 95.5px 95.5px', overlap: 206, height: 628, layers: [  // 2026의 생각들 2 (Figma 737-601, 그림 745-792): 그림 속 노란 바탕 질감을 배경에 깐다, 그림 윗부분이 카드 뒤로
+  step17: { fixTop: 227, bg: '#f7cf6c url(img/thoughts2-texture.png) 0 0 / 95.5px 95.5px', overlap: 206, height: 628, layers: [  // 2026의 생각들 2 (Figma 737-601, 그림 745-792): 그림 속 노란 바탕 질감을 배경에 깐다, 그림 윗부분이 카드 뒤로
     { src: 'img/thoughts2-char-v2.jpg', left: 0, top: 0, w: 390, h: 628, cover: true } ] },
-  step17: { fixTop: 359.5, bg: '#81331d', top: '#fffffd', overlap: 28, height: 318, layers: [
+  step18: { fixTop: 359.5, bg: '#81331d', top: '#fffffd', overlap: 28, height: 318, layers: [
     { src: 'img/step12-char.png', left: 61, top: 0, w: 255, h: 318, cover: true } ] },  // 나: 갈색 배경 + 그림, 카드 아래 3px (Page 8 최신 줄)
-  step18: { fixTop: 50.1, bg: '#f3eee8', top: '#fffffd', overlap: 384, height: 657, layers: [
+  step19: { fixTop: 50.1, bg: '#f3eee8', top: '#fffffd', overlap: 384, height: 657, layers: [
     { src: 'img/me2-small.png', left: 249, top: 0, w: 141, h: 156, cover: true },
     { src: 'img/me2-char.png', left: 131, top: 369, w: 260, h: 288, cover: true, wide: { src: 'img/me2-char-wide.jpg', left: 131, top: 369.1, w: 310.2, h: 287.9, fade: false } } ] },  // 나 2: 제목 옆 작은 그림 + 카드 아래 큰 그림  // 나 (두 번째): 밝은 베이지 배경 + 제목 옆 그림, 카드 뒤로 들어감 (Page 8 최신 줄)
-  step19: { fixTop: 425.9, bg: '#19763b', top: '#fffffd', overlap: -85, height: 200, layers: [
-    { src: 'img/step13-book.png', left: 33, top: 9, w: 357, h: 191, cover: true },
-    { src: 'img/step13-pin.png', left: 238, top: 0, w: 102, h: 64, cover: true } ] },  // 웃는 얼굴은 책 위에 (나중에 적은 그림이 위로 온다)  // 이야기가 필요해: 초록 배경 + 책 위 골프 그림 (Page 8 최신 줄)
   step20: { fixTop: 30.1, bg: '#282828', top: '#fffffd', overlap: 404, height: 872, layers: [
     { src: 'img/nextyear-char.jpg', left: 0, top: 349, w: 390, h: 523, imgTop: '-9.751%', imgH: '100%', wide: { src: 'img/nextyear-char-wide.jpg', left: -20.8, top: 298, w: 461.5, h: 576.9 } },
     { src: 'img/nextyear-stars1.jpg', left: 0, top: 240, w: 390, h: 181, cover: true, wide: { src: 'img/nextyear-stars1-wide.jpg', left: -36.5, top: 240, w: 461.5, h: 181.2 } },
@@ -333,15 +333,6 @@ const STEPS = [
       { key: 'q2_month', label: '', type: 'month' },
       { key: 'q1_why', label: '', ph: '무슨 일이 있었길래요?', type: 'area', why: true } ] },
   ]},
-  { eyebrow: '{name}님의', title: '책책책 책을 읽읍시다', note: '소설, 에세이는 물론 자기 개발서도 다 좋아요', qs: [
-    { no: '3', title: '가장 재밌게 읽었던 책', fields: [
-      { key: 'b_book1', label: '1위', ph: '책 제목을 입력해요', type: 'text', nudge: true, ac: 'book' },
-      { key: 'b_book1_rate', label: '별점', type: 'stars' },
-      { key: 'b_book_why', label: '추천사', ph: '{name}님이 1위로 선정한 책에 추천사를 써주세요', type: 'area' },
-      { key: 'b_book2', label: '2위', ph: '책 제목을 입력해요', type: 'text', ac: 'book', more: true, opt: true },
-      { key: 'b_book3', label: '3위', ph: '책 제목을 입력해요', type: 'text', ac: 'book', more: true, opt: true },
-      { type: 'addmore', ph: '하나만 추천하기 아쉽다면 한권 더' } ] },
-  ], skip: '읽은 책이 없어도 괜찮아요' },
   { eyebrow: '{name}님이', title: '재밌게 본 영화가 있다면', note: '꼭 올해 개봉한 작품이 아니어도 괜찮아요', qs: [
     { no: '4', title: '가장 재밌게 본 영화', fields: [
       { key: 'b_movie', label: '1위', ph: '영화 제목을 입력해요', type: 'text', nudge: true, ac: 'movie' },
@@ -355,43 +346,57 @@ const STEPS = [
     { no: '5', title: '가장 재밌게 본 드라마', fields: [
       { key: 'b_ott', label: '1위', ph: '드라마 제목을 입력해요', type: 'text', nudge: true, ac: 'ott' },
       { key: 'b_ott_rate', label: '별점', type: 'stars' },
-      { key: 'b_ott_why', label: '추천사', ph: '{name}님의 올해의 드라마가 된 이유가 있을까요?', type: 'area' },
+      { key: 'b_ott_why', label: '추천사', ph: '{name}님의 올해의 드라마가 된 이유가 있나요?', type: 'area' },
       { key: 'b_ott2', label: '2위', ph: '드라마 제목을 입력해요', type: 'text', ac: 'ott', more: true, opt: true },
       { key: 'b_ott3', label: '3위', ph: '드라마 제목을 입력해요', type: 'text', ac: 'ott', more: true, opt: true },
       { type: 'addmore', ph: '하나만 추천하기 아쉽다면 한편 더' } ] },
   ], skip: '본 드라마가 없어도 괜찮아요' },
-  { eyebrow: '{name}님이', title: '즐겨 들었던 멜로디', note: '걷거나 운전하면서 또는 자기 전에 마음을 달래준 노래가 있나요', qs: [
-    { no: '6', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'song' }] },
-    { no: '7', title: '올해의 가수', fields: [{ key: 'b_singer', label: '', ph: '가수 이름', type: 'text', nudge: true }] },
-  ]},
+  { eyebrow: '{name}님의', title: '책책책 책을 읽읍시다', note: '소설, 에세이는 물론 자기 개발서도 다 좋아요', qs: [
+    { no: '3', title: '가장 재밌게 읽었던 책', fields: [
+      { key: 'b_book1', label: '1위', ph: '책 제목을 입력해요', type: 'text', nudge: true, ac: 'book' },
+      { key: 'b_book1_rate', label: '별점', type: 'stars' },
+      { key: 'b_book_why', label: '추천사', ph: '{name}님이 1위로 선정한 책에 추천사를 써주세요', type: 'area' },
+      { key: 'b_book2', label: '2위', ph: '책 제목을 입력해요', type: 'text', ac: 'book', more: true, opt: true },
+      { key: 'b_book3', label: '3위', ph: '책 제목을 입력해요', type: 'text', ac: 'book', more: true, opt: true },
+      { type: 'addmore', ph: '하나만 추천하기 아쉽다면 한권 더' } ] },
+  ], skip: '읽은 책이 없어도 괜찮아요' },
   { eyebrow: '{name}님을', title: '웃게 해 준 콘텐츠', note: '재밌는 것은 같이 보면 더 재밌으니까', qs: [
     { no: '8', title: '올해의 유튜브 채널', fields: [{ key: 'b_youtube', label: '', ph: '유튜브 채널이나 영상 제목을 알려주세요', type: 'text', nudge: true }] },
     { no: '9', title: '올해의 예능', fields: [{ key: 'b_variety', label: '', ph: '예능 제목을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'ott' }] },
-    { no: '10', title: '올해의 유명인', fields: [{ key: 'b_celeb', label: '', ph: '이름(또는 활동명)을 입력해 주세요', type: 'text', nudge: true }] },
+    { no: '10', title: '올해의 유명인', fields: [{ key: 'b_celeb', label: '', ph: '이름 (또는 활동명)을 입력해 주세요', type: 'text', nudge: true }] },
   ]},
-  { eyebrow: '{name}님은', title: '소비요정인가요?', note: '잘 샀고 잘 샀다', qs: [  // Figma 745-751
-    { no: '', title: '올해 구매한 것 중에 가장 비쌌던', fields: [{ key: 'b_spend_big', label: '', ph: '얼마면 돼...', type: 'text', nudge: true }] },
-    { no: '', title: '올해 소비한 것 중에 가장 잘한', fields: [{ key: 'b_spend_best', label: '', ph: '가치가 높았다거나 가성비, 가심비 측면도 좋고요', type: 'text', nudge: true }] },
-    { no: '', title: '갖고 싶었지만 구매하지 못한', fields: [{ key: 'b_spend_wish', label: '', ph: '(눈물을 훔치며)', type: 'text', nudge: true }] },
+  { eyebrow: '{name}님이', title: '즐겨 들었던 멜로디', note: '걷거나 운전하면서 또는 자기 전에 마음을 달래준 노래가 있나요', qs: [
+    { no: '6', title: '올해의 노래', fields: [{ key: 'b_song', label: '', ph: '노래 제목을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'song' }] },
+    { no: '7', title: '올해의 가수', fields: [{ key: 'b_singer', label: '', ph: '{name}님이 사랑하는 뮤지션은 누구인가요?', type: 'text', nudge: true }] },
   ]},
   { eyebrow: '{name}님의', title: '푹 빠졌던 공연', note: '콘서트, 연극, 뮤지컬부터 길거리 버스킹까지도', qs: [
     { no: '11', title: '좋았던 공연을 떠올려 보세요', fields: [
       { key: 'perf', label: '', type: 'rank3', kinds: ['콘서트', '뮤지컬', '연극', '팝업', '전시', '스포츠', '클래식', '무용', '아동극', '기타'] } ] },
   ], skip: '봤던 공연이 없어도 괜찮아요' },
+  { eyebrow: '{name}님이 들었던', title: '이야기가 필요해', note: '재밌게 들었던 회차가 있다면 알려 주세요', qs: [
+    { no: '26', title: '가장 재밌었던 에피소드', fields: [
+      { key: 'q12', label: '회차', type: 'pick', ph: '에피소드 고르기', opts: ['Ep1 이야기가 필요하세요?', 'Ep2 새해에는 무엇을 손절할까?', 'Ep3 명절을 노리는 콘텐츠가 있다?', 'Ep4 잘 사고 있나요?', 'Ep5 봄이 그렇게 좋냐?', 'Ep6 거짓말도 능력일까?', 'Ep7 인공지능과 사랑할 수 있을까?', 'Ep8 「서브스턴스」 외모 특집', 'Ep9 「남매의 여름밤」 가정의 달 특집', 'Ep10 팟캐스트 왜 하냐고요?', 'Ep11 나는 무엇과 싸우고 있나?', 'Ep12 퇴근 후 2시간이 생긴다면?', 'Ep13 서울국제도서전 특집', 'Ep14 롱리스너 특집', 'Ep15 소문난 잔치 특집', 'Ep16 남일구경 특집', 'Ep17 코스피 특집', 'Ep18 영화 오디세이 뒷북 후기', 'Ep19 「더 커뮤니티」 시즌 2 리뷰 (1~4화)', 'Ep20 「더 커뮤니티」 시즌 2 최종화 리뷰', 'Ep21 「가능한 사랑」 리뷰', 'Ep22 왜 일하는가', 'Ep23 스위니토드'] },
+      { key: 'q12_why', label: '', ph: '칭찬 한 마디는 우리를 춤추게 해요', type: 'area' } ] },
+  ], foot: '혹시.. 이야기가 필요해를 모르시나요?', footHref: 'https://www.youtube.com/channel/UCRQXu1PqRn_JZzDO_Os9jNA' },
   { eyebrow: '{name}님을', title: '기쁘게 해준 맛도리', note: '맛있었던 순간을 떠올려 보세요', qs: [
     { no: '12', title: '가장 맛있었던 음식', fields: [{ key: 'b_food_best', label: '', ph: '올해도 소울푸드가 가장 맛있었을지도?', type: 'text', nudge: true }] },
-    { no: '', title: '내가 자주 해먹었던 음식', fields: [{ key: 'b_food_cook', label: '', ph: '라면도 요리예요', type: 'text', nudge: true }] },
-    { no: '', title: '올해 처음 먹어본 음식', fields: [{ key: 'b_food_first', label: '', ph: '처음 먹고 깜짝 놀란 맛이 있었나요?', type: 'text', nudge: true }] },
+    { no: '', title: '내가 자주 해먹었던 음식', fields: [{ key: 'b_food_cook', label: '', ph: '라면도 요리로 칩시다', type: 'text', nudge: true }] },
+    { no: '', title: '올해 처음 먹어본 음식', fields: [{ key: 'b_food_first', label: '', ph: '두쫀쿠, 버터떡, 과일모찌, 머랭롤...', type: 'text', nudge: true }] },
   ]},
   { eyebrow: '{name}님의', title: '배부른 소리', note: '맛집 리스트 좀 풀어 보시죠', qs: [  // Figma 737-697
-    { no: '', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
-    { no: '', title: '가장 힘들게 먹었던 음식점', fields: [{ key: 'b_food_hard', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
+    { no: '', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', ph: '자주 가면 그게 맛집이죠', type: 'text', nudge: true, ac: 'place' }] },
+    { no: '', title: '가장 힘들게 먹었던 음식점', fields: [{ key: 'b_food_hard', label: '', ph: '웨이팅이 길었을 수도, 길찾기가 힘들었을 수도...', type: 'text', nudge: true, ac: 'place' }] },
     { no: '', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }, { key: 'b_food_new_none', label: '기억이 안나요', type: 'none', opt: true }] },
   ]},
   { eyebrow: '{name}님~', title: '술이 들어간다 쭉쭉쭉', note: '지나친 음주는... 같이 마셔요', qs: [  // Figma 737-661
-    { no: '', title: '기억나는 술자리', fields: [{ key: 'q_drink_memory', label: '', ph: '언제, 누구랑, 어디서였어요?', type: 'area' }] },
-    { no: '', title: '올해 나의 추천 페어링', fields: [{ key: 'q_pairing', label: '', ph: '이 술엔 이 안주! 꼭 같이 먹어야 하는 조합', type: 'area' }] },
+    { no: '', title: '기억나는 술자리', fields: [{ key: 'q_drink_memory', label: '', ph: '언제 어디서의 기억이었는지 떠올려 보세요', type: 'area' }] },
+    { no: '', title: '올해 나의 추천 페어링', fields: [{ key: 'q_pairing', label: '', ph: '이 술에 이 안주! 올해 즐겼던 최애 조합은 뭐였어요?', type: 'area' }] },
   ], skip: '금주중이예요' },
+  { eyebrow: '{name}님의', title: '내돈내산 솔직 후기', note: '잘 샀고 잘 샀다', qs: [  // Figma 745-751
+    { no: '', title: '올해 구매한 것 중에 가장 비쌌던', fields: [{ key: 'b_spend_big', label: '', ph: '얼마면 돼...', type: 'text', nudge: true }] },
+    { no: '', title: '올해 소비한 것 중에 가장 잘한', fields: [{ key: 'b_spend_best', label: '', ph: '가치가 높았다거나 가성비, 가심비 측면도 좋고요', type: 'text', nudge: true }] },
+    { no: '', title: '갖고 싶었지만 구매하지 못한', fields: [{ key: 'b_spend_wish', label: '', ph: '(눈물을 훔치며)', type: 'text', nudge: true }] },
+  ]},
   { eyebrow: '{name}님에게', title: '좋았던 공간', note: '자주 갔던 곳도 감동을 줬던 곳도 좋아요', qs: [
     { no: '15', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '어떤 곳이었어요?', type: 'text', nudge: true }] },
     { no: '16', title: '올해의 여행', fields: [{ key: 'b_trip', label: '', ph: '딱 한 곳의 여행지를 뽑는다면?', type: 'text', nudge: true }, { key: 'b_trip_why', label: '언제 누구와 함께 갔나요?', type: 'area', why: true }] },
@@ -401,40 +406,35 @@ const STEPS = [
     { no: '18', title: '올해 드디어 그만둔 것', fields: [{ key: 'q6_stop', label: '', ph: '아직 용기를 내지 못했어도 괜찮으니까, 그만두고 싶었던 것을 적어도 좋아요', type: 'area' }] },
   ]},
   { eyebrow: '{name}님의', title: '그 사람', note: '곁에 있던 소중한 사람들을 떠올려 보세요', qs: [
-    { no: '19', title: '올해 새로 알게 된 사람', fields: [{ key: 'q7_new', label: '', ph: '올해 처음 만났는데 벌써 가까워진 사람', type: 'text' }, { key: 'q7_new_none', label: '생각이 안나요', type: 'none', opt: true }] },
-    { no: '20', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', ph: '생각만 해도 웃음이 나는 사람', type: 'text' }] },
-    { no: '21', title: '올해 가장 고마웠던 사람', fields: [{ key: 'q7', label: '', ph: '고맙다고 말하지 못했어도 괜찮아요', type: 'text' }] },
+    { no: '19', title: '올해 새로 알게 된 사람', fields: [{ key: 'q7_new', label: '', ph: '새로운 인연을 만난다는 건 기쁜 일이니까', type: 'text' }, { key: 'q7_new_none', label: '생각이 안나요', type: 'none', opt: true }] },
+    { no: '20', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', ph: '깔깔깔 웃을 수도 흐믓하게 미소 지었을 수도 있죠', type: 'text' }] },
+    { no: '21', title: '올해 가장 고마웠던 사람', fields: [{ key: 'q7', label: '', ph: '고맙다고 말하지 못했다면 이번 기회에 전해봐요', type: 'text' }] },
   ]},
   { eyebrow: '{name}님의', title: '또 다른 사람', note: '어쩔 수 없었던 관계들도 있었겠지요', qs: [
-    { no: '22', title: '가장 많이 다퉜던 사람', fields: [{ key: 'q_fight', label: '', ph: '이니셜로 적어도 괜찮아요', type: 'text' }] },
-    { no: '23', title: '끝내 이해하지 못했던 사람', fields: [{ key: 'q_misunderstood', label: '', ph: '왜 그랬는지 아직도 모르겠는 사람', type: 'text' }] },
-    { no: '24', title: '사실은 끊어내고 싶었던 사람', fields: [{ key: 'q_cutoff', label: '', ph: '여기서만 털어놓아요', type: 'text' }] },
+    { no: '22', title: '가장 많이 다퉜던 사람', fields: [{ key: 'q_fight', label: '', ph: '가족, 친구, 동료.. 가까울 수록 그렇잖아요', type: 'text' }] },
+    { no: '23', title: '끝내 이해하지 못했던 사람', fields: [{ key: 'q_misunderstood', label: '', ph: '그럴 수도 있죠', type: 'text' }] },
+    { no: '24', title: '사실은 끊어내고 싶었던 사람', fields: [{ key: 'q_cutoff', label: '', ph: '초성만 적어도 괜찮아요', type: 'text' }] },
   ], foot: '비밀보장! 걱정하지 마세요.' },
   { eyebrow: '{name}님의', title: '2026의 생각들', note: '지금은 맞고 그때는 틀리다', qs: [  // Figma 737-577
-    { no: '', title: '이런 사람과 연애할 수 있다면', fields: [{ key: 'q_love', label: '', ph: '외모, 성격, 직업… 뭐든 좋아요', type: 'area' }] },
+    { no: '', title: '이런 사람과 연애할 수 있다면', fields: [{ key: 'q_love', label: '', ph: '지금 짝꿍이 있어도 어때요? 상상해보는 거지 뭐!', type: 'area' }] },
     { no: '', title: '과거를 단 하나만 바꿀 수 있다면', fields: [{ key: 'q_past', label: '', ph: '언제로 돌아가서 무엇을 바꿀까요?', type: 'area' }] },
   ]},
   { eyebrow: '{name}님의', title: '2026의 생각들', note: '지금은 맞고 나중은 틀릴 수 있다', qs: [  // Figma 737-601
-    { no: '', title: '은퇴를 하게 된다면', fields: [{ key: 'q_retire', label: '', ph: '몇 살에, 어디서, 무얼 하며 살고 싶어요?', type: 'area' }] },
-    { no: '', title: '무엇이 충족되면 될까', fields: [{ key: 'q_enough', label: '', ph: '돈, 시간, 사람… 나에게 충분하다는 기준은?', type: 'area' }] },
+    { no: '', title: '은퇴를 하게 된다면', fields: [{ key: 'q_retire', label: '', ph: '어떻게 살고 싶어요?', type: 'area' }] },
+    { no: '', title: '무엇이 충족되면 될까', fields: [{ key: 'q_enough', label: '', ph: '자산, 시간, 명예… 회사 인간에서 벗어나기 위한 최소한의 조건은 나에게 뭘까요?', type: 'area' }] },
   ]},
   { eyebrow: '{name}님이 사랑하는', title: '{name}', note: '올해의 나를 칭찬해 주세요', qs: [
     { no: '23', title: '올해의 나에게 점수를 준다면', fields: [
       { key: 'q11_score', label: '', type: 'score' },
       { key: 'q11_why', label: '이유', ph: '{name}님이 준 점수의 의미도 살짝 남겨 주세요', type: 'area' } ] },
   ]},
-  { eyebrow: '{name}님을 사랑하는', title: '{name}', note: '떠오르는 대로 편하게 적어 주세요', qs: [
+  { eyebrow: '{name}님을 키운', title: '말과 생각들', note: '떠오르는 대로 편하게 적어 주세요', qs: [
     { no: '24', title: '올해 나한테 가장 힘이 되었던 말', fields: [{ key: 'q_word', label: '', ph: '누가 해 준 말이어도, 스스로 한 말이어도 좋아요', type: 'area' }] },
-    { no: '25', title: '올해 내가 뒤바꾼 생각', fields: [{ key: 'q10', label: '', ph: '예전엔 이랬는데 이제는 이렇게 생각해요', type: 'area' }] },
+    { no: '25', title: '올해 내가 뒤바꾼 생각', fields: [{ key: 'q10', label: '', ph: '예전엔 어땠고, 지금은 어떤지 적어 보세요', type: 'area' }] },
   ]},
-  { eyebrow: '{name}님이 들었던', title: '이야기가 필요해', note: '재밌게 들었던 에피소드가 있다면 추천해 주세요', qs: [
-    { no: '26', title: '가장 재밌었던 에피소드', fields: [
-      { key: 'q12', label: '회차', type: 'pick', ph: '에피소드 고르기', opts: ['Ep1 이야기가 필요하세요?', 'Ep2 새해에는 무엇을 손절할까?', 'Ep3 명절을 노리는 콘텐츠가 있다?', 'Ep4 잘 사고 있나요?', 'Ep5 봄이 그렇게 좋냐?', 'Ep6 거짓말도 능력일까?', 'Ep7 인공지능과 사랑할 수 있을까?', 'Ep8 「서브스턴스」 외모 특집', 'Ep9 「남매의 여름밤」 가정의 달 특집', 'Ep10 팟캐스트 왜 하냐고요?', 'Ep11 나는 무엇과 싸우고 있나?', 'Ep12 퇴근 후 2시간이 생긴다면?', 'Ep13 서울국제도서전 특집', 'Ep14 롱리스너 특집', 'Ep15 소문난 잔치 특집', 'Ep16 남일구경 특집', 'Ep17 코스피 특집', 'Ep18 영화 오디세이 뒷북 후기', 'Ep19 「더 커뮤니티」 시즌 2 리뷰 (1~4화)', 'Ep20 「더 커뮤니티」 시즌 2 최종화 리뷰', 'Ep21 「가능한 사랑」 리뷰', 'Ep22 왜 일하는가', 'Ep23 스위니토드'] },
-      { key: 'q12_why', label: '', ph: '왜 재밌었어요?', type: 'area' } ] },
-  ], foot: '혹시.. 이야기가 필요해를 모르시나요?', footHref: 'https://www.youtube.com/channel/UCRQXu1PqRn_JZzDO_Os9jNA' },
-  { eyebrow: '{name}님이 더 잘 될', title: '2027년', note: '내년의 나를 미리 응원해 주세요', qs: [
-    { no: '27', title: '꼭 이루어졌으면 하는 목표 또는 꿈', fields: [{ key: 'q_goal', label: '', ph: '크든 작든, 2027년에 꼭 하고 싶은 것', type: 'area' }] },
-    { no: '28', title: '내년의 나에게', fields: [{ key: 'q17', label: '', ph: '1년 뒤에 읽는다고 생각하고 적어 주세요', type: 'area' }] },
+  { eyebrow: '{name}님이 더 잘 될', title: '2027년', note: '내년의 우리는 더 행복해질 거예요', qs: [
+    { no: '27', title: '꼭 이루어졌으면 하는 목표 또는 꿈', fields: [{ key: 'q_goal', label: '', ph: '그게 무엇이든 꼭 이뤄진다!', type: 'area' }] },
+    { no: '28', title: '내년의 나에게', fields: [{ key: 'q17', label: '', ph: '1년 뒤에 읽고 있을 나를 위해 응원해주세요', type: 'area' }] },
   ]},
   // ---------- 부록: 노션 025 연말특집 기획안의 작년 답 (읽기만) ----------
   { title: '부록 | 작년의 우리', note: '작년 연말결산에서 우리가 한 답이에요.<br>답을 쓸 때 참고해 주세요.', ref: [
@@ -591,8 +591,8 @@ function fieldHtml(f) {
   if (f.type === 'rank3') return `<div class="f rank3" data-rank="${f.key}">` + [1, 2, 3].map(n => {
     const k = `${f.key}_kind${n}`, nm = `${f.key}_name${n}`;
     return `<div class="row"><span class="no">${n}위</span>` +
-      `<select data-key="${k}" required><option value="">종류</option>${f.kinds.map(o => `<option${data[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>` +
-      `<div class="acwrap">${data[nm + '_img'] ? `<img class="cover" src="${esc(data[nm + '_img'])}" alt="">` : ''}<input type="text" data-key="${nm}" data-ac="show" autocomplete="off" value="${esc(data[nm] || '')}" placeholder="공연 이름"${data[nm + '_img'] ? ' class="has-cover"' : ''}><div class="ac hidden"></div></div>` +
+      `<select data-key="${k}" required><option value="">분야</option>${f.kinds.map(o => `<option${data[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>` +
+      `<div class="acwrap">${data[nm + '_img'] ? `<img class="cover" src="${esc(data[nm + '_img'])}" alt="">` : ''}<input type="text" data-key="${nm}" data-ac="show" autocomplete="off" value="${esc(data[nm] || '')}" placeholder="공연 이름을 알려주세요"${data[nm + '_img'] ? ' class="has-cover"' : ''}><div class="ac hidden"></div></div>` +
       `<button type="button" class="grip" aria-label="${n}위 순서 바꾸기"><svg viewBox="0 0 12 16"><path d="M6 1l5 5.5H1zM6 15l-5-5.5h10z"/></svg></button></div>`;
   }).join('') + '</div>';
   if (f.type === 'addmore') return `<button type="button" class="f addmore" onclick="addMore(this)">${esc(f.ph)}<i></i></button>`;
