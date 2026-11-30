@@ -592,7 +592,7 @@ function fieldHtml(f) {
     const k = `${f.key}_kind${n}`, nm = `${f.key}_name${n}`;
     return `<div class="row"><span class="no">${n}위</span>` +
       `<select data-key="${k}" required><option value="">분야</option>${f.kinds.map(o => `<option${data[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>` +
-      `<div class="acwrap">${data[nm + '_img'] ? `<img class="cover" src="${esc(data[nm + '_img'])}" alt="">` : ''}<input type="text" data-key="${nm}" data-ac="show" autocomplete="off" value="${esc(data[nm] || '')}" placeholder="공연 이름을 알려주세요"${data[nm + '_img'] ? ' class="has-cover"' : ''}><div class="ac hidden"></div></div>` +
+      `<div class="acwrap">${data[nm + '_img'] ? `<img class="cover" src="${esc(data[nm + '_img'])}" alt="">` : ''}<input type="text" data-key="${nm}" data-ac="show" autocomplete="off" value="${esc(data[nm] || '')}" placeholder="공연 이름을 적어요"${data[nm + '_img'] ? ' class="has-cover"' : ''}><div class="ac hidden"></div></div>` +
       `<button type="button" class="grip" aria-label="${n}위 순서 바꾸기"><svg viewBox="0 0 12 16"><path d="M6 1l5 5.5H1zM6 15l-5-5.5h10z"/></svg></button></div>`;
   }).join('') + '</div>';
   if (f.type === 'addmore') return `<button type="button" class="f addmore" onclick="addMore(this)">${esc(f.ph)}<i></i></button>`;
