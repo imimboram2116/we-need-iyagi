@@ -331,9 +331,8 @@ const STEPS = [
   { eyebrow: '{name}님의', title: '2026년 요약', note: '올해를 간단하게 돌아 보세요', qs: [
     { no: '1', title: '올해를 하나의 단어로 말한다면?', fields: [
       { key: 'q1', label: '', ph: '단어가 어렵다면 짧은 문장도 좋아요', type: 'text' } ] },
-    { no: '2', title: '가장 인상에 남는 달?', fields: [
-      { key: 'q2_month', label: '', type: 'month' },
-      { key: 'q1_why', label: '', ph: '무슨 일이 있었길래요?', type: 'area', why: true } ] },
+    { no: '2', title: '올해 생일에는 뭐 했어요?', fields: [
+      { key: 'q2_bday', label: '', ph: '누구와 어디서 무엇을 했는지 적어요', type: 'area' } ] },
   ]},
   { eyebrow: '{name}님의', title: '1월부터 3월까지', note: '그 달에 기억나는 일을 한두 줄로 적어요. 비워도 괜찮아요', qs: [
     { month: true, title: '1월', fields: [{ key: 'm01', label: '', ph: '1월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] },
@@ -619,10 +618,6 @@ function fieldHtml(f) {
   let input;
   const ph = (f.ph || f.label) ? ` placeholder="${esc((f.ph || f.label).replace('{name}', me ? me.name : ''))}"` : '';  // 칸 위 설명글 대신 칸 안 안내 글씨
   if (f.type === 'area') input = `<textarea id="${id}" data-key="${f.key}"${ph}>${v}</textarea>`;
-  else if (f.type === 'month') {
-    input = `<select id="${id}" data-key="${f.key}" required><option value="">클릭하고 고르기</option>` +
-      Array.from({ length: 12 }, (_, i) => `<option${data[f.key] === (i + 1) + '월' ? ' selected' : ''}>${i + 1}월</option>`).join('') + '</select>';
-  }
   else if (f.type === 'score') {  // 점수: 0~100점, 1점 단위로 밀어서 고르기
     const cur = String(data[f.key] || '').replace('점', '');
     input = `<div class="score"><output id="${id}_out">${cur ? cur + '점' : '밀어서 고르기'}</output>` +
