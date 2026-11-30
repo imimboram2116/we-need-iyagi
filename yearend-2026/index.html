@@ -101,6 +101,7 @@ select:invalid{color:#a39890}
 #login .card{border:0;background:transparent}
 #login .hintp{font-size:12px}
 .stepbox .foot{position:relative;z-index:1;display:block;margin:-4px 0 0;padding:0 2px;font-size:12px;line-height:1.4;color:var(--sub)}
+body.darkbg .skip{color:#e6ddd3;border-bottom-color:#e6ddd3}  /* 어두운 배경: 설명 글씨와 같은 색 */
 .stepbox[data-step="19"] .skip{color:#cfe8d6;border-bottom-color:#cfe8d6}  /* 진한 초록 배경: 설명글과 같은 색 */
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
@@ -385,12 +386,12 @@ const STEPS = [
   { eyebrow: '{name}님의', title: '배부른 소리', note: '맛집 리스트 좀 풀어 보시죠', qs: [  // Figma 737-697
     { no: '', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
     { no: '', title: '가장 힘들게 먹었던 음식점', fields: [{ key: 'b_food_hard', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
-    { no: '', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
+    { no: '', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }, { key: 'b_food_new_none', label: '기억이 안나요', type: 'none', opt: true }] },
   ]},
   { eyebrow: '{name}님~', title: '술이 들어간다 쭉쭉쭉', note: '지나친 음주는... 같이 마셔요', qs: [  // Figma 737-661
     { no: '', title: '기억나는 술자리', fields: [{ key: 'q_drink_memory', label: '', ph: '언제, 누구랑, 어디서였어요?', type: 'area' }] },
     { no: '', title: '올해 나의 추천 페어링', fields: [{ key: 'q_pairing', label: '', ph: '이 술엔 이 안주! 꼭 같이 먹어야 하는 조합', type: 'area' }] },
-  ]},
+  ], skip: '금주중이예요' },
   { eyebrow: '{name}님에게', title: '좋았던 공간', note: '자주 갔던 곳도 감동을 줬던 곳도 좋아요', qs: [
     { no: '15', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '어떤 곳이었어요?', type: 'text', nudge: true }] },
     { no: '16', title: '올해의 여행', fields: [{ key: 'b_trip', label: '', ph: '딱 한 곳의 여행지를 뽑는다면?', type: 'text', nudge: true }, { key: 'b_trip_why', label: '언제 누구와 함께 갔나요?', type: 'area', why: true }] },
