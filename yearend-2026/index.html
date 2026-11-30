@@ -40,15 +40,19 @@ h1,h2{font-size:28px;margin:4px 0 0}
 /* 화면별 제목 색 */
 .stepbox[data-step="0"] :is(h2,.eyebrow){color:#f03832}.stepbox[data-step="1"] :is(h2,.eyebrow){color:#fee335}.stepbox[data-step="2"] :is(h2,.eyebrow){color:#ad5604}.stepbox[data-step="3"] :is(h2,.eyebrow){color:#fdfdfd}.stepbox[data-step="4"] :is(h2,.eyebrow){color:#4ebdfc}.stepbox[data-step="5"] :is(h2,.eyebrow){color:#fdfeed}
 .stepbox[data-step="5"] .lead{color:#c9d2e3}
-.stepbox[data-step="10"] :is(h2,.eyebrow){color:#fdf9eb}
-.stepbox[data-step="11"] :is(h2,.eyebrow){color:#ffffff}
-.stepbox[data-step="12"] :is(h2,.eyebrow){color:#6cb9db}.stepbox[data-step="12"] .lead{color:#f1d3c6}
-.stepbox[data-step="14"] :is(h2,.eyebrow){color:#f791c6}.stepbox[data-step="14"] .lead{color:#cfe8d6}
-.stepbox[data-step="13"] :is(h2,.eyebrow){color:#85492c}
-.stepbox[data-step="15"] :is(h2,.eyebrow){color:#fde25a}.stepbox[data-step="15"] .lead{color:#fdfeed}
+.stepbox[data-step="12"] :is(h2,.eyebrow){color:#fdf9eb}
+.stepbox[data-step="13"] :is(h2,.eyebrow){color:#ffffff}
+.stepbox[data-step="16"] :is(h2,.eyebrow){color:#6cb9db}.stepbox[data-step="16"] .lead{color:#f1d3c6}
+.stepbox[data-step="18"] :is(h2,.eyebrow){color:#f791c6}.stepbox[data-step="18"] .lead{color:#cfe8d6}
+.stepbox[data-step="17"] :is(h2,.eyebrow){color:#85492c}
+.stepbox[data-step="19"] :is(h2,.eyebrow){color:#fde25a}.stepbox[data-step="19"] .lead{color:#fdfeed}
 .stepbox[data-step="7"] :is(h2,.eyebrow){color:#ff93ad}.stepbox[data-step="7"] .lead{color:#fff4dd}
-.stepbox[data-step="8"] :is(h2,.eyebrow){color:#fd096b}
-.stepbox[data-step="9"] :is(h2,.eyebrow){color:#0397db}
+.stepbox[data-step="10"] :is(h2,.eyebrow){color:#fd096b}
+.stepbox[data-step="11"] :is(h2,.eyebrow){color:#0397db}
+.stepbox[data-step="14"] :is(h2,.eyebrow){color:#0397db}
+.stepbox[data-step="8"] :is(h2,.eyebrow){color:#8e330e}.stepbox[data-step="8"] .lead{color:#fff4dd}
+.stepbox[data-step="9"] :is(h2,.eyebrow){color:#f7db6b}.stepbox[data-step="9"] .lead{color:#e6ddd3}
+.stepbox[data-step="15"] :is(h2,.eyebrow){color:#18693d}
 #login .lead{font-size:14px}
 .stepbox[data-step="6"] :is(h2,.eyebrow){color:#fef3a1}.stepbox[data-step="6"] .lead{color:#ffffff}
 /* 공연: 1~3위 줄 (순위 글씨를 끌어 순서 바꾸기) */
@@ -95,7 +99,7 @@ select:invalid{color:#a39890}
 #login .card{border:0;background:transparent}
 #login .hintp{font-size:12px}
 .stepbox .foot{position:relative;z-index:1;display:block;margin:-4px 0 0;padding:0 2px;font-size:12px;line-height:1.4;color:var(--sub)}
-.stepbox[data-step="14"] .skip{color:#cfe8d6;border-bottom-color:#cfe8d6}  /* 진한 초록 배경: 설명글과 같은 색 */
+.stepbox[data-step="18"] .skip{color:#cfe8d6;border-bottom-color:#cfe8d6}  /* 진한 초록 배경: 설명글과 같은 색 */
 .q{margin-bottom:26px}
 .q:last-child{margin-bottom:0}
 .q-title{font-weight:500;line-height:25.6px}
@@ -126,13 +130,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--primary-soft);bo
 .err:empty{margin:0}
 .top{position:sticky;top:0;z-index:5;background:var(--topbg,rgba(255,255,253,.85));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top-in{max-width:680px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:10px}
-.steps{display:flex;gap:3px;flex:1;min-width:0;padding:4px 0}
-.steps button{flex:0 1 19px;min-width:4px;height:14px;border:0;border-radius:3px;background:var(--line);cursor:pointer;padding:0}
-.steps button.done{background-color:var(--primary-done)}
-.steps button.on{background-color:var(--primary)}
+.steps{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:4px 0}
+.steps .count{font-size:13px;font-weight:700;color:var(--primary);white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.steps .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--primary);transition:width .25s}
 .status{display:none;font-size:.8rem;color:var(--sub);white-space:nowrap;width:6.5em;text-align:right;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.top.dark{border-bottom-color:rgba(255,255,255,.15)}
+.top.dark .steps .count{color:#fff}
+.top.dark .steps .bar{background:rgba(255,255,255,.3)}
+.top.dark .steps .bar i{background:#fff}
+.top.dark .save{border-color:#fff;color:#fff}
 .save{font:inherit;font-size:.8rem;font-weight:600;white-space:nowrap;border:1px solid var(--primary);color:var(--primary);background:transparent;border-radius:8px;padding:2px 10px;cursor:pointer}
-.bottom{position:fixed;left:0;right:0;bottom:0;z-index:4;pointer-events:none}
+.bottom{position:fixed;left:0;right:0;bottom:8px;z-index:4;pointer-events:none}
 .bottom .btn{pointer-events:auto}
 .bottom .btn.ghost{background:#fffffd}
 .bottom-in{max-width:680px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;gap:8px}
@@ -157,6 +166,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--primary-soft);bo
 .acwrap input.has-cover{padding-left:44px}
 select{appearance:none;-webkit-appearance:none;height:43px;font-size:14px;line-height:19.6px;padding:0 40px 0 16px;background:#fffdf9 url("img/chevron.svg") no-repeat right 18px center;cursor:pointer}
 select:invalid{color:var(--sub)}
+/* 패드, PC(폭 600px 이상): 폰 폭(390px) 기둥으로 가운데에 보여 준다. 폰(600px 미만)은 위 규칙 그대로 */
+.scene .layer.wide{display:none}
+@media (min-width:600px){
+  .wrap,.top-in,.bottom-in{max-width:390px}
+  .scene{--w:390px}
+  .scene .layer.wide{display:block}
+  .scene .layer.narrow{display:none}
+  /* 하단 버튼: 화면이 길어도 시안 높이(902px)보다 아래로 내려가지 않게 */
+  .bottom{bottom:auto;top:min(100%,902px);transform:translateY(calc(-100% - 8px))}
+  /* 그림 끝을 배경색으로 스며들게 (네 변 40px) */
+  .scene .layer.fade{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(to bottom,transparent,#000 40px,#000 calc(100% - 40px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(to bottom,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-composite:intersect}
+}
 </style>
 </head>
 <body>
@@ -248,40 +269,48 @@ const ILLUST = {
   step2: { bg: '#fed66d', fixTop: 509, overlap: 0, height: 316, layers: [  // 카드와 20px 띄움 (띄우는 거리가 16px을 넘으면 카드 아래 여백과 겹쳐 16을 더 빼서 적는다)
     { src: 'img/step2-char.jpg', left: 46, top: 0, w: 304, h: 316, cover: true } ] },  // 올해 본 영화 (Page 8 최신 줄)
   step3: { bg: '#9ae0fe', fixTop: 69, overlap: 0, height: 643, layers: [
-    { src: 'img/step3-cloud.png', left: 291, top: 0, w: 99, h: 100, cover: true },
-    { src: 'img/step3-char-v3.jpg', left: 7, top: 322, w: 387, h: 321, imgTop: '-2.804%', imgH: '102.804%' } ] },  // 그림 387×330 중 위 9px는 잘림  // 올해 본 드라마: 제목 옆 구름 + 아래 그림 (Page 8 조정본)
+    { src: 'img/step3-cloud.png', left: 291, top: 0, w: 99, h: 100, cover: true, wide: { src: 'img/step3-cloud-wide.jpg', left: 290.9, top: -1.9, w: 131.4, h: 101.7, fade: false } },
+    { src: 'img/step3-char-v3.jpg', left: 7, top: 322, w: 387, h: 321, imgTop: '-2.804%', imgH: '102.804%', wide: { src: 'img/step3-char.jpg', left: 7, top: 310.8, w: 593.1, h: 334.2 } } ] },  // 그림 387×330 중 위 9px는 잘림  // 올해 본 드라마: 제목 옆 구름 + 아래 그림 (Page 8 조정본)
   step4: { fixTop: 405.9, bg: '#fdf7e7', overlap: -51, height: 214, layers: [
     { src: 'img/step4-char-v3.png', left: 63, top: 0, w: 240, h: 214, cover: true } ] },  // 올해의 노래 (Page 8 조정본, 그림 속 내용이 화면 가운데 오게)
   step5: { fixTop: 476.5, bg: '#204079', top: '#fffffd', overlap: -8, height: 406, layers: [
-    { src: 'img/step5-char-v3.jpg', left: 0, top: 0, w: 357, h: 406, cover: true } ] },  // 올해의 콘텐츠 (Page 8 조정본), 상단 바는 흰색
+    { src: 'img/step5-char-v3.jpg', left: 0, top: 0, w: 357, h: 406, cover: true, wide: { src: 'img/step5-char-wide.jpg', left: -17.6, top: -31.1, w: 374.6, h: 468.2, fade: false } } ] },  // 올해의 콘텐츠 (Page 8 조정본), 상단 바는 흰색
   step6: { bg: '#0e51be', fixTop: 478, overlap: 0, height: 330, layers: [  // 공연 (Figma 732-521)
     { src: 'img/perf-char.jpg', left: 33, top: 0, w: 309, h: 330, cover: true } ] },
   step7: { fixTop: 495.5, bg: '#1f1e1f url(img/step8-pattern.png) 0 0 / 150px 150px', top: '#fffffd', overlap: -43, height: 377, layers: [
     { src: 'img/cake-nobg.png', left: 61, top: 0, w: 267, h: 377, cover: true } ] },  // 올해의 음식: 케이크 그림의 점·반짝이 무늬를 배경에 깐다, 상단 바는 흰색
-  step8: { fixTop: 76.5, bg: '#fcdd34', top: '#fffffd', overlap: 382, height: 729, layers: [
+  step8: { fixTop: 477, bg: '#7db6fc', overlap: 0, height: 283, layers: [  // 배부른 소리 (Figma 737-697)
+    { src: 'img/fullfood-char.jpg', left: 73, top: 0, w: 243, h: 283, cover: true } ] },
+  step9: { fixTop: 385, bg: '#042270', overlap: 48, height: 496, layers: [  // 술이 들어간다 쭉쭉쭉 (Figma 737-661), 그림 윗부분이 카드 뒤로
+    { src: 'img/drink-char.jpg', left: 0, top: 0, w: 390, h: 496, cover: true, wide: { src: 'img/drink-char-wide.jpg', left: -37.1, top: -82.8, w: 463.2, h: 579 } } ] },
+  step10: { fixTop: 76.5, bg: '#fcdd34', top: '#fffffd', overlap: 382, height: 729, layers: [
     { src: 'img/step7-girl.png', left: 256, top: 0, w: 134, h: 128, cover: true },
     { src: 'img/step7-main.png', left: 0, top: 387, w: 363, h: 342, cover: true } ] },  // 올해의 공간: 제목 옆 아이 + 아래 음표 (Page 8 최신 줄 조정본), 상단 바는 흰색
-  step9: { fixTop: 39.1, bg: '#fdf5e0', overlap: 395, height: 696, layers: [
+  step11: { fixTop: 39.1, bg: '#fdf5e0', overlap: 395, height: 696, layers: [
     { src: 'img/challenge-bird1.png', left: 154, top: 0, w: 98, h: 74, cover: true },
     { src: 'img/challenge-bird2.png', left: 300, top: 54, w: 79, h: 62, cover: true },
     { src: 'img/challenge-char.png', left: 48, top: 428, w: 294, h: 268, cover: true } ] },  // 올해의 도전: 위 새 두 마리 + 아래 그림, 위치는 Page 8과 같게 (새 y 39, 그림 y 467)
-  step10: { fixTop: 462, bg: '#ff8cc9', top: '#fffffd', overlap: 0, height: 434, layers: [  // 그 사람 (Figma 726-445)
+  step12: { fixTop: 462, bg: '#ff8cc9', top: '#fffffd', overlap: 0, height: 434, layers: [  // 그 사람 (Figma 726-445)
     { src: 'img/people-heart.jpg', left: 27, top: 0, w: 347, h: 434, cover: true } ] },
-  step11: { fixTop: 374, bg: '#8ed7fe', top: '#fffffd', overlap: 0, height: 480, layers: [  // 또 다른 사람 (Figma 725-203)
-    { src: 'img/people-char.jpg', left: 0, top: 0, w: 390, h: 480, cover: true } ] },  // 올해의 사람: 하늘색 배경 + 바다 별 그림, 윗부분이 카드 뒤로 38px (Page 8 최신 줄)
-  step12: { fixTop: 359.5, bg: '#81331d', top: '#fffffd', overlap: 28, height: 318, layers: [
+  step13: { fixTop: 374, bg: '#8ed7fe', top: '#fffffd', overlap: 0, height: 480, layers: [  // 또 다른 사람 (Figma 725-203)
+    { src: 'img/people-char.jpg', left: 0, top: 0, w: 390, h: 480, cover: true, wide: { src: 'img/people-char-wide.jpg', left: -130.3, top: -129.6, w: 652.3, h: 815.4 } } ] },  // 올해의 사람: 하늘색 배경 + 바다 별 그림, 윗부분이 카드 뒤로 38px (Page 8 최신 줄)
+  step14: { fixTop: 434, bg: '#f6f5f1', overlap: 0, height: 225, layers: [  // 2026의 생각들 1 (Figma 737-577)
+    { src: 'img/thoughts1-char.jpg', left: 50, top: 0, w: 288, h: 225, cover: true } ] },
+  step15: { fixTop: 376, bg: '#f8d47b', overlap: 57, height: 355, layers: [  // 2026의 생각들 2 (Figma 737-601), 그림 윗부분이 카드 뒤로
+    { src: 'img/thoughts2-char.jpg', left: 0, top: 0, w: 390, h: 355, cover: true, wide: { src: 'img/thoughts2-char-wide.jpg', left: 0, top: -66.3, w: 390, h: 487.5 } } ] },
+  step16: { fixTop: 359.5, bg: '#81331d', top: '#fffffd', overlap: 28, height: 318, layers: [
     { src: 'img/step12-char.png', left: 61, top: 0, w: 255, h: 318, cover: true } ] },  // 나: 갈색 배경 + 그림, 카드 아래 3px (Page 8 최신 줄)
-  step13: { fixTop: 50.1, bg: '#f3eee8', top: '#fffffd', overlap: 384, height: 657, layers: [
+  step17: { fixTop: 50.1, bg: '#f3eee8', top: '#fffffd', overlap: 384, height: 657, layers: [
     { src: 'img/me2-small.png', left: 249, top: 0, w: 141, h: 156, cover: true },
-    { src: 'img/me2-char.png', left: 131, top: 369, w: 260, h: 288, cover: true } ] },  // 나 2: 제목 옆 작은 그림 + 카드 아래 큰 그림  // 나 (두 번째): 밝은 베이지 배경 + 제목 옆 그림, 카드 뒤로 들어감 (Page 8 최신 줄)
-  step14: { fixTop: 425.9, bg: '#19763b', top: '#fffffd', overlap: -85, height: 200, layers: [
+    { src: 'img/me2-char.png', left: 131, top: 369, w: 260, h: 288, cover: true, wide: { src: 'img/me2-char-wide.jpg', left: 131, top: 369.1, w: 310.2, h: 287.9, fade: false } } ] },  // 나 2: 제목 옆 작은 그림 + 카드 아래 큰 그림  // 나 (두 번째): 밝은 베이지 배경 + 제목 옆 그림, 카드 뒤로 들어감 (Page 8 최신 줄)
+  step18: { fixTop: 425.9, bg: '#19763b', top: '#fffffd', overlap: -85, height: 200, layers: [
     { src: 'img/step13-book.png', left: 33, top: 9, w: 357, h: 191, cover: true },
     { src: 'img/step13-pin.png', left: 238, top: 0, w: 102, h: 64, cover: true } ] },  // 웃는 얼굴은 책 위에 (나중에 적은 그림이 위로 온다)  // 이야기가 필요해: 초록 배경 + 책 위 골프 그림 (Page 8 최신 줄)
-  step15: { fixTop: 30.1, bg: '#282828', top: '#fffffd', overlap: 404, height: 872, layers: [
-    { src: 'img/nextyear-char.jpg', left: 0, top: 349, w: 390, h: 523, imgTop: '-9.751%', imgH: '100%' },
-    { src: 'img/nextyear-stars1.jpg', left: 0, top: 240, w: 390, h: 181, cover: true },
-    { src: 'img/nextyear-stars2.jpg', left: 0, top: 94, w: 390, h: 181, cover: true },
-    { src: 'img/nextyear-stars3.jpg', left: 76, top: 10, w: 390, h: 171, imgTop: '0%', imgH: '105.85%' } ] },  // 내년: 별 하늘(조각 3장) + 아래 롤케이크 그림, 위치는 Page 8과 같게 (별 y 30)
+  step19: { fixTop: 30.1, bg: '#282828', top: '#fffffd', overlap: 404, height: 872, layers: [
+    { src: 'img/nextyear-char.jpg', left: 0, top: 349, w: 390, h: 523, imgTop: '-9.751%', imgH: '100%', wide: { src: 'img/nextyear-char-wide.jpg', left: -20.8, top: 298, w: 461.5, h: 576.9 } },
+    { src: 'img/nextyear-stars1.jpg', left: 0, top: 240, w: 390, h: 181, cover: true, wide: { src: 'img/nextyear-stars1-wide.jpg', left: -36.5, top: 240, w: 461.5, h: 181.2 } },
+    { src: 'img/nextyear-stars2.jpg', left: 0, top: 94, w: 390, h: 181, cover: true, wide: { src: 'img/nextyear-stars2-wide.jpg', left: -42.3, top: 94, w: 461.5, h: 181.2 } },
+    { src: 'img/nextyear-stars3.jpg', left: 76, top: 10, w: 390, h: 171, imgTop: '0%', imgH: '105.85%', wide: { src: 'img/nextyear-stars3-wide.jpg', left: 23.6, top: 10, w: 462.7, h: 180.8 } } ] },  // 내년: 별 하늘(조각 3장) + 아래 롤케이크 그림, 위치는 Page 8과 같게 (별 y 30)
   review: '', done: '',
 };
 
@@ -336,8 +365,17 @@ const STEPS = [
   ], skip: '봤던 공연이 없어도 괜찮아요' },
   { eyebrow: '{name}님을', title: '기쁘게 해준 맛도리', note: '맛있었던 순간을 떠올려 보세요', qs: [
     { no: '12', title: '가장 맛있었던 음식', fields: [{ key: 'b_food_best', label: '', ph: '올해도 소울푸드가 가장 맛있었을지도?', type: 'text', nudge: true }] },
-    { no: '13', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
-    { no: '14', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
+    { no: '', title: '내가 자주 해먹었던 음식', fields: [{ key: 'b_food_cook', label: '', type: 'text', nudge: true }] },
+    { no: '', title: '올해 처음 먹어본 음식', fields: [{ key: 'b_food_first', label: '', type: 'text', nudge: true }] },
+  ]},
+  { eyebrow: '{name}님의', title: '배부른 소리', note: '맛집 리스트 좀 풀어 보시죠', qs: [  // Figma 737-697
+    { no: '', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
+    { no: '', title: '가장 힘들게 먹었던 음식점', fields: [{ key: 'b_food_hard', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
+    { no: '', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
+  ]},
+  { eyebrow: '{name}님의', title: '술이 들어간다 쭉쭉쭉', note: '지나친 음주는... 같이 마셔요', qs: [  // Figma 737-661
+    { no: '', title: '기억나는 술자리', fields: [{ key: 'q_drink_memory', label: '', type: 'area' }] },
+    { no: '', title: '올해 나의 추천 페어링', fields: [{ key: 'q_pairing', label: '', type: 'area' }] },
   ]},
   { eyebrow: '{name}님에게', title: '좋았던 공간', note: '자주 갔던 곳도 감동을 줬던 곳도 좋아요', qs: [
     { no: '15', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '어떤 곳이었어요?', type: 'text', nudge: true }] },
@@ -357,6 +395,14 @@ const STEPS = [
     { no: '23', title: '끝내 이해하지 못했던 사람', fields: [{ key: 'q_misunderstood', label: '', type: 'text' }] },
     { no: '24', title: '사실은 끊어내고 싶었던 사람', fields: [{ key: 'q_cutoff', label: '', type: 'text' }] },
   ], foot: '비밀보장! 걱정하지 마세요.' },
+  { eyebrow: '{name}님의', title: '2026의 생각들', note: '지금은 맞고 그때는 틀리다', qs: [  // Figma 737-577
+    { no: '', title: '이런 사람과 연애할 수 있다면', fields: [{ key: 'q_love', label: '', type: 'area' }] },
+    { no: '', title: '과거를 단 하나만 바꿀 수 있다면', fields: [{ key: 'q_past', label: '', type: 'area' }] },
+  ]},
+  { eyebrow: '{name}님의', title: '2026의 생각들', note: '지금은 맞고 나중은 틀릴 수 있다', qs: [  // Figma 737-601
+    { no: '', title: '은퇴를 하게 된다면', fields: [{ key: 'q_retire', label: '', type: 'area' }] },
+    { no: '', title: '무엇이 충족되면 될까', fields: [{ key: 'q_enough', label: '', type: 'area' }] },
+  ]},
   { eyebrow: '{name}님이 사랑하는', title: '{name}', note: '올해의 나를 칭찬해 주세요', qs: [
     { no: '23', title: '올해의 나에게 점수를 준다면', fields: [
       { key: 'q11_score', label: '', type: 'score' },
@@ -397,6 +443,9 @@ const STEPS = [
       ['선미', '안녕이라 그랬어, 봄밤의 모든 것, 혼모노'], ['태경', '-'], ['보람', '혼모노'], ['세영', '-'], ['혜진', '안녕이라 그랬어'] ] },
   ], qs: [] },
 ];
+// 질문 번호는 카드 순서대로 1부터 자동으로 매긴다 (위에 적힌 no 값은 쓰지 않음)
+let qNo = 0;
+STEPS.forEach(s => s.qs.forEach(q => { q.no = String(++qNo); }));
 
 const FIELDS = [];
 STEPS.forEach(s => s.qs.forEach(q => q.fields.forEach(f => {
@@ -462,8 +511,12 @@ setInterval(() => { if (me && dirty) saveServer().catch(() => {}); }, 30000);
 // 화면 배경을 깔고, 상단 바도 같은 색을 조금 비치게 깐다
 function setBg(bg, top) {
   document.body.style.background = bg || '';
-  const m = /#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(top || bg || '#fffffd');
-  document.documentElement.style.setProperty('--topbg', `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},.85)`);
+  // 상단 바는 모든 카드에서 카드 배경색 85% (흰 바 설정 top 은 쓰지 않음)
+  const m = /#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(bg || '#fffffd');
+  const [r, g, b] = [m[1], m[2], m[3]].map(h => parseInt(h, 16));
+  document.documentElement.style.setProperty('--topbg', `rgba(${r},${g},${b},.85)`);
+  // 진한 배경에서는 상단 글자, 막대, 임시 저장 버튼을 흰색으로
+  $('topbar').classList.toggle('dark', 0.2126 * r + 0.7152 * g + 0.0722 * b < 128);
 }
 function sceneHtml(sc) {
   if (!sc || !sc.layers) return '';
@@ -471,8 +524,10 @@ function sceneHtml(sc) {
   const k = n => `calc(var(--w) * ${n} / 390)`;
   const mt = sc.gap != null ? k(sc.gap) : `calc(-1 * ${k(sc.overlap)} - 16px)`;
   return `<div class="scene" style="height:${k(sc.height)};margin-top:${mt}">` + sc.layers.map(l =>
-    `<div class="layer" style="left:${k(l.left)};top:${k(l.top)};width:${k(l.w)};height:${k(l.h)}${l.color ? ';background:' + l.color : ''}">` + (l.color ? '</div>' :
-    `<img src="${l.src}" alt="" style="${l.cover ? 'height:100%;object-fit:cover;top:0' : 'top:' + (l.imgTop || 0) + (l.imgH ? ';height:' + l.imgH : '')}"></div>`)).join('') + '</div>';
+    `<div class="layer${l.wide ? ' narrow' : ''}${l.fade ? ' fade' : ''}" style="left:${k(l.left)};top:${k(l.top)};width:${k(l.w)};height:${k(l.h)}${l.color ? ';background:' + l.color : ''}">` + (l.color ? '</div>' :
+    `<img src="${l.src}" alt="" style="${l.cover ? 'height:100%;object-fit:cover;top:0' : 'top:' + (l.imgTop || 0) + (l.imgH ? ';height:' + l.imgH : '')}"></div>`) +
+    // 패드, PC용: 자르기 전 원본 그림을 기둥 밖까지 넓게 깐다 (폭 600px 이상에서만 보임)
+    (l.wide ? `<div class="layer wide${l.wide.fade === false ? '' : ' fade'}" style="left:${k(l.wide.left)};top:${k(l.wide.top)};width:${k(l.wide.w)};height:${k(l.wide.h)}"><img src="${l.wide.src}" alt="" loading="lazy" style="height:100%;object-fit:cover;top:0"></div>` : '')).join('') + '</div>';
 }
 function setIllust() {
   if (!$('loginScene').innerHTML) $('loginScene').innerHTML = sceneHtml(ILLUST.login);
@@ -597,9 +652,7 @@ function buildForm() {
   $('form').querySelectorAll('[data-ac]').forEach(setupAc);
   $('form').querySelectorAll('.nope input').forEach(dimPrev);
   $('form').querySelectorAll('.rank3').forEach(setupRank);
-  $('steps').innerHTML = STEPS.map((s, i) => `<button type="button" title="${s.title}" data-go="${i}"></button>`).join('') +
-    `<button type="button" title="제출 전 확인" data-go="${STEPS.length}"></button>`;
-  $('steps').querySelectorAll('button').forEach(b => b.onclick = () => go(+b.dataset.go));
+  $('steps').innerHTML = '<span class="count" id="stepCount"></span><span class="bar"><i id="stepFill"></i></span>';
 }
 // '생각이 안나요'가 켜지면 바로 위 입력 칸을 흐리게 막는다 (적어 둔 글은 지우지 않음)
 function dimPrev(cb) {
@@ -693,7 +746,8 @@ function go(i) {
   $('form').classList.toggle('hidden', isReview);
   $('review').classList.toggle('hidden', !isReview);
   $('form').querySelectorAll('.stepbox').forEach(b => b.classList.toggle('hidden', +b.dataset.step !== i));
-  $('steps').querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); });
+  $('stepCount').textContent = isReview ? '제출 전 확인' : `${i + 1} / ${STEPS.length}`;
+  $('stepFill').style.width = (i + 1) / (STEPS.length + 1) * 100 + '%';
   if (isReview) renderReview();
   else { $('fillBtn').classList.add('hidden'); $('nextBtn').textContent = i === STEPS.length - 1 ? '제출 전 확인' : '다음'; }
   const sc = ILLUST['step' + i];
@@ -737,9 +791,9 @@ function fitScene() {
       }
     });
   };
-  // 화면 끝에서 잘라 봤는데도 페이지가 화면보다 길면(상자가 늘어남, 키보드 등) 그림을 자르지 않는다
+  // 화면 끝에서 잘라 봤는데도 페이지가 화면보다 길면(상자가 늘어남, 키보드 등) 그림을 자르지 않는다. 패드, PC(폭 600px 이상)는 늘 자르지 않는다
   crop(screenH());
-  if (cardEnd > screenH() || document.body.style.paddingBottom || document.body.scrollHeight > screenH() + 1) crop(Infinity);
+  if (matchMedia('(min-width:600px)').matches || cardEnd > screenH() || document.body.style.paddingBottom || document.body.scrollHeight > screenH() + 1) crop(Infinity);
 }
 // 보이는 화면 높이 (창이 고정이라 브라우저 막대가 접히지 않아 높이가 바뀌지 않는다)
 function screenH() { return document.body.clientHeight; }
