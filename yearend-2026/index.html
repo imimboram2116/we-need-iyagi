@@ -35,7 +35,7 @@ body.darkbg .stepbox .lead{color:#e6ddd3}  /* 제목 아래 설명: 밝은 배�
 .stepbox .q{margin-bottom:20px}
 .stepbox .q:last-child{margin-bottom:0}
 .stepbox .f{margin-top:8px}
-.stepbox .f.why{margin-top:12px}
+.stepbox .f.why{margin-top:8px}  /* 칸 사이 간격 8px로 통일 */
 .stepbox input,.stepbox select{height:44px;padding-top:8px;padding-bottom:8px}
 .stepbox textarea{min-height:68px;height:68px}
 .stepbox textarea:placeholder-shown{overflow:hidden}  /* 비어 있을 때 두 줄 안내 글씨 때문에 스크롤 막대가 생기지 않게 (두 줄은 다 보임) */
@@ -379,8 +379,8 @@ const STEPS = [
   ], skip: '봤던 공연이 없어도 괜찮아요' },
   { eyebrow: '{name}님을', title: '기쁘게 해준 맛도리', note: '맛있었던 순간을 떠올려 보세요', qs: [
     { no: '12', title: '가장 맛있었던 음식', fields: [{ key: 'b_food_best', label: '', ph: '올해도 소울푸드가 가장 맛있었을지도?', type: 'text', nudge: true }] },
-    { no: '', title: '내가 자주 해먹었던 음식', fields: [{ key: 'b_food_cook', label: '', type: 'text', nudge: true }] },
-    { no: '', title: '올해 처음 먹어본 음식', fields: [{ key: 'b_food_first', label: '', type: 'text', nudge: true }] },
+    { no: '', title: '내가 자주 해먹었던 음식', fields: [{ key: 'b_food_cook', label: '', ph: '라면도 요리예요', type: 'text', nudge: true }] },
+    { no: '', title: '올해 처음 먹어본 음식', fields: [{ key: 'b_food_first', label: '', ph: '처음 먹고 깜짝 놀란 맛이 있었나요?', type: 'text', nudge: true }] },
   ]},
   { eyebrow: '{name}님의', title: '배부른 소리', note: '맛집 리스트 좀 풀어 보시죠', qs: [  // Figma 737-697
     { no: '', title: '자주 갔던 음식점', fields: [{ key: 'b_food_regular', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
@@ -388,8 +388,8 @@ const STEPS = [
     { no: '', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
   ]},
   { eyebrow: '{name}님~', title: '술이 들어간다 쭉쭉쭉', note: '지나친 음주는... 같이 마셔요', qs: [  // Figma 737-661
-    { no: '', title: '기억나는 술자리', fields: [{ key: 'q_drink_memory', label: '', type: 'area' }] },
-    { no: '', title: '올해 나의 추천 페어링', fields: [{ key: 'q_pairing', label: '', type: 'area' }] },
+    { no: '', title: '기억나는 술자리', fields: [{ key: 'q_drink_memory', label: '', ph: '언제, 누구랑, 어디서였어요?', type: 'area' }] },
+    { no: '', title: '올해 나의 추천 페어링', fields: [{ key: 'q_pairing', label: '', ph: '이 술엔 이 안주! 꼭 같이 먹어야 하는 조합', type: 'area' }] },
   ]},
   { eyebrow: '{name}님에게', title: '좋았던 공간', note: '자주 갔던 곳도 감동을 줬던 곳도 좋아요', qs: [
     { no: '15', title: '올해의 공간', fields: [{ key: 'b_place', label: '', ph: '어떤 곳이었어요?', type: 'text', nudge: true }] },
@@ -400,22 +400,22 @@ const STEPS = [
     { no: '18', title: '올해 드디어 그만둔 것', fields: [{ key: 'q6_stop', label: '', ph: '아직 용기를 내지 못했어도 괜찮으니까, 그만두고 싶었던 것을 적어도 좋아요', type: 'area' }] },
   ]},
   { eyebrow: '{name}님의', title: '그 사람', note: '곁에 있던 소중한 사람들을 떠올려 보세요', qs: [
-    { no: '19', title: '올해 새로 알게 된 사람', fields: [{ key: 'q7_new', label: '', type: 'text' }, { key: 'q7_new_none', label: '생각이 안나요', type: 'none', opt: true }] },
-    { no: '20', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', type: 'text' }] },
-    { no: '21', title: '올해 가장 고마웠던 사람', fields: [{ key: 'q7', label: '', type: 'text' }] },
+    { no: '19', title: '올해 새로 알게 된 사람', fields: [{ key: 'q7_new', label: '', ph: '올해 처음 만났는데 벌써 가까워진 사람', type: 'text' }, { key: 'q7_new_none', label: '생각이 안나요', type: 'none', opt: true }] },
+    { no: '20', title: '올해 나를 가장 많이 웃게 한 사람', fields: [{ key: 'q8', label: '', ph: '생각만 해도 웃음이 나는 사람', type: 'text' }] },
+    { no: '21', title: '올해 가장 고마웠던 사람', fields: [{ key: 'q7', label: '', ph: '고맙다고 말하지 못했어도 괜찮아요', type: 'text' }] },
   ]},
   { eyebrow: '{name}님의', title: '또 다른 사람', note: '어쩔 수 없었던 관계들도 있었겠지요', qs: [
-    { no: '22', title: '가장 많이 다퉜던 사람', fields: [{ key: 'q_fight', label: '', type: 'text' }] },
-    { no: '23', title: '끝내 이해하지 못했던 사람', fields: [{ key: 'q_misunderstood', label: '', type: 'text' }] },
-    { no: '24', title: '사실은 끊어내고 싶었던 사람', fields: [{ key: 'q_cutoff', label: '', type: 'text' }] },
+    { no: '22', title: '가장 많이 다퉜던 사람', fields: [{ key: 'q_fight', label: '', ph: '이니셜로 적어도 괜찮아요', type: 'text' }] },
+    { no: '23', title: '끝내 이해하지 못했던 사람', fields: [{ key: 'q_misunderstood', label: '', ph: '왜 그랬는지 아직도 모르겠는 사람', type: 'text' }] },
+    { no: '24', title: '사실은 끊어내고 싶었던 사람', fields: [{ key: 'q_cutoff', label: '', ph: '여기서만 털어놓아요', type: 'text' }] },
   ], foot: '비밀보장! 걱정하지 마세요.' },
   { eyebrow: '{name}님의', title: '2026의 생각들', note: '지금은 맞고 그때는 틀리다', qs: [  // Figma 737-577
-    { no: '', title: '이런 사람과 연애할 수 있다면', fields: [{ key: 'q_love', label: '', type: 'area' }] },
-    { no: '', title: '과거를 단 하나만 바꿀 수 있다면', fields: [{ key: 'q_past', label: '', type: 'area' }] },
+    { no: '', title: '이런 사람과 연애할 수 있다면', fields: [{ key: 'q_love', label: '', ph: '외모, 성격, 직업… 뭐든 좋아요', type: 'area' }] },
+    { no: '', title: '과거를 단 하나만 바꿀 수 있다면', fields: [{ key: 'q_past', label: '', ph: '언제로 돌아가서 무엇을 바꿀까요?', type: 'area' }] },
   ]},
   { eyebrow: '{name}님의', title: '2026의 생각들', note: '지금은 맞고 나중은 틀릴 수 있다', qs: [  // Figma 737-601
-    { no: '', title: '은퇴를 하게 된다면', fields: [{ key: 'q_retire', label: '', type: 'area' }] },
-    { no: '', title: '무엇이 충족되면 될까', fields: [{ key: 'q_enough', label: '', type: 'area' }] },
+    { no: '', title: '은퇴를 하게 된다면', fields: [{ key: 'q_retire', label: '', ph: '몇 살에, 어디서, 무얼 하며 살고 싶어요?', type: 'area' }] },
+    { no: '', title: '무엇이 충족되면 될까', fields: [{ key: 'q_enough', label: '', ph: '돈, 시간, 사람… 나에게 충분하다는 기준은?', type: 'area' }] },
   ]},
   { eyebrow: '{name}님이 사랑하는', title: '{name}', note: '올해의 나를 칭찬해 주세요', qs: [
     { no: '23', title: '올해의 나에게 점수를 준다면', fields: [
@@ -423,8 +423,8 @@ const STEPS = [
       { key: 'q11_why', label: '이유', ph: '{name}님이 준 점수의 의미도 살짝 남겨 주세요', type: 'area' } ] },
   ]},
   { eyebrow: '{name}님을 사랑하는', title: '{name}', note: '떠오르는 대로 편하게 적어 주세요', qs: [
-    { no: '24', title: '올해 나한테 가장 힘이 되었던 말', fields: [{ key: 'q_word', label: '', type: 'area' }] },
-    { no: '25', title: '올해 내가 뒤바꾼 생각', fields: [{ key: 'q10', label: '', type: 'area' }] },
+    { no: '24', title: '올해 나한테 가장 힘이 되었던 말', fields: [{ key: 'q_word', label: '', ph: '누가 해 준 말이어도, 스스로 한 말이어도 좋아요', type: 'area' }] },
+    { no: '25', title: '올해 내가 뒤바꾼 생각', fields: [{ key: 'q10', label: '', ph: '예전엔 이랬는데 이제는 이렇게 생각해요', type: 'area' }] },
   ]},
   { eyebrow: '{name}님이 들었던', title: '이야기가 필요해', note: '재밌게 들었던 에피소드가 있다면 추천해 주세요', qs: [
     { no: '26', title: '가장 재밌었던 에피소드', fields: [
@@ -432,8 +432,8 @@ const STEPS = [
       { key: 'q12_why', label: '', ph: '왜 재밌었어요?', type: 'area' } ] },
   ], foot: '혹시.. 이야기가 필요해를 모르시나요?', footHref: 'https://www.youtube.com/channel/UCRQXu1PqRn_JZzDO_Os9jNA' },
   { eyebrow: '{name}님이 더 잘 될', title: '2027년', note: '내년의 나를 미리 응원해 주세요', qs: [
-    { no: '27', title: '꼭 이루어졌으면 하는 목표 또는 꿈', fields: [{ key: 'q_goal', label: '', type: 'area' }] },
-    { no: '28', title: '내년의 나에게', fields: [{ key: 'q17', label: '', type: 'area' }] },
+    { no: '27', title: '꼭 이루어졌으면 하는 목표 또는 꿈', fields: [{ key: 'q_goal', label: '', ph: '크든 작든, 2027년에 꼭 하고 싶은 것', type: 'area' }] },
+    { no: '28', title: '내년의 나에게', fields: [{ key: 'q17', label: '', ph: '1년 뒤에 읽는다고 생각하고 적어 주세요', type: 'area' }] },
   ]},
   // ---------- 부록: 노션 025 연말특집 기획안의 작년 답 (읽기만) ----------
   { title: '부록 | 작년의 우리', note: '작년 연말결산에서 우리가 한 답이에요.<br>답을 쓸 때 참고해 주세요.', ref: [
