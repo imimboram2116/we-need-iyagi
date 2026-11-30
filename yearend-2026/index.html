@@ -53,7 +53,7 @@ h1,h2{font-size:28px;margin:4px 0 0}
 .stepbox[data-step="15"] :is(h2,.eyebrow){color:#0397db}
 .stepbox[data-step="6"] :is(h2,.eyebrow){color:#fce58c}.stepbox[data-step="6"] .lead{color:#fffdf9}
 .stepbox[data-step="9"] :is(h2,.eyebrow){color:#8e330e}.stepbox[data-step="9"] .lead{color:#fff4dd}
-.stepbox[data-step="10"] :is(h2,.eyebrow){color:#f7db6b}.stepbox[data-step="10"] .lead{color:#e6ddd3}
+.stepbox[data-step="10"] :is(h2,.eyebrow){color:#fefefe}.stepbox[data-step="10"] .lead{color:#e6ddd3}
 .stepbox[data-step="16"] :is(h2,.eyebrow){color:#18693d}
 #login .lead{font-size:14px}
 .stepbox[data-step="7"] :is(h2,.eyebrow){color:#fef3a1}.stepbox[data-step="7"] .lead{color:#ffffff}
@@ -286,8 +286,12 @@ const ILLUST = {
     { src: 'img/cake-nobg.png', left: 61, top: 0, w: 267, h: 377, cover: true } ] },  // 올해의 음식: 케이크 그림의 점·반짝이 무늬를 배경에 깐다, 상단 바는 흰색
   step9: { fixTop: 477, bg: '#7db6fc', overlap: 0, height: 283, layers: [  // 배부른 소리 (Figma 737-697)
     { src: 'img/fullfood-char.jpg', left: 73, top: 0, w: 243, h: 283, cover: true } ] },
-  step10: { fixTop: 385, bg: '#042270', overlap: 48, height: 496, layers: [  // 술이 들어간다 쭉쭉쭉 (Figma 737-661), 그림 윗부분이 카드 뒤로
-    { src: 'img/drink-char.jpg', left: 0, top: 0, w: 390, h: 496, cover: true, wide: { src: 'img/drink-char-wide.jpg', left: -37.1, top: -82.8, w: 463.2, h: 579 } } ] },
+  step10: { fixTop: 108, bg: '#7f57ba url(img/drink-texture.png) 0 0 / 40.9px 40.9px', overlap: 0, height: 576, layers: [  // 술이 들어간다 쭉쭉쭉 (Figma 737-661, 그림 5조각 745-799~832): 그림 속 보라 바탕 질감을 배경에 깐다. 위치는 화면 위 108px 기준
+    { src: 'img/drink2-33.jpg', left: 50, top: 372, w: 304, h: 204, cover: true },
+    { src: 'img/drink2-34.jpg', left: 245, top: 277, w: 86, h: 125, cover: true },
+    { src: 'img/drink2-35.jpg', left: 316, top: 27, w: 45, h: 34, cover: true },
+    { src: 'img/drink2-36.jpg', left: 292, top: 0, w: 37, h: 68, cover: true },
+    { src: 'img/drink2-37.jpg', left: 62, top: 302, w: 173, h: 74, cover: true } ] },
   step11: { fixTop: 76.5, bg: '#fcdd34', top: '#fffffd', overlap: 382, height: 729, layers: [
     { src: 'img/step7-girl.png', left: 256, top: 0, w: 134, h: 128, cover: true },
     { src: 'img/step7-main.png', left: 0, top: 387, w: 363, h: 342, cover: true } ] },  // 올해의 공간: 제목 옆 아이 + 아래 음표 (Page 8 최신 줄 조정본), 상단 바는 흰색
@@ -383,7 +387,7 @@ const STEPS = [
     { no: '', title: '가장 힘들게 먹었던 음식점', fields: [{ key: 'b_food_hard', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
     { no: '', title: '처음 알게 된 맛집', fields: [{ key: 'b_food_new', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', nudge: true, ac: 'place' }] },
   ]},
-  { eyebrow: '{name}님의', title: '술이 들어간다 쭉쭉쭉', note: '지나친 음주는... 같이 마셔요', qs: [  // Figma 737-661
+  { eyebrow: '{name}님~', title: '술이 들어간다 쭉쭉쭉', note: '지나친 음주는... 같이 마셔요', qs: [  // Figma 737-661
     { no: '', title: '기억나는 술자리', fields: [{ key: 'q_drink_memory', label: '', type: 'area' }] },
     { no: '', title: '올해 나의 추천 페어링', fields: [{ key: 'q_pairing', label: '', type: 'area' }] },
   ]},
