@@ -55,6 +55,9 @@ body.darkbg .stepbox .lead{color:#e6ddd3}  /* 제목 아래 설명: 밝은 배�
 .stepbox[data-step="13"] :is(h2,.eyebrow){color:#8e330e}
 .stepbox[data-step="14"] :is(h2,.eyebrow){color:#fefefe}
 .stepbox[data-step="21"] :is(h2,.eyebrow){color:#18693d}
+.stepbox[data-step="1"] :is(h2,.eyebrow){color:#017853}  /* 1월부터 3월까지 (Figma 776-2) */
+.stepbox[data-step="3"] :is(h2,.eyebrow){color:#fde7a6}  /* 7월부터 9월까지 (Figma 776-68) */
+.stepbox[data-step="4"] :is(h2,.eyebrow){color:#8e523c}  /* 10월부터 12월까지 (Figma 776-101) */
 #login .lead{font-size:14px}
 .stepbox[data-step="10"] :is(h2,.eyebrow){color:#fef3a1}
 /* 공연: 1~3위 줄 (순위 글씨를 끌어 순서 바꾸기) */
@@ -267,7 +270,14 @@ const ILLUST = {
     { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
     { src: 'img/step0-char.png', left: 85, top: 452, w: 164, h: 218, cover: true },
   ] },
-  step1: { bg: '#fdf6ed' }, step2: { bg: '#fdf6ed' }, step3: { bg: '#fdf6ed' }, step4: { bg: '#fdf6ed' },  // 월별 기억 (그림은 람보님이 Figma에서 그린 뒤 넣기)
+  step1: { fixTop: 473, bg: '#fdace0', overlap: 93, height: 429, layers: [  // 1월부터 3월까지 (Figma 776-2, 그림 799-1041 람보님 다듬은 본): 분홍 배경 + 기타 그림, 카드 아래쪽이 그림 위를 덮는다
+    { src: 'img/q1-guitar-v2.png', left: 0, top: 0, w: 390, h: 429, cover: true } ] },
+  step2: { fixTop: 541, bg: '#fee280', overlap: 25, height: 263, layers: [  // 4월부터 6월까지 (Figma 776-35, 그림 799-1062): 노란 배경 + 기차 창가 그림, 카드 아래쪽이 그림 위를 덮는다
+    { src: 'img/q2-train.png', left: 46, top: 0, w: 298, h: 263, imgTop: '-30.48%', imgH: '141.71%' } ] },
+  step3: { fixTop: 399, bg: '#5fbff7', overlap: 167, height: 503, layers: [  // 7월부터 9월까지 (Figma 776-68, 그림 799-1077): 하늘색 배경 + 바다 그림, 카드 아래쪽이 그림 위를 덮는다. Figma 폭 391px은 1px 넘쳐 폰에서 가로로 밀리므로 390으로
+    { src: 'img/q3-summer.png', left: 0, top: 0, w: 390, h: 503, cover: true } ] },
+  step4: { fixTop: 521, bg: '#febcd7', overlap: 45, height: 377, layers: [  // 10월부터 12월까지 (Figma 776-101, 그림 799-1049): 분홍 배경 + 두 사람 그림
+    { src: 'img/q4-winter.png', left: 53, top: 0, w: 283, h: 377, cover: true } ] },  // 월별 기억 (그림은 람보님이 Figma에서 그린 뒤 넣기)
   step5: { bg: '#fed66d', fixTop: 509, overlap: 0, height: 316, layers: [  // 카드와 20px 띄움 (띄우는 거리가 16px을 넘으면 카드 아래 여백과 겹쳐 16을 더 빼서 적는다)
     { src: 'img/step2-char.jpg', left: 46, top: 0, w: 304, h: 316, cover: true } ] },  // 올해 본 영화 (Page 8 최신 줄)
   step6: { bg: '#9ae0fe', fixTop: 69, overlap: 0, height: 643, layers: [
@@ -334,7 +344,7 @@ const STEPS = [
     { no: '2', title: '올해 가장 기뻤던 순간을 떠올려 보세요', fields: [
       { key: 'q2_joy', label: '', ph: '언제, 어떤 일이었는지 적어요', type: 'area' } ] },
   ]},
-  { eyebrow: '{name}님의', title: '1월부터 3월까지', note: '그 달에 기억나는 일을 한두 줄로 적어요. 비워도 괜찮아요', qs: [
+  { eyebrow: '{name}님의', title: '1월부터 3월까지', note: '한해의 시작에 {name}님은 얼마나 빛났을까', qs: [
     { month: true, title: '1월', fields: [{ key: 'm01', label: '', ph: '1월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] },
     { month: true, title: '2월', fields: [{ key: 'm02', label: '', ph: '2월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] },
     { month: true, title: '3월', fields: [{ key: 'm03', label: '', ph: '3월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] } ] },
@@ -342,11 +352,11 @@ const STEPS = [
     { month: true, title: '4월', fields: [{ key: 'm04', label: '', ph: '4월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] },
     { month: true, title: '5월', fields: [{ key: 'm05', label: '', ph: '5월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] },
     { month: true, title: '6월', fields: [{ key: 'm06', label: '', ph: '6월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] } ] },
-  { eyebrow: '{name}님의', title: '7월부터 9월까지', note: '그 달에 기억나는 일을 한두 줄로 적어요. 비워도 괜찮아요', qs: [
+  { eyebrow: '{name}님의', title: '7월부터 9월까지', note: '뜨겁거나 혹은 시원했던 여름날의 이야기가 궁금해요', qs: [
     { month: true, title: '7월', fields: [{ key: 'm07', label: '', ph: '7월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] },
     { month: true, title: '8월', fields: [{ key: 'm08', label: '', ph: '8월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] },
     { month: true, title: '9월', fields: [{ key: 'm09', label: '', ph: '9월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] } ] },
-  { eyebrow: '{name}님의', title: '10월부터 12월까지', note: '그 달에 기억나는 일을 한두 줄로 적어요. 비워도 괜찮아요', qs: [
+  { eyebrow: '{name}님의', title: '10월부터 12월까지', note: '다시 또 다음 해를 시작하는 {name}님의 겨울', qs: [
     { month: true, title: '10월', fields: [{ key: 'm10', label: '', ph: '10월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] },
     { month: true, title: '11월', fields: [{ key: 'm11', label: '', ph: '11월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] },
     { month: true, title: '12월', fields: [{ key: 'm12', label: '', ph: '12월에 기억나는 일을 한두 줄로 적어요', type: 'area', opt: true }] } ] },
@@ -657,7 +667,7 @@ function buildForm() {
     <div class="stepbox hidden" data-step="${i}">
       <div class="eyebrow">${s.eyebrow ? esc(s.eyebrow.replace('{name}', me ? me.name : '')) : '이야기가 필요해'}</div>
       <h2>${esc(s.title.replace('{name}', me ? me.name : ''))}</h2>
-      ${s.note ? `<p class="lead">${s.note}</p>` : '<div style="height:16px"></div>'}
+      ${s.note ? `<p class="lead">${s.note.replace('{name}', me ? esc(me.name) : '')}</p>` : '<div style="height:16px"></div>'}
       <div class="card">${s.ref ? refHtml(s.ref) : s.qs.map(q => `<div class="q"><div class="q-title">${q.no ? q.no + '. ' : ''}${q.title}</div>${q.fields.map(fieldHtml).join('')}</div>`).join('')}</div>
       ${s.foot ? (s.footHref ? `<a class="skip" href="${s.footHref}" target="_blank" rel="noopener">${esc(s.foot)}</a>` : `<p class="foot">${esc(s.foot)}</p>`) : ''}
       ${s.skip ? `<button type="button" class="skip" onclick="go(step + 1)">${esc(s.skip)}</button>` : ''}
