@@ -547,8 +547,21 @@ function readLocal() {
 }
 async function api(action, extra) {
   if (!API_URL) throw new Error('저장 서버 주소가 아직 설정되지 않았어요. 람보님께 알려 주세요.');
-  const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, name: me.name, pw: me.pw, ...extra }) });
-  const out = await res.json();
+  // 저장 서버(Apps Script)가 가끔 응답 없이 멈춘다(2026-12-04 측정: 6번 중 2번). 15초 넘으면 끊고 다시 보낸다
+  const body = JSON.stringify({ action, name: me.name, pw: me.pw, ...extra });
+  let out;
+  for (let i = 0; ; i++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await fetch(API_URL, { method: 'POST', body, signal: ctrl.signal });
+      out = await res.json();
+      break;
+    } catch (e) {
+      if (e.name !== 'AbortError') throw e;
+      if (i >= 3) throw new Error('서버 응답이 늦어요. 잠시 뒤 다시 눌러 주세요.');
+    } finally { clearTimeout(timer); }
+  }
   if (!out.ok) throw new Error(out.error || '저장하지 못했어요.');
   return out;
 }
