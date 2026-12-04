@@ -15,6 +15,35 @@ from build_ep import CHANNEL, TEMPLATE, md_to_html
 
 HEAD = TEMPLATE.split("<body")[0]
 
+SCRIPT = """<script>
+// 넓은 표를 아래로 내리면 이름 줄(머리 행)이 화면 위에 따라붙는다. 가로 스크롤도 맞춰 움직인다.
+(function(){
+  var wrap=document.querySelector('.tbl.wide'); if(!wrap) return;
+  var table=wrap.querySelector('table'), head=table.querySelector('thead');
+  var box=document.createElement('div'); box.id='tbl-float';
+  var t=document.createElement('table'); t.appendChild(head.cloneNode(true)); box.appendChild(t); document.body.appendChild(box);
+  var topH=56;
+  function sync(){
+    var src=head.querySelectorAll('th'), dst=t.querySelectorAll('th');
+    src.forEach(function(th,i){ var w=th.getBoundingClientRect().width+'px'; dst[i].style.width=w; dst[i].style.minWidth=w; dst[i].style.maxWidth=w; });
+    t.style.width=table.getBoundingClientRect().width+'px';
+  }
+  function place(){
+    var r=wrap.getBoundingClientRect(), hr=head.getBoundingClientRect();
+    var show=hr.top<topH && r.bottom>topH+hr.height*2;
+    box.style.display=show?'block':'none';
+    if(!show) return;
+    box.style.left=r.left+'px'; box.style.width=wrap.clientWidth+'px';
+    t.style.transform='translateX('+(-wrap.scrollLeft)+'px)';
+    t.querySelector('th').style.transform='translateX('+wrap.scrollLeft+'px)';
+  }
+  sync(); place();
+  window.addEventListener('scroll',place,{passive:true});
+  wrap.addEventListener('scroll',place,{passive:true});
+  window.addEventListener('resize',function(){ sync(); place(); });
+})();
+</script>"""
+
 STYLE = """<style>
 .doc h2{font-family:'Noto Serif KR',serif;font-size:1.5rem;line-height:2.25rem;font-weight:700;margin:3rem 0 1rem;padding-bottom:.25rem;border-bottom:1px solid rgba(222,192,184,.5);scroll-margin-top:5rem}
 .doc h3{font-family:'Noto Serif KR',serif;font-size:1.2rem;line-height:1.875rem;font-weight:700;color:#973313;margin:2.25rem 0 .75rem;padding-bottom:.375rem;border-bottom:1.5px solid #dec0b8;scroll-margin-top:5rem}
@@ -27,13 +56,17 @@ STYLE = """<style>
 .doc table{border-collapse:separate;border-spacing:0;font-size:.95rem;line-height:1.55rem}
 .doc th,.doc td{padding:.6rem .8rem;vertical-align:top;text-align:left;border-bottom:1px solid #ebe8e2;border-right:1px solid #ebe8e2}
 .doc th{background:#f0eee8;font-weight:700;white-space:nowrap}
-.doc .tbl.wide{position:relative;width:min(calc(100vw - 2rem),96rem);left:50%;transform:translateX(-50%);max-height:85vh}
+.doc .tbl.wide{position:relative;width:min(calc(100vw - 2rem),96rem);left:50%;transform:translateX(-50%)}
 .doc .tbl table{width:100%}
 .doc .tbl.wide th,.doc .tbl.wide td{min-width:15rem;max-width:26rem}
 .doc .tbl.wide thead th{position:sticky;top:0;z-index:2}
 .doc .tbl.wide th:first-child,.doc .tbl.wide td:first-child{min-width:9rem;max-width:11rem;position:sticky;left:0;background:#f6f3ed;font-weight:600;z-index:1}
 .doc .tbl.wide thead th:first-child{z-index:3;background:#f0eee8}
 .doc .tbl.wide tbody tr:hover td{background:#fcf6ef}
+#tbl-float{position:fixed;top:3.5rem;z-index:40;overflow:hidden;display:none;border:1px solid #dec0b8;border-bottom:2px solid #dec0b8;border-radius:.5rem .5rem 0 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#tbl-float table{border-collapse:separate;border-spacing:0;font-size:.95rem;line-height:1.55rem;table-layout:fixed}
+#tbl-float th{padding:.6rem .8rem;text-align:left;background:#f0eee8;font-weight:700;white-space:nowrap;border-right:1px solid #ebe8e2}
+#tbl-float th:first-child{position:sticky;left:0;z-index:1}
 </style>"""
 
 
@@ -108,7 +141,7 @@ def build(md, title, question, cast):
         + hero + info + toc_html
         + f"<div class='doc font-body-md text-[1rem] leading-7 text-on-surface'>{body}</div>"
         "<div class='text-center my-space-xl'><a class='font-label-md text-label-md text-secondary hover:text-primary' href='./'>← 첫 화면으로</a></div>"
-        "</main></body></html>\n"
+        "</main>" + SCRIPT + "</body></html>\n"
     )
 
 
