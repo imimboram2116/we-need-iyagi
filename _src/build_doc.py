@@ -17,7 +17,7 @@ HEAD = TEMPLATE.split("<body")[0]
 
 STYLE = """<style>
 .doc h2{font-family:'Noto Serif KR',serif;font-size:1.5rem;line-height:2.25rem;font-weight:700;margin:3rem 0 1rem;padding-bottom:.25rem;border-bottom:1px solid rgba(222,192,184,.5);scroll-margin-top:5rem}
-.doc h3{font-family:'Noto Serif KR',serif;font-size:1.2rem;line-height:1.875rem;font-weight:600;margin:2rem 0 .75rem;scroll-margin-top:5rem}
+.doc h3{font-family:'Noto Serif KR',serif;font-size:1.2rem;line-height:1.875rem;font-weight:700;color:#973313;margin:2.25rem 0 .75rem;padding-bottom:.375rem;border-bottom:1.5px solid #dec0b8;scroll-margin-top:5rem}
 .doc p{margin:.75rem 0}
 .doc ul,.doc ol{padding-left:1.25rem;margin:.5rem 0} .doc ul{list-style:disc} .doc ol{list-style:decimal} .doc li{margin:.25rem 0}
 .doc strong{font-weight:700;color:#1c1c18}
