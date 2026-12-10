@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../yearend-2026/">  <!-- 그림, 글꼴은 원래 연말결산 폴더 것을 그대로 쓴다 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>2026 연말결산 간단 버전</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{
+  --primary:#2e9853; --primary-soft:#d5eedd; --primary-done:#9fd3b1; --bg:#fffffd; --card:#ffffff; --line:#e6ddd3;
+  --ink:#1c1c18; --sub:#6b5e58; --eyebrow:#4c433f; --hint:#b84a29; --ok:#2f6b3a;
+}
+@font-face{font-family:"BR B";src:url("fonts/BR-B.otf") format("opentype");font-display:swap}
+*{box-sizing:border-box}
+html{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}  /* 창은 고정(브라우저 주소창·도구 막대가 접혔다 펴지지 않게 → 이전/다음 위치 고정), 확대 막기 */
+body{margin:0;height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:680px;margin:0 auto;padding:24px 16px 120px}
+h1,h2{font-family:"BR B","Pretendard Variable",sans-serif;font-weight:400;color:var(--primary);line-height:1.25}
+h1,h2{font-size:28px;margin:4px 0 0}
+.top.idle .top-in>*{visibility:hidden}
+.top.idle{border-bottom-color:transparent;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}  /* 시작 화면엔 위 줄 없음 */
+.eyebrow{color:var(--eyebrow);font-weight:600;font-size:15px;line-height:21.76px}
+.lead{color:var(--sub);margin:8px 0 24px;line-height:25.6px}
+.lead{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:16px;letter-spacing:-0.5px;line-height:125%}
+.illust{display:block;width:calc(100% + 19px);max-width:377px;height:auto;margin:0}
+#login .card{margin-bottom:0}
+#login .illust{margin-bottom:-120px}
+.card{position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.stepbox .card{padding:16px;min-height:0;background:rgba(255,255,255,.86)}  /* 문답 상자: 배경색이 살짝 비치게 */
+/* 모든 질문 화면 같은 크기·간격 */
+.stepbox .lead{margin-bottom:16px}
+.stepbox h2{margin-top:0}  /* 작은 제목과 제목 사이 0 */
+.stepbox .lead{font-size:14px}
+body.darkbg .stepbox .lead{color:#e6ddd3}  /* 제목 아래 설명: 밝은 배경은 기본 #6b5e58, 어두운 배경은 #e6ddd3 두 가지로 통일 */
+.stepbox .q{margin-bottom:20px}
+.stepbox .q:last-child{margin-bottom:0}
+.stepbox .f{margin-top:8px}
+.stepbox .f.why{margin-top:8px}  /* 칸 사이 간격 8px로 통일 */
+.stepbox input,.stepbox select{height:44px;padding-top:8px;padding-bottom:8px}
+.stepbox textarea{min-height:68px;height:68px}
+.stepbox textarea:placeholder-shown{overflow:hidden}  /* 비어 있을 때 두 줄 안내 글씨 때문에 스크롤 막대가 생기지 않게 (두 줄은 다 보임) */
+/* 화면별 제목 색: 원본 카드의 색 그대로 (원본 0 요약, 8 콘텐츠, 13 배부른 소리, 16 공간, 18 그 사람, 15 내돈내산, 24 2027년) */
+.stepbox[data-step="0"] :is(h2,.eyebrow){color:#f03832}
+.stepbox[data-step="1"] :is(h2,.eyebrow){color:#fdfeed}
+.stepbox[data-step="2"] :is(h2,.eyebrow){color:#8e330e}
+.stepbox[data-step="3"] :is(h2,.eyebrow){color:#fd096b}
+.stepbox[data-step="4"] :is(h2,.eyebrow){color:#fdf9eb}
+.stepbox[data-step="5"] :is(h2,.eyebrow){color:#fce58c}
+.stepbox[data-step="6"] :is(h2,.eyebrow){color:#fde25a}
+#login .lead{font-size:14px}
+.stepbox[data-step="10"] :is(h2,.eyebrow){color:#fef3a1}
+/* 공연: 1~3위 줄 (순위 글씨를 끌어 순서 바꾸기) */
+.rank3{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.rank3 .row{display:flex;align-items:center;gap:8px;background:transparent;border-radius:10px}
+.rank3 .row.drag{opacity:.6}
+.rank3 .no{width:26px;flex:none;white-space:nowrap;font-weight:500}
+.rank3 .grip{flex:none;width:24px;height:44px;padding:0;margin:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.rank3 .grip svg{width:12px;height:16px;fill:#8d8580}
+.rank3 .row:not(.filled) .grip{visibility:hidden}
+.stepbox .rank3 select{width:84px;flex:none;height:44px;padding:0 24px 0 10px;font-size:14px;margin-left:0;background-position:right 9px center}
+.rank3 .acwrap{flex:1;min-width:0}
+.stepbox .rank3 input{width:100%;min-width:0;height:44px;padding:0 12px;font-size:14px}
+.stepbox .rank3 input.has-cover{padding-left:44px}
+.f .nope{display:flex;margin-bottom:0;align-items:center;gap:8px;margin-top:4px;color:#6b5e58;font-size:14px;line-height:18px;cursor:pointer}
+.stepbox .nope input{width:18px;height:18px;margin:0;padding:0;accent-color:#2e9853}
+.f.dim{opacity:.4}
+/* 책: 별점, 한권 더, 건너뛰기 */
+.stepbox:is([data-step="7"],[data-step="5"],[data-step="6"]) textarea{display:block}
+.stars{display:flex;align-items:center;height:45px;padding-left:13px}
+.stars span{flex:1;color:#a39890;font-size:14px}
+.stars button{position:relative;width:41.8px;height:45px;padding:0;margin:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.stars svg{width:36px;height:36px;flex:none;fill:none;stroke:#e6e8cf;stroke-width:1.2;stroke-linejoin:round}
+.stars b{position:relative;display:block;width:36px;height:36px}
+.stars b svg{display:block}
+.stars i{position:absolute;left:0;top:0;height:36px;overflow:hidden;pointer-events:none}  /* 채운 별: 폭만큼만 보여서 반 별도 된다 */
+.stars i svg{fill:#fee335;stroke:#f0c800}
+.stepbox .f.more{margin-top:8px}
+.stepbox .addmore{display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;margin-top:15px;padding:0 15px 0 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:#a39890;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.addmore i{position:relative;width:18px;height:18px;border:1px solid #a39890;border-radius:50%}
+.addmore i::before,.addmore i::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:1px;background:#a39890;transform:translate(-50%,-50%)}
+.addmore i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.skip{position:relative;z-index:1;display:block;width:max-content;text-decoration:none;margin:20px auto 0;padding:0 0 1px;border:0;border-bottom:1px solid #1c1c18;background:none;color:#1c1c18;font:inherit;font-size:14px;cursor:pointer}
+.score output{display:block;font-family:"BR B","Pretendard Variable",sans-serif;font-size:28px;line-height:35px;color:#6cb9db}
+.score input[type=range]{display:block;width:100%;height:28px;padding:0;margin:4px 0 0;accent-color:#6cb9db;background:none;border:0}
+/* 나: 점수는 상자 없이 큰 글씨로 */
+/* (예전 점수 목록) */ .stepbox select[data-key="q11_score"]{font-family:"BR B","Pretendard Variable",sans-serif;font-size:28px;color:#6cb9db;border:0;background:transparent;padding:0;height:auto;line-height:35px}
+.stepbox select[data-key="q11_score"]:invalid{color:#a39890;font-size:20px}
+/* 한 화면(약 390×654)에 그림까지 보이게 줄인 배치: 그림이 있는 1~6번째 질문 화면 */
+.stepbox .eyebrow,.stepbox h2,.stepbox .lead{position:relative;z-index:1}  /* 배경 그림이 제목을 덮지 않게 */
+::placeholder{color:#a39890;font-size:14px;letter-spacing:0}  /* 안내 글씨: 모든 칸 같게 */
+select:invalid{color:#a39890}
+.stepbox .eyebrow,#login .eyebrow,#fav .eyebrow{color:var(--primary)}  /* 제목 위 글씨는 제목 색과 같게 */
+#login .card{border:0;background:transparent}
+#login .hintp{font-size:12px}
+.stepbox .foot{position:relative;z-index:1;display:block;margin:-4px 0 0;padding:0 2px;font-size:14px;line-height:1.4;text-align:center;color:var(--sub)}  /* Figma: 14px 가운데 */
+body.darkbg .skip{color:#e6ddd3;border-bottom-color:#e6ddd3}  /* 어두운 배경: 설명 글씨와 같은 색 */
+.stepbox[data-step="11"] .skip{color:#cfe8d6;border-bottom-color:#cfe8d6}  /* 진한 초록 배경: 설명글과 같은 색 */
+.q{margin-bottom:26px}
+.q:last-child{margin-bottom:0}
+.q-title{font-weight:500;line-height:25.6px}
+.f{margin-top:8px}
+.f.why{margin-top:32px}
+.ref-desc{margin:4px 0 10px;font-size:14px;color:var(--sub);line-height:1.4}
+table.ref{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;margin-bottom:28px}
+table.ref th,table.ref td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.ref th{background:#f7f3ee;font-weight:600}
+table.ref td:first-child{white-space:nowrap}
+#login .f{margin-top:0}
+.f label{display:block;font-size:14px;line-height:1.4;color:var(--sub);margin-bottom:4px}
+.scene{--w:min(100vw,680px);position:relative;z-index:0;width:var(--w);margin-left:calc((100% - var(--w)) / 2);margin-bottom:-120px}
+.scene{overflow:visible}  /* 그림은 각 틀(.layer)이 자른다. 위로 올린 그림이 잘리지 않게 */
+.scene .layer{position:absolute;overflow:hidden}
+.scene .layer img{position:absolute;left:0;width:100%;display:block}
+input[type=text],input[type=password],input[type=number],select,textarea{
+  width:100%;font:inherit;color:inherit;background:#fffdf9;border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:25.6px}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--primary-soft);border-color:var(--primary)}
+.nudge{display:none;color:var(--hint);font-size:.85rem;margin-top:4px}
+.f.empty .nudge{display:block}
+.btn{font:inherit;font-weight:700;line-height:25.6px;height:45px;border-radius:20px;padding:0 19px;border:1px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--primary)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.err{color:#b3261e;font-size:.9rem;margin-top:8px}
+/* 제출 후 최애 뽑기: 적은 것을 카드로 깔고 누른 순서대로 1, 2, 3위 */
+#fav{position:relative}
+#fav .eyebrow,#fav h2{color:#f5d5c3}
+#fav .lead{color:#fffdf9;font-size:16px;letter-spacing:-0.5px;line-height:20px;margin:8px 0 24px}
+#fav .favimg{position:absolute;left:-8px;width:366px;height:427px;z-index:0;pointer-events:none}
+#fav .favimg img{width:100%;height:100%;object-fit:cover;display:block}
+#fav .favsave{position:relative;z-index:2}
+#fav .btn.ghost{background:#fffdf9}
+.favgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.favgrid button{position:relative;font:inherit;text-align:left;background:#fffdf9;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink);min-height:64px}
+.favgrid button small{display:block;color:var(--sub);font-size:12px;line-height:16px}
+.favgrid button span{display:block;font-size:15px;line-height:20px;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.favgrid button.on{border:2px solid var(--primary);background:var(--primary-soft);padding:9px 11px}
+.favgrid button i{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-style:normal;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.favsave{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.favsave .msg{color:var(--sub);font-size:14px}
+#favNext{margin-left:auto}  /* 이전은 왼쪽, 다음/완료는 오른쪽 (질문 화면 하단 버튼과 같게) */
+.err:empty{margin:0}
+.top{position:sticky;top:0;z-index:5;background:var(--topbg,rgba(255,255,253,.85));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:680px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:10px}
+.steps{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:4px 0}
+.steps .count{font-size:13px;font-weight:700;color:var(--primary);white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.steps .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--primary);transition:width .25s}
+.status{display:none;font-size:.8rem;color:var(--sub);white-space:nowrap;width:6.5em;text-align:right;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.top.dark{border-bottom-color:rgba(255,255,255,.15)}
+.top.idle.dark{border-bottom-color:transparent}  /* 최애 뽑기(파란 배경)처럼 위 줄이 없는 화면엔 선도 없게 */
+.top.dark .steps .count{color:#fff}
+.top.dark .steps .bar{background:rgba(255,255,255,.3)}
+.top.dark .steps .bar i{background:#fff}
+.top.dark .save{border-color:#fff;color:#fff}
+.save{font:inherit;font-size:.8rem;font-weight:600;white-space:nowrap;border:1px solid var(--primary);color:var(--primary);background:transparent;border-radius:8px;padding:2px 10px;cursor:pointer}
+.bottom{position:fixed;left:0;right:0;bottom:8px;z-index:4;pointer-events:none}
+.bottom .btn{pointer-events:auto}
+.bottom .btn.ghost{background:#fffffd}
+.bottom-in{max-width:680px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;gap:8px}
+.empties{margin:8px 0 0;padding-left:20px;color:var(--hint)}
+.sum dt{font-size:.85rem;color:var(--sub);margin-top:10px}
+.sum dd{margin:2px 0 0;white-space:pre-wrap}
+.sum dd.none{color:#b8aaa3}
+.hidden{display:none !important}
+.hintp{margin:0;padding:16px 0 15px;font-size:14px;line-height:1.4;color:var(--sub)}
+.badge{display:inline-block;font-size:.8rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}
+.okmsg{color:var(--ok);font-weight:600}
+.acwrap{position:relative}
+.ac{position:absolute;left:0;right:0;top:100%;z-index:10;margin-top:4px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.08);overflow:hidden}
+.ac button{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-bottom:1px solid #f1ebe4;padding:9px 12px;cursor:pointer}
+.ac button:last-child{border-bottom:0}
+.ac button:hover,.ac button:focus{background:#f1f9f3}
+.ac small{color:var(--sub);margin-left:6px}
+.ac .msg{padding:9px 12px;color:var(--sub);font-size:.85rem}
+.ac button.withimg{display:flex;align-items:center;gap:10px}
+.ac button img{width:28px;height:40px;object-fit:cover;border-radius:3px;flex:none;background:#eee}
+.acwrap .cover{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:26px;height:37px;object-fit:cover;border-radius:3px}
+.acwrap input.has-cover{padding-left:44px}
+select{appearance:none;-webkit-appearance:none;height:43px;font-size:14px;line-height:19.6px;padding:0 40px 0 16px;background:#fffdf9 url("img/chevron.svg") no-repeat right 18px center;cursor:pointer}
+select:invalid{color:var(--sub)}
+/* 패드, PC(폭 600px 이상): 폰 폭(390px) 기둥으로 가운데에 보여 준다. 폰(600px 미만)은 위 규칙 그대로 */
+.scene .layer.wide{display:none}
+@media (min-width:600px){
+  .wrap,.top-in,.bottom-in{max-width:390px}
+  .scene{--w:390px}
+  .scene .layer.wide{display:block}
+  .scene .layer.narrow{display:none}
+  /* 하단 버튼: 화면이 길어도 시안 높이(902px)보다 아래로 내려가지 않게 */
+  .bottom{bottom:auto;top:min(100%,902px);transform:translateY(calc(-100% - 8px))}
+  /* 그림 끝을 배경색으로 스며들게 (네 변 40px) */
+  .scene .layer.fade{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(to bottom,transparent,#000 40px,#000 calc(100% - 40px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent),linear-gradient(to bottom,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-composite:intersect}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar" class="top idle">
+  <div class="top-in">
+    <div class="steps" id="steps"></div>
+    <span class="status" id="status"></span>
+    <button class="save" id="saveBtn" type="button">임시 저장</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 시작 -->
+  <section id="login">
+    <div class="eyebrow">이야기가 필요해</div>
+    <h1>2026 연말결산</h1>
+    <p class="lead">딱 7개만 물어볼게요.<br>쓰다가 언제든 멈추고, 다른 기기에서 이어 쓸 수 있어요.</p>
+    <div class="card">
+      <div class="f"><label for="name">이름</label><input type="text" id="name" autocomplete="nickname"></div>
+      <div class="f" style="margin-top:26px"><label for="pw">비밀번호 (숫자 4자리)</label><input type="password" id="pw" inputmode="numeric" maxlength="4" autocomplete="current-password"></div>
+      <p class="hintp">다시 들어올 때 같은 이름으로 시작하면 저장한 데까지 불러와요.</p>
+      <button class="btn" id="startBtn" type="button">시작하기</button>
+      <div class="err" id="loginErr"></div>
+    </div>
+    <div id="loginScene"></div>
+  </section>
+
+  <!-- 부록만 따로 보기 (주소 끝에 #lastyear) -->
+  <section id="lastyearView" class="hidden"></section>
+
+  <!-- 질문 -->
+  <section id="form" class="hidden"></section>
+
+  <!-- 확인 -->
+  <section id="review" class="hidden">
+    <div class="eyebrow">이야기가 필요해</div>
+    <h2>제출 전 확인</h2>
+    <div id="emptyBox" class="card hidden">
+      <div>아직 비어 있는 칸이 있어요. 한 단어라도 적어 주시면 녹음이 훨씬 풍성해져요.</div>
+      <ul class="empties" id="emptyList"></ul>
+    </div>
+    <div class="card"><dl class="sum" id="summary"></dl></div>
+    <div class="err" id="submitErr"></div>
+    <img class="illust hidden" data-illust="review" alt="">
+  </section>
+
+  <!-- 최애 뽑기 (최종 제출 → 작품 → 인물 → 완료) -->
+  <section id="fav" class="hidden"></section>
+
+  <!-- 완료 -->
+  <section id="done" class="hidden">
+    <div class="eyebrow">이야기가 필요해</div>
+    <h1>제출 완료</h1>
+    <p class="lead" id="doneMsg"></p>
+    <button class="btn ghost" id="editBtn" type="button">답 고치기</button>
+    <button class="btn ghost hidden" id="favAgainBtn" type="button">최애 다시 고르기</button>
+    <img class="illust hidden" data-illust="done" alt="" style="margin-top:24px">
+  </section>
+
+</main>
+
+<div id="bottombar" class="bottom hidden">
+  <div class="bottom-in">
+    <button class="btn ghost" id="prevBtn" type="button">이전</button>
+    <div class="row">
+      <button class="btn ghost hidden" id="fillBtn" type="button">채우러 가기</button>
+      <button class="btn" id="nextBtn" type="button">다음</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// 배포한 Apps Script 웹 앱 주소
+const API_URL = 'https://script.google.com/macros/s/AKfycbxd3U-zIoXR4BhS9PPKho56D1QpXAtgDQoiRYKhL3-2iEPXFWHMeZ5e2-WOpyP8fGzM/exec';
+
+// 화면별 일러스트. 파일을 img/ 에 넣고 경로만 적으면 그 화면 맨 아래에 붙는다.
+// step0 부터 질문 화면 순서대로(0이 첫 화면), review 는 제출 전 확인, done 은 제출 완료.
+// 모든 화면 그림은 fixTop(화면 위에서 잰 px)에 고정: 상자가 길어져도 그림은 안 밀린다 (2026-11-29 람보님 기본 규칙)
+// 한 장짜리 그림은 경로만, 카드 뒤에 겹치는 장면은 { bg, height, overlap, layers } 로 적는다.
+//   overlap: 카드 아래쪽과 겹치는 높이(gap 이면 카드 아래로 띄우는 거리), layers: 장면 안 위치(left, top, w, h)와 그림 자르기(imgTop, imgH)
+const ILLUST = {
+  login: { gap: -24, height: 284, layers: [
+    { src: 'img/start.png', left: 55, top: 0, w: 279, h: 284, imgTop: '0.09%', imgH: '120.17%' },
+  ] },
+  step0: { fixTop: 11.5, bg: '#fdf6ed', height: 644, overlap: 447, layers: [
+    { src: 'img/step0-bg.png', left: 1, top: 0, w: 389, h: 644, imgTop: '1.22%', imgH: '93.45%' },
+    { src: 'img/step0-char.png', left: 85, top: 452, w: 164, h: 218, cover: true },
+  ] },
+  step1: { fixTop: 476.5, bg: '#204079', top: '#fffffd', overlap: -8, height: 406, layers: [
+    { src: 'img/step5-char-v3.jpg', left: 0, top: 0, w: 357, h: 406, cover: true, wide: { src: 'img/step5-char-wide.jpg', left: -17.6, top: -31.1, w: 374.6, h: 468.2, fade: false } } ] },  // 올해의 콘텐츠 (Page 8 조정본), 상단 바는 흰색
+  step2: { fixTop: 477, bg: '#7db6fc', overlap: 0, height: 283, layers: [  // 배부른 소리 (Figma 737-697)
+    { src: 'img/fullfood-char.jpg', left: 73, top: 0, w: 243, h: 283, cover: true } ] },
+  step3: { fixTop: 76.5, bg: '#fcdd34', top: '#fffffd', overlap: 382, height: 729, layers: [
+    { src: 'img/step7-girl.png', left: 256, top: 0, w: 134, h: 128, cover: true },
+    { src: 'img/step7-main.png', left: 0, top: 387, w: 363, h: 342, cover: true } ] },  // 올해의 공간: 제목 옆 아이 + 아래 음표 (Page 8 최신 줄 조정본), 상단 바는 흰색
+  step4: { fixTop: 462, bg: '#ff8cc9', top: '#fffffd', overlap: 0, height: 434, layers: [  // 그 사람 (Figma 726-445)
+    { src: 'img/people-heart.jpg', left: 27, top: 0, w: 347, h: 434, cover: true } ] },
+  step5: { fixTop: 352, bg: 'url(img/spend-ivory.png) 0 0 / 164.4px 164.4px, #fe91d0', overlap: 30, height: 430, layers: [  // 소비요정 (Figma 745-751): 그림 속 질감 그대로, 그림 위는 분홍, 아래는 아이보리
+    { color: 'url(img/spend-pink.png) 0 0 / 164.4px 164.4px', left: -1000, top: -700, w: 2390, h: 1000.9 },  // 분홍 하늘: 화면 위부터 그림 속 눈밭 경계(그림 위에서 301px)까지, 그 아래는 화면 배경(아이보리)
+    { src: 'img/spend-char.jpg', left: 0, top: 0, w: 390, h: 430, cover: true, wide: { src: 'img/spend-char-wide.jpg', left: -34.2, top: -58.6, w: 438.3, h: 547.9 } } ] },
+  step6: { fixTop: 30.1, bg: '#282828', top: '#fffffd', overlap: 404, height: 872, layers: [
+    { src: 'img/nextyear-char.jpg', left: 0, top: 349, w: 390, h: 523, imgTop: '-9.751%', imgH: '100%', wide: { src: 'img/nextyear-char-wide.jpg', left: -20.8, top: 298, w: 461.5, h: 576.9 } },
+    { src: 'img/nextyear-stars1.jpg', left: 0, top: 240, w: 390, h: 181, cover: true, wide: { src: 'img/nextyear-stars1-wide.jpg', left: -36.5, top: 240, w: 461.5, h: 181.2 } },
+    { src: 'img/nextyear-stars2.jpg', left: 0, top: 94, w: 390, h: 181, cover: true, wide: { src: 'img/nextyear-stars2-wide.jpg', left: -42.3, top: 94, w: 461.5, h: 181.2 } },
+    { src: 'img/nextyear-stars3.jpg', left: 76, top: 10, w: 390, h: 171, imgTop: '0%', imgH: '105.85%', wide: { src: 'img/nextyear-stars3-wide.jpg', left: 23.6, top: 10, w: 462.7, h: 180.8 } } ] },  // 내년: 별 하늘(조각 3장) + 아래 롤케이크 그림, 위치는 Page 8과 같게 (별 y 30)
+  review: '', done: '',
+};
+
+const W = '이유는요?';
+const STEPS = [  // 간단 버전: 질문 하나에 카드 하나 (2026-12-10 람보님 확정 7개)
+  { eyebrow: '{name}님의', title: '2026년 요약', note: '올해를 간단하게 돌아 보세요', qs: [
+    { title: '2026년을 한 단어 또는 한 문장으로 표현하면?', fields: [
+      { key: 'q1', label: '', ph: '단어가 어렵다면 짧은 문장도 좋아요', type: 'text' },
+      { key: 'q1_why', label: '이유', ph: '여유가 된다면 이유도 적어주세요.', type: 'area', why: true } ] } ] },
+  { eyebrow: '{name}님의', title: '올해의 콘텐츠', note: '음악, 영화, 책, 예능 무엇이든 좋아요', qs: [
+    { title: '올해 가장 좋았던 콘텐츠는?', fields: [
+      { key: 'content', label: '', ph: '제목을 적어 주세요', type: 'text' },
+      { key: 'content_why', label: '이유', ph: '여유가 된다면 이유도 적어주세요.', type: 'area', why: true } ] } ] },
+  { eyebrow: '{name}님의', title: '올해의 식당', note: '맛집 리스트 좀 풀어 보시죠', qs: [
+    { title: '올해 가장 좋았던 식당은?', fields: [
+      { key: 'restaurant', label: '', ph: '가게 이름을 입력하면 검색이 돼요', type: 'text', ac: 'place' },
+      { key: 'restaurant_why', label: '이유', ph: '여유가 된다면 이유도 적어주세요.', type: 'area', why: true } ] } ] },
+  { eyebrow: '{name}님의', title: '올해의 여행지', note: '딱 한 곳의 여행지를 뽑는다면?', qs: [
+    { title: '올해 가장 좋았던 여행지는?', fields: [
+      { key: 'trip', label: '', ph: '어디였어요?', type: 'text' },
+      { key: 'trip_why', label: '이유', ph: '여유가 된다면 이유도 적어주세요.', type: 'area', why: true } ] } ] },
+  { eyebrow: '{name}님의', title: '올해의 인물', note: '곁에 있던 사람도, 멀리서 본 사람도 좋아요', qs: [
+    { title: '올해 가장 기억에 남는 인물은?', fields: [
+      { key: 'person', label: '', ph: '이름 (또는 활동명)을 적어 주세요', type: 'text' },
+      { key: 'person_why', label: '이유', ph: '여유가 된다면 이유도 적어주세요.', type: 'area', why: true } ] } ] },
+  { eyebrow: '{name}님의', title: '올해의 소비', note: '잘 샀고 잘 샀다', qs: [
+    { title: '올해 가장 기억에 남는 소비는?', fields: [
+      { key: 'spend', label: '', ph: '가장 잘한 소비도, 가장 비쌌던 소비도 좋아요', type: 'text' },
+      { key: 'spend_why', label: '이유', ph: '여유가 된다면 이유도 적어주세요.', type: 'area', why: true } ] } ] },
+  { eyebrow: '{name}님이 더 잘 될', title: '2027년', note: '내년의 우리는 더 행복해질 거예요', qs: [
+    { title: '내년에 꼭 이루고 싶은 목표', fields: [
+      { key: 'goal', label: '', ph: '그게 무엇이든 꼭 이뤄진다!', type: 'area' },
+      { key: 'goal_why', label: '이유', ph: '여유가 된다면 이유도 적어주세요.', type: 'area', why: true } ] } ] },
+];
+// 질문 번호는 카드 순서대로 1부터 자동으로 매긴다 (위에 적힌 no 값은 쓰지 않음)
+let qNo = 0;
+STEPS.forEach(s => s.qs.forEach(q => { q.no = q.month ? '' : String(++qNo); }));  // 월별 기억(1월~12월)은 번호 없이
+
+const FIELDS = [];
+STEPS.forEach(s => s.qs.forEach(q => q.fields.forEach(f => {
+  if (f.type === 'rank3') [1, 2, 3].forEach(n => {  // 공연: 순위마다 종류, 이름 두 칸
+    FIELDS.push({ key: `${f.key}_kind${n}`, label: `${n}위 종류`, q, opt: n > 1 });
+    FIELDS.push({ key: `${f.key}_name${n}`, label: `${n}위`, q, opt: n > 1 });
+  });
+  else if (f.key) FIELDS.push({ ...f, q });
+})));
+// 시트 열 이름: "3-1 올해의 영화 / 제목"
+const LABELS = {};
+FIELDS.forEach(f => { LABELS[f.key] = (f.q.no ? f.q.no + ' ' : '월별 기억 ') + f.q.title + (f.label ? ' / ' + f.label.replace(' (안 써도 돼요)', '') : ''); });
+// 같은 질문에 이름 없는 칸이 여럿이면(책 3권) 열 이름이 겹치니 안내 글씨(1위, 2위…)를 붙여 나눈다
+const seenL = {};
+FIELDS.forEach(f => { (seenL[LABELS[f.key]] = seenL[LABELS[f.key]] || []).push(f); });
+Object.values(seenL).forEach(fs => { if (fs.length > 1) fs.forEach(f => { LABELS[f.key] += ' / ' + (f.ph || f.key); }); });
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let me = null;          // { name, pw }
+let data = {};
+let step = 0;           // 0..STEPS.length (마지막 = 확인 화면)
+let dirty = false;      // 서버에 아직 안 올라간 변경
+let submitted = false;
+let saving = false;
+
+// ---------- 저장 ----------
+const localKey = () => 'iyagi-2026-lite:' + me.name;  // 원래 페이지의 임시 저장을 불러오지 않게 이름을 나눈다
+function saveLocal() {
+  try { localStorage.setItem(localKey(), JSON.stringify({ data, at: Date.now() })); } catch (e) {}
+}
+function readLocal() {
+  try { return JSON.parse(localStorage.getItem(localKey()) || 'null'); } catch (e) { return null; }
+}
+async function api(action, extra) {
+  if (!API_URL) throw new Error('저장 서버 주소가 아직 설정되지 않았어요. 람보님께 알려 주세요.');
+  // 저장 서버(Apps Script)가 가끔 응답 없이 멈춘다(2026-12-04 측정: 6번 중 2번). 15초 넘으면 끊고 다시 보낸다
+  const body = JSON.stringify({ action, sheet: '응답-간단', name: me.name, pw: me.pw, ...extra });  // 원래 페이지 답(응답 탭)과 섞이지 않게 다른 탭에 저장
+  let out;
+  for (let i = 0; ; i++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await fetch(API_URL, { method: 'POST', body, signal: ctrl.signal });
+      out = await res.json();
+      break;
+    } catch (e) {
+      if (e.name !== 'AbortError') throw e;
+      if (i >= 3) throw new Error('서버 응답이 늦어요. 잠시 뒤 다시 눌러 주세요.');
+    } finally { clearTimeout(timer); }
+  }
+  if (!out.ok) throw new Error(out.error || '저장하지 못했어요.');
+  return out;
+}
+const hhmm = d => { const t = new Date(d); return String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'); };
+function setStatus(text, detail) { $('status').textContent = text; $('status').title = detail || text; }
+
+async function saveServer(action = 'save') {
+  if (saving) return;
+  saving = true;
+  if (action === 'save') setStatus('저장 중...');
+  try {
+    const out = await api(action, { data, labels: LABELS });
+    dirty = false;
+    submitted = out.status === '제출';
+    setStatus((submitted ? '제출됨 ' : '저장됨 ') + hhmm(out.updatedAt));
+    return out;
+  } catch (e) {
+    setStatus('저장 실패', '서버 저장 실패. 이 브라우저엔 남아 있어요. ' + e.message);
+    throw e;
+  } finally { saving = false; }
+}
+setInterval(() => { if (me && dirty) saveServer().catch(() => {}); }, 30000);
+
+// 화면 배경을 깔고, 상단 바도 같은 색을 조금 비치게 깐다
+function setBg(bg, top) {
+  document.body.style.background = bg || '';
+  // 상단 바는 모든 카드에서 카드 배경색 85% (흰 바 설정 top 은 쓰지 않음)
+  const m = /#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(bg || '#fffffd');
+  const [r, g, b] = [m[1], m[2], m[3]].map(h => parseInt(h, 16));
+  document.documentElement.style.setProperty('--topbg', `rgba(${r},${g},${b},.85)`);
+  // 진한 배경에서는 상단 글자, 막대, 임시 저장 버튼을 흰색으로
+  const dark = 0.2126 * r + 0.7152 * g + 0.0722 * b < 128;
+  $('topbar').classList.toggle('dark', dark);
+  document.body.classList.toggle('darkbg', dark);  // 제목 아래 설명 글씨 색
+}
+function sceneHtml(sc) {
+  if (!sc || !sc.layers) return '';
+  // 시안(폭 390px) 기준 숫자를 화면 폭에 비례해 늘리고 줄인다
+  const k = n => `calc(var(--w) * ${n} / 390)`;
+  const mt = sc.gap != null ? k(sc.gap) : `calc(-1 * ${k(sc.overlap)} - 16px)`;
+  return `<div class="scene" style="height:${k(sc.height)};margin-top:${mt}">` + sc.layers.map(l =>
+    `<div class="layer${l.wide ? ' narrow' : ''}${l.fade ? ' fade' : ''}" style="left:${k(l.left)};top:${k(l.top)};width:${k(l.w)};height:${k(l.h)}${l.color ? ';background:' + l.color : ''}">` + (l.color ? '</div>' :
+    `<img src="${l.src}" alt="" style="${l.cover ? 'height:100%;object-fit:cover;top:0' : 'top:' + (l.imgTop || 0) + (l.imgH ? ';height:' + l.imgH : '')}"></div>`) +
+    // 패드, PC용: 자르기 전 원본 그림을 기둥 밖까지 넓게 깐다 (폭 600px 이상에서만 보임)
+    (l.wide ? `<div class="layer wide${l.wide.fade === false ? '' : ' fade'}" style="left:${k(l.wide.left)};top:${k(l.wide.top)};width:${k(l.wide.w)};height:${k(l.wide.h)}"><img src="${l.wide.src}" alt="" loading="lazy" style="height:100%;object-fit:cover;top:0"></div>` : '')).join('') + '</div>';
+}
+function setIllust() {
+  if (!$('loginScene').innerHTML) $('loginScene').innerHTML = sceneHtml(ILLUST.login);
+  document.querySelectorAll('[data-illust]').forEach(img => {
+    const src = ILLUST[img.dataset.illust];
+    if (typeof src === 'string' && src) { img.src = src; img.classList.remove('hidden'); }
+  });
+}
+setIllust();
+
+// ---------- 시작 ----------
+async function sha(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('iyagi-2026:' + s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+$('startBtn').onclick = async () => {
+  const name = $('name').value.trim(), pw = $('pw').value.trim();
+  $('loginErr').textContent = '';
+  if (!name) return $('loginErr').textContent = '이름을 적어 주세요.';
+  if (!/^\d{4}$/.test(pw)) return $('loginErr').textContent = '비밀번호는 숫자 4자리예요.';
+  $('startBtn').disabled = true;
+  try {
+    me = { name, pw: await sha(pw) };
+    const out = await api('load');
+    const local = readLocal();
+    const serverAt = out.updatedAt ? new Date(out.updatedAt).getTime() : 0;
+    if (local && local.at > serverAt) { data = local.data; dirty = true; }
+    else data = out.data || {};
+    submitted = out.status === '제출';
+    setStatus(out.isNew ? '새로 시작' : (submitted ? '제출됨 ' : '저장됨 ') + hhmm(out.updatedAt));
+    try { localStorage.setItem('iyagi-2026:last', name); } catch (e) {}
+    buildForm();
+    if (submitted && !dirty) showDone(out.submittedAt); else go(0);
+  } catch (e) {
+    me = null;
+    $('loginErr').textContent = e.message;
+  } finally { $('startBtn').disabled = false; }
+};
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('startBtn').click(); });
+try { $('name').value = localStorage.getItem('iyagi-2026:last') || ''; } catch (e) {}
+
+// ---------- 질문 화면 ----------
+function fieldHtml(f) {
+  if (f.type === 'rank3') return `<div class="f rank3" data-rank="${f.key}">` + [1, 2, 3].map(n => {
+    const k = `${f.key}_kind${n}`, nm = `${f.key}_name${n}`;
+    return `<div class="row"><span class="no">${n}위</span>` +
+      `<select data-key="${k}" required><option value="">분야</option>${f.kinds.map(o => `<option${data[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>` +
+      `<div class="acwrap">${data[nm + '_img'] ? `<img class="cover" src="${esc(data[nm + '_img'])}" alt="">` : ''}<input type="text" data-key="${nm}" data-ac="show" autocomplete="off" value="${esc(data[nm] || '')}" placeholder="공연 이름을 적어요"${data[nm + '_img'] ? ' class="has-cover"' : ''}><div class="ac hidden"></div></div>` +
+      `<button type="button" class="grip" aria-label="${n}위 순서 바꾸기"><svg viewBox="0 0 12 16"><path d="M6 1l5 5.5H1zM6 15l-5-5.5h10z"/></svg></button></div>`;
+  }).join('') + '</div>';
+  if (f.type === 'addmore') return `<button type="button" class="f addmore" onclick="addMore(this)">${esc(f.ph)}<i></i></button>`;
+  const v = esc(data[f.key] || '');
+  const id = 'f_' + f.key;
+  let input;
+  const ph = (f.ph || f.label) ? ` placeholder="${esc((f.ph || f.label).replace('{name}', me ? me.name : ''))}"` : '';  // 칸 위 설명글 대신 칸 안 안내 글씨
+  if (f.type === 'area') input = `<textarea id="${id}" data-key="${f.key}"${ph}>${v}</textarea>`;
+  else if (f.type === 'score') {  // 점수: 0~100점, 1점 단위로 밀어서 고르기
+    const cur = String(data[f.key] || '').replace('점', '');
+    input = `<div class="score"><output id="${id}_out">${cur ? cur + '점' : '밀어서 고르기'}</output>` +
+      `<input type="range" min="0" max="100" step="1" id="${id}" data-key="${f.key}" value="${cur || 50}" oninput="this.previousElementSibling.textContent = this.value + '점'"></div>`;
+  }
+  else if (f.type === 'stars') {  // 별점 0.5~5: 별 왼쪽 반을 누르면 0.5점, 오른쪽 반은 1점. 같은 점수를 다시 누르면 지운다
+    const cur = +data[f.key] || 0;
+    const star = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>';
+    input = `<div class="stars"><span>${cur ? '별점 ' + cur + '점' : '별점'}</span><input type="hidden" id="${id}" data-key="${f.key}" value="${cur || ''}">` +
+      [1, 2, 3, 4, 5].map(n => `<button type="button" aria-label="${n}점" onclick="setStars(this, ${n}, event)"><b>${star}<i style="width:${Math.max(0, Math.min(1, cur - n + 1)) * 100}%">${star}</i></b></button>`).join('') + '</div>';
+  }
+  else if (f.type === 'none') {  // '생각이 안나요': 누르면 바로 위 칸을 흐리게 막고, 풀면 다시 쓸 수 있다
+    input = `<label class="nope"><input type="checkbox" id="${id}" data-key="${f.key}"${data[f.key] ? ' checked' : ''}> ${esc(f.label)}</label>`;
+  }
+  else if (f.type === 'pick') {  // 정해진 목록에서 고르기 (에피소드)
+    input = `<select id="${id}" data-key="${f.key}" required><option value="">${esc(f.ph || '고르기')}</option>` +
+      f.opts.map(o => `<option${data[f.key] === o ? ' selected' : ''}>${esc(o)}</option>`).join('') + '</select>';
+  }
+  else if (f.type === 'number') input = `<input type="number" min="0" max="100" inputmode="numeric" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
+  else if (f.ac) {
+    const img = data[f.key + '_img'];
+    input = `<div class="acwrap">${img ? `<img class="cover" src="${esc(img)}" alt="">` : ''}<input type="text" id="${id}" data-key="${f.key}" data-ac="${f.ac}" value="${v}" autocomplete="off"${img ? ' class="has-cover"' : ''}${ph}><div class="ac hidden"></div></div>`;
+  }
+  else input = `<input type="text" id="${id}" data-key="${f.key}" value="${v}"${ph}>`;
+  const hide = f.more && !String(data[f.key] || '').trim() ? ' hidden' : '';
+  return `<div class="f${f.why ? ' why' : ''}${f.more ? ' more' : ''}${hide}" data-f="${f.key}">${input}` +
+    '</div>';
+}
+// 부록: 참고용 표 (입력 칸 없음)
+function refHtml(items) {
+  return items.map(t => `<div class="q"><div class="q-title">${esc(t.title)}</div><p class="ref-desc">${esc(t.desc)}</p>` +
+    `<table class="ref"><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>` +
+    t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') + '</table></div>').join('');
+}
+function buildForm() {
+  $('form').innerHTML = STEPS.map((s, i) => `
+    <div class="stepbox hidden" data-step="${i}">
+      <div class="eyebrow">${s.eyebrow ? esc(s.eyebrow.replace('{name}', me ? me.name : '')) : '이야기가 필요해'}</div>
+      <h2>${esc(s.title.replace('{name}', me ? me.name : ''))}</h2>
+      ${s.note ? `<p class="lead">${s.note.replace('{name}', me ? esc(me.name) : '')}</p>` : '<div style="height:16px"></div>'}
+      <div class="card">${s.ref ? refHtml(s.ref) : s.qs.map(q => `<div class="q"><div class="q-title">${q.no ? q.no + '. ' : ''}${q.title}</div>${q.fields.map(fieldHtml).join('')}</div>`).join('')}</div>
+      ${s.foot ? (s.footHref ? `<a class="skip" href="${s.footHref}" target="_blank" rel="noopener">${esc(s.foot)}</a>` : `<p class="foot">${esc(s.foot)}</p>`) : ''}
+      ${s.skip ? `<button type="button" class="skip" onclick="go(step + 1)">${esc(s.skip)}</button>` : ''}
+      ${sceneHtml(ILLUST['step' + i]) || `<img class="illust hidden" data-illust="step${i}" alt="">`}
+    </div>`).join('');
+  setIllust();
+  $('form').querySelectorAll('.addmore').forEach(b => refreshMore(b.closest('.stepbox')));
+  $('form').querySelectorAll('[data-key]').forEach(el => {
+    const on = () => {
+      data[el.dataset.key] = el.type === 'checkbox' ? (el.checked ? '생각이 안나요' : '') : el.value;
+      if (el.type === 'checkbox') dimPrev(el);
+      dirty = true;
+      setStatus('저장 안 됨');
+      const box = el.closest('.f');
+      if (el.value.trim()) box.classList.remove('empty');
+      if (el.closest('.stepbox').querySelector('.addmore')) refreshMore(el.closest('.stepbox'));
+      clearTimeout(on.t); on.t = setTimeout(saveLocal, 400);
+    };
+    el.addEventListener('input', on);
+    el.addEventListener('change', on);
+  });
+  $('form').querySelectorAll('[data-ac]').forEach(setupAc);
+  $('form').querySelectorAll('.nope input').forEach(dimPrev);
+  $('form').querySelectorAll('.rank3').forEach(setupRank);
+  $('steps').innerHTML = '<span class="count" id="stepCount"></span><span class="bar"><i id="stepFill"></i></span>';
+}
+// '생각이 안나요'가 켜지면 바로 위 입력 칸을 흐리게 막는다 (적어 둔 글은 지우지 않음)
+function dimPrev(cb) {
+  const prev = cb.closest('.f').previousElementSibling, inp = prev && prev.querySelector('input,textarea');
+  if (!inp) return;
+  inp.disabled = cb.checked;
+  prev.classList.toggle('dim', cb.checked);
+}
+// 공연 1~3위: 오른쪽 손잡이(⇅)를 잡고 위아래로 끌면 그 줄(종류+이름)과 자리를 바꾼다 (값만 맞바꾼다)
+function setupRank(box) {
+  const rows = [...box.querySelectorAll('.row')];
+  const swap = (a, b) => {
+    const fa = rows[a].querySelectorAll('[data-key]'), fb = rows[b].querySelectorAll('[data-key]');
+    fa.forEach((el, i) => { const t = el.value; el.value = fb[i].value; fb[i].value = t; });
+    // 포스터도 같이 옮긴다
+    const wa = rows[a].querySelector('.acwrap'), wb = rows[b].querySelector('.acwrap');
+    const ka = wa.querySelector('input').dataset.key + '_img', kb = wb.querySelector('input').dataset.key + '_img';
+    const ia = data[ka] || '', ib = data[kb] || '';
+    [[wa, ka, ib], [wb, kb, ia]].forEach(([w, k, src]) => {
+      data[k] = src;
+      let img = w.querySelector('.cover');
+      if (src) { if (!img) { img = document.createElement('img'); img.className = 'cover'; img.alt = ''; w.prepend(img); } img.src = src; } else if (img) img.remove();
+      w.querySelector('input').classList.toggle('has-cover', !!src);
+    });
+    [...fa, ...fb].forEach(el => el.dispatchEvent(new Event('change')));
+  };
+  // 종류나 이름 중 하나라도 적은 줄에만 손잡이(⇅)를 보인다
+  const mark = () => rows.forEach(r => r.classList.toggle('filled', [...r.querySelectorAll('[data-key]')].some(el => el.value.trim())));
+  box.addEventListener('input', mark, true); box.addEventListener('change', mark, true); mark();
+  rows.forEach((row, i) => {
+    const h = row.querySelector('.grip');
+    h.addEventListener('pointerdown', e => {
+      e.preventDefault(); h.setPointerCapture(e.pointerId);
+      let cur = i; row.classList.add('drag');
+      const move = ev => {
+        const k = rows.findIndex(r => { const b = r.getBoundingClientRect(); return ev.clientY >= b.top && ev.clientY <= b.bottom; });
+        if (k >= 0 && k !== cur) { rows[cur].classList.remove('drag'); swap(cur, k); cur = k; rows[cur].classList.add('drag'); }
+      };
+      const up = () => { rows[cur].classList.remove('drag'); h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); };
+      h.addEventListener('pointermove', move); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+    });
+  });
+}
+// 별점 누르기
+function setStars(btn, n, e) {
+  const box = btn.parentNode, el = box.querySelector('input');
+  const r = btn.getBoundingClientRect();
+  const pick = e && e.clientX - r.left < r.width / 2 ? n - 0.5 : n;
+  const v = +el.value === pick ? '' : String(pick);
+  el.value = v;
+  box.querySelector('span').textContent = v ? '별점 ' + v + '점' : '별점';
+  box.querySelectorAll('button').forEach((b, k) => b.querySelector('i').style.width = Math.max(0, Math.min(1, +v - k)) * 100 + '%');
+  el.dispatchEvent(new Event('change'));
+}
+// '한권 더': 숨은 칸을 하나씩 연다 (1위 포함 최대 3권). 그림은 그대로, 상자만 길어진다
+function addMore(btn) {
+  const next = btn.parentNode.querySelector('.f.more.hidden');
+  // 한 번 누르면 2, 3번째 칸이 함께 열린다 (마지막 칸 자리에 + 버튼이 남지 않게)
+  btn.parentNode.querySelectorAll('.f.more.hidden').forEach(f => f.classList.remove('hidden'));
+  if (next) next.querySelector('input').focus();
+  refreshMore(btn.closest('.stepbox'));
+}
+// 1위 제목이 비어 있으면 '없어도 괜찮아요'만, 적으면 '한권 더'만 보인다 (더 열 칸이 없으면 '한권 더'도 숨김)
+function refreshMore(box) {
+  const btn = box.querySelector('.addmore'), skip = box.querySelector('.skip');
+  if (!btn) return;
+  const first = box.querySelector('.f:not(.more) input[type=text]');
+  const has = !!(first && first.value.trim());
+  // 1위를 지웠고 2, 3위도 비어 있으면 처음 화면으로 되돌린다 (추가 칸을 다시 닫는다)
+  const mores = [...box.querySelectorAll('.f.more')];
+  if (!has && mores.every(f => !f.querySelector('input').value.trim())) mores.forEach(f => f.classList.add('hidden'));
+  btn.classList.toggle('hidden', !has || !box.querySelector('.f.more.hidden'));
+  if (skip) skip.classList.toggle('hidden', has || !!box.querySelector('.f.more:not(.hidden)'));  // 추가 책 칸을 열었으면 1위를 지워도 숨김
+  fitScene();
+}
+function markNudges(i) {
+  STEPS[i].qs.forEach(q => q.fields.forEach(f => {
+    if (!f.nudge) return;
+    const box = document.querySelector(`[data-f="${f.key}"]`);
+    box.classList.toggle('empty', !String(data[f.key] || '').trim());
+  }));
+}
+function go(i) {
+  if (step < STEPS.length && $('form').querySelector(`[data-step="${step}"]`) && i !== step) markNudges(step);
+  if (dirty) saveServer().catch(() => {});
+  step = i;
+  ['login', 'done', 'fav'].forEach(id => $(id).classList.add('hidden'));
+  $('topbar').classList.remove('idle');
+  $('bottombar').classList.remove('hidden');
+  const isReview = i === STEPS.length;
+  $('form').classList.toggle('hidden', isReview);
+  $('review').classList.toggle('hidden', !isReview);
+  $('form').querySelectorAll('.stepbox').forEach(b => b.classList.toggle('hidden', +b.dataset.step !== i));
+  $('stepCount').textContent = isReview ? '제출 전 확인' : `${i + 1} / ${STEPS.length}`;
+  $('stepFill').style.width = (i + 1) / (STEPS.length + 1) * 100 + '%';
+  if (isReview) renderReview();
+  else { $('fillBtn').classList.add('hidden'); $('nextBtn').textContent = i === STEPS.length - 1 ? '제출 전 확인' : '다음'; }
+  const sc = ILLUST['step' + i];
+  setBg(sc && sc.bg, sc && sc.top);
+  document.body.scrollTo(0, 0);
+  fitScene();
+}
+// 그림은 화면 아래 끝에서 자른다 (끌어올려도 그림이 더 안 보이게). 카드는 하단 버튼에 안 가리게 늘 끝까지 보인다.
+function fitScene() {
+  const box = $('form').querySelector('.stepbox:not(.hidden)');
+  const scene = box && !$('form').classList.contains('hidden') && box.querySelector('.scene');
+  if (!scene) return;
+  const sc = ILLUST['step' + box.dataset.step];
+  if (sc && sc.fixTop != null) {  // 그림을 화면 위에서 정한 자리에 고정: 상자가 길어져도 그림은 안 밀리고 상자가 그림 위를 덮는다
+    scene.style.marginTop = '0px'; scene.style.top = '';  // 카드 아래 16px 여백과 겹친(margin collapse) 자리에서 잰다
+    const off = sc.fixTop - (scene.getBoundingClientRect().top + document.body.scrollTop);
+    scene.style.marginTop = off + 'px';
+    // 앞 요소 여백과 겹치면(margin collapse) 어긋날 수 있어 한 번 더 재서 맞춘다
+    const miss = sc.fixTop - (scene.getBoundingClientRect().top + document.body.scrollTop);
+    if (miss) scene.style.marginTop = (off + miss) + 'px';
+    const rest = sc.fixTop - (scene.getBoundingClientRect().top + document.body.scrollTop);
+    if (Math.abs(rest) > 0.5) scene.style.top = rest + 'px';  // 여백이 겹쳐 다 못 옮긴 몇 px은 제자리에서 밀어 맞춘다
+  }
+  scene.style.height = scene.dataset.h || scene.style.height;
+  scene.dataset.h = scene.style.height;
+  const full = scene.offsetHeight;
+  const top = scene.getBoundingClientRect().top + document.body.scrollTop;
+  const cardEnd = box.querySelector('.card').getBoundingClientRect().bottom + document.body.scrollTop + $('bottombar').offsetHeight;
+  // 평소엔 모든 카드를 화면 한 장 크기로 맞추고 그림은 화면 끝에서 자른다.
+  // 상자가 길어져 화면을 넘을 때(책 칸 추가, 키보드 등)만 페이지가 늘어나고, 그때 그림은 자르지 않는다
+  const crop = limit => {
+    scene.style.height = Math.min(full, limit - top) + 'px';
+    // 그림은 Figma 위치·크기 그대로 두고 limit 아래만 잘라낸다
+    scene.querySelectorAll('.layer').forEach(l => {
+      const im = l.querySelector('img') || { style: {} };  // 색만 칠한 층(그림 없음)도 똑같이 자른다
+      if (l.dataset.h) { l.style.height = l.dataset.h; im.style.height = l.dataset.ih; } else { l.dataset.h = l.style.height; l.dataset.ih = im.style.height || ''; }
+      const t = top + l.offsetTop, h = l.offsetHeight;
+      if (t + h > limit && limit > t) {
+        if ((im.style.height || '').endsWith('%')) im.style.height = h * parseFloat(im.style.height) / 100 + 'px';  // 그림 크기는 그대로 두고 틀만 줄인다
+        l.style.height = (limit - t) + 'px';
+      }
+    });
+  };
+  // 화면 끝에서 잘라 봤는데도 페이지가 화면보다 길면(상자가 늘어남, 키보드 등) 그림을 자르지 않는다. 패드, PC(폭 600px 이상)는 늘 자르지 않는다
+  crop(screenH());
+  if (matchMedia('(min-width:600px)').matches || cardEnd > screenH() || document.body.style.paddingBottom || document.body.scrollHeight > screenH() + 1) crop(Infinity);
+}
+// 보이는 화면 높이 (창이 고정이라 브라우저 막대가 접히지 않아 높이가 바뀌지 않는다)
+function screenH() { return document.body.clientHeight; }
+window.addEventListener('resize', fitScene);
+document.addEventListener('gesturestart', e => e.preventDefault());  // iOS 두 손가락 확대 막기
+// 키보드가 올라오면 아래에 키보드 높이만큼 빈 자리를 만들고, 입력 중인 칸이 키보드 위로 보이게 올린다
+function keepFieldVisible() {
+  const el = document.activeElement, vv = window.visualViewport;
+  if (!vv || !el || !el.matches('input:not([type=hidden]),textarea')) { if (document.body.style.paddingBottom) { document.body.style.paddingBottom = ''; fitScene(); } return; }
+  const kb = Math.max(0, window.innerHeight - vv.height);
+  if (document.body.style.paddingBottom !== (kb ? kb + 'px' : '')) { document.body.style.paddingBottom = kb ? kb + 'px' : ''; fitScene(); }
+  const r = el.getBoundingClientRect(), seeTop = vv.offsetTop + 50, seeBottom = vv.offsetTop + vv.height - 16;
+  if (r.bottom > seeBottom) document.body.scrollBy(0, r.bottom - seeBottom);
+  else if (r.top < seeTop) document.body.scrollBy(0, r.top - seeTop);
+}
+document.addEventListener('focusin', () => setTimeout(keepFieldVisible, 300));
+document.addEventListener('focusout', () => setTimeout(keepFieldVisible, 100));
+if (window.visualViewport) visualViewport.addEventListener('resize', keepFieldVisible);
+$('prevBtn').onclick = () => step === 0 ? backToStart() : go(step - 1);
+// 첫 질문에서 [이전]을 누르면 시작 화면으로
+function backToStart() {
+  if (dirty) saveServer().catch(() => {});
+  ['form', 'review', 'done'].forEach(id => $(id).classList.add('hidden'));
+  $('bottombar').classList.add('hidden');
+  $('topbar').classList.add('idle');
+  $('login').classList.remove('hidden');
+  setBg('');
+  document.body.scrollTo(0, 0);
+}
+$('nextBtn').onclick = () => step < STEPS.length ? go(step + 1) : submit();
+$('saveBtn').onclick = () => saveServer().catch(e => alertBox(e.message));
+function alertBox(msg) { setStatus('저장 실패', msg); }
+
+// ---------- 자동완성 ----------
+function setupAc(el) {
+  const box = el.parentNode.querySelector('.ac');
+  let seq = 0, t;
+  const hide = () => box.classList.add('hidden');
+  const show = html => { box.innerHTML = html; box.classList.remove('hidden'); };
+  // 책 표지: 목록에서 고르면 보이고, 직접 고쳐 쓰면 없앤다
+  const setCover = src => {
+    let img = el.parentNode.querySelector('.cover');
+    if (src) {
+      if (!img) { img = document.createElement('img'); img.className = 'cover'; img.alt = ''; el.parentNode.prepend(img); }
+      img.src = src;
+    } else if (img) img.remove();
+    el.classList.toggle('has-cover', !!src);
+    data[el.dataset.key + '_img'] = src || '';
+  };
+  el.addEventListener('input', () => {
+    clearTimeout(t);
+    if (el.parentNode.querySelector('.cover')) setCover('');
+    const q = el.value.trim();
+    if (!q) return hide();
+    t = setTimeout(async () => {
+      const my = ++seq;
+      show('<div class="msg">찾는 중...</div>');
+      try {
+        const out = await api('search', { kind: el.dataset.ac, q });
+        if (my !== seq) return;
+        if (!out.items.length) return show('<div class="msg">목록에 없어요. 그대로 적어 주세요.</div>');
+        show(out.items.map((x, i) => `<button type="button" data-i="${i}"${x.img ? ' class="withimg"' : ''}>${x.img ? `<img src="${esc(x.img)}" alt="">` : ''}<span>${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span></button>`).join(''));
+        box.querySelectorAll('button').forEach(b => b.addEventListener('mousedown', e => {
+          e.preventDefault();
+          const it = out.items[+b.dataset.i];
+          el.value = it.value;
+          if (it.img) setCover(it.img);
+          el.dispatchEvent(new Event('change'));
+          seq++; hide();
+        }));
+      } catch (e) { if (my === seq) hide(); }
+    }, 350);
+  });
+  el.addEventListener('blur', () => setTimeout(hide, 150));
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+}
+
+// ---------- 확인과 제출 ----------
+function emptyFields() {
+  return FIELDS.filter(f => !f.why && !f.opt && !data[f.key + '_none'] && !String(data[f.key] || '').trim());
+}
+function renderReview() {
+  const empties = emptyFields();
+  $('emptyBox').classList.toggle('hidden', !empties.length);
+  $('emptyList').innerHTML = empties.map(f => `<li>${f.q.no} ${f.q.title}${f.label ? ' (' + f.label + ')' : ''}</li>`).join('');
+  $('summary').innerHTML = FIELDS.map(f => {
+    const v = String(data[f.key] || '').trim();
+    return `<dt>${esc(LABELS[f.key])}</dt><dd class="${v ? '' : 'none'}">${v ? esc(v) : '비어 있음'}</dd>`;
+  }).join('');
+  $('fillBtn').classList.toggle('hidden', !empties.length);
+  $('nextBtn').textContent = empties.length ? '그냥 제출' : '최종 제출';
+  $('submitErr').textContent = '';
+}
+$('fillBtn').onclick = () => {
+  const f = emptyFields()[0];
+  const i = STEPS.findIndex(s => s.qs.includes(f.q));
+  go(i);
+  markNudges(i);
+  const el = $('f_' + f.key);
+  el.scrollIntoView({ block: 'center' });
+  el.focus();
+};
+async function submit() {
+  $('nextBtn').disabled = true;
+  try {
+    while (saving) await new Promise(r => setTimeout(r, 200));
+    const out = await saveServer('submit');
+    startFav(out.submittedAt);
+  } catch (e) {
+    $('submitErr').textContent = e.message + ' 잠시 뒤 다시 눌러 주세요.';
+  } finally { $('nextBtn').disabled = false; }
+}
+function showDone(at) {
+  ['login', 'form', 'review', 'fav'].forEach(id => $(id).classList.add('hidden'));
+  $('bottombar').classList.add('hidden');
+  $('topbar').classList.add('idle');
+  $('done').classList.remove('hidden');
+  setBg('');
+  const t = new Date(at);
+  $('doneMsg').textContent = `${me.name}님, ${t.getMonth() + 1}월 ${t.getDate()}일 ${hhmm(at)}에 제출됐어요. 같은 이름과 비밀번호로 들어와서 고칠 수 있어요. 고친 뒤에는 다시 최종 제출을 눌러 주세요.`;
+  $('favAgainBtn').classList.toggle('hidden', !favPages().length);
+  document.body.scrollTo(0, 0);
+}
+$('editBtn').onclick = () => go(0);
+$('favAgainBtn').onclick = () => startFav();
+
+// ---------- 제출 후 최애 뽑기: 작품, 인물 따로 1~3위 (2026-12-02 람보님 요청) ----------
+const FAV = [];  // 간단 버전엔 최애 뽑기 없음: 제출하면 바로 완료 화면
+FAV.forEach(g => [1, 2, 3].forEach(n => { LABELS[`fav_${g.id}${n}`] = `${g.id === 'w' ? '올해의 작품' : '올해의 인물'} / ${n}위`; }));  // 시트 열 이름 (12/2 테스트 때 생긴 열 그대로)
+const favPick = {};  // { w: ['영화: 파묘', ...], p: [...] }
+function favItems(g) {  // 같은 이름은 한 장으로 합치고 분류를 이어 붙인다
+  const m = new Map();
+  g.src.forEach(([kind, key]) => {
+    if (data[key + '_none']) return;
+    if (key.startsWith('perf_name')) kind = data[key.replace('name', 'kind')] || kind;  // 공연은 적은 종류(콘서트, 뮤지컬…)로
+    const v = String(data[key] || '').trim();
+    if (!v) return;
+    if (m.has(v)) { if (!m.get(v).includes(kind)) m.get(v).push(kind); }
+    else m.set(v, [kind]);
+  });
+  return [...m].map(([name, kinds]) => ({ name, kinds, val: kinds.join(', ') + ': ' + name }));
+}
+// 처음 들어올 때만 고른 것을 비우고 저장된 값에서 다시 읽는다 (답을 고쳤을 수 있으니). 이전/다음으로 오갈 때는 그대로 둔다
+function startFav(at) { FAV.forEach(g => { delete favPick[g.id]; }); showFav(0, at); }
+const FAV_LOOK = { bg: '#456ac0', img: 'img/fav-trumpet.png', top: 474 };  // 최애 뽑기 화면 (Figma 805-11), 작품과 인물 같은 모양
+function favPages() { return FAV.map(g => ({ g, items: favItems(g) })).filter(x => x.items.length); }
+// 최애 페이지 i 장째를 보여 준다. 마지막 장 다음은 저장하고 제출 완료 화면으로
+function showFav(i, at) {
+  const pages = favPages();
+  if (!pages.length) return showDone(at);
+  ['login', 'form', 'review', 'done'].forEach(id => $(id).classList.add('hidden'));
+  $('bottombar').classList.add('hidden');
+  $('topbar').classList.add('idle');
+  setBg(FAV_LOOK.bg);
+  const { g, items } = pages[i], last = i === pages.length - 1;
+  favPick[g.id] = favPick[g.id] || [1, 2, 3].map(n => data[`fav_${g.id}${n}`]).filter(v => v && items.some(x => x.val === v));
+  const draw = () => {
+    $('fav').innerHTML = `<div class="favimg"><img src="${FAV_LOOK.img}" alt=""></div>` +
+      `<div class="eyebrow">${esc(me.name)}님의</div><h2>${g.title}</h2>` +
+      `<p class="lead">${g.hint}</p><div class="card fav"><div class="favgrid">` +
+      items.map(x => { const r = favPick[g.id].indexOf(x.val) + 1;
+        return `<button type="button" data-v="${esc(x.val)}" class="${r ? 'on' : ''}"><small>${esc(x.kinds.join(', '))}</small><span>${esc(x.name)}</span>${r ? `<i>${r}</i>` : ''}</button>`; }).join('') +
+      `</div></div><div class="favsave">${i ? '<button class="btn ghost" id="favPrev" type="button">이전</button>' : ''}` +
+      `<span class="msg" id="favMsg"></span><button class="btn" id="favNext" type="button">${last ? '완료' : '다음'}</button></div>`;
+    $('fav').querySelectorAll('.favgrid button').forEach(b => b.onclick = () => {
+      const list = favPick[g.id], v = b.dataset.v, k = list.indexOf(v);
+      if (k >= 0) list.splice(k, 1); else if (list.length < 3) list.push(v); else return;
+      draw();
+    });
+    // 그림은 화면 위에서 474px 자리에 고정 (Figma 805-11: x 8, y 474, 366×427)
+    const im = $('fav').querySelector('.favimg');
+    im.style.top = (FAV_LOOK.top - ($('fav').getBoundingClientRect().top + document.body.scrollTop)) + 'px';
+    if (i) $('favPrev').onclick = () => showFav(i - 1, at);
+    $('favNext').onclick = async () => {
+      if (!last) return showFav(i + 1, at);
+      FAV.forEach(f => [1, 2, 3].forEach(n => { if (favPick[f.id]) data[`fav_${f.id}${n}`] = favPick[f.id][n - 1] || ''; }));
+      saveLocal();
+      $('favNext').disabled = true;
+      $('favMsg').textContent = '저장 중...';
+      try {
+        while (saving) await new Promise(r => setTimeout(r, 200));
+        const out = await saveServer('submit');  // 제출 상태 그대로 두려고 submit으로 저장 (제출 시각은 지금으로 바뀜)
+        showDone(out.submittedAt);
+      } catch (e) { $('favMsg').textContent = '저장하지 못했어요. 다시 눌러 주세요'; $('favNext').disabled = false; }
+    };
+  };
+  draw();
+  $('fav').classList.remove('hidden');
+  document.body.scrollTo(0, 0);
+}
+
+// ---------- 부록만 따로 보기: 주소 끝에 #lastyear 를 붙이면 로그인 없이 부록 표만 보여 준다 ----------
+function showLastYear() {
+  const s = STEPS.find(x => x.ref);
+  $('lastyearView').innerHTML = `<div class="eyebrow">이야기가 필요해</div><h2>${s.title}</h2>` +
+    `<p class="lead">${s.note}</p><div class="card">${refHtml(s.ref)}</div>`;
+  ['login', 'form', 'review', 'done', 'fav'].forEach(id => $(id).classList.add('hidden'));
+  $('lastyearView').classList.remove('hidden');
+  document.body.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

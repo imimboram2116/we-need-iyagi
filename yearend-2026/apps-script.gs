@@ -3,6 +3,12 @@
 // 배포 > 새 배포 > 웹 앱 (실행: 나, 액세스: 모든 사용자) 로 배포한다.
 
 const SHEET = '응답';
+// 간단 버전(yearend-2026-lite)은 '응답-간단' 탭에 따로 저장한다. 같은 이름이어도 원래 답을 덮어쓰지 않게
+const SHEETS = ['응답', '응답-간단'];
+// 간단 버전을 최종 제출하면 슬랙 #보람-비서로 알린다 (2026-12-10 람보님 요청)
+// 봇 토큰은 Apps Script > 프로젝트 설정 > 스크립트 속성에 SLACK_TOKEN 으로 넣는다 (#보람-비서 비서 봇 boramhelper 의 xoxb 토큰)
+const SLACK_CHANNEL = 'C0CP99907GE';
+const SLACK_SHEETS = ['응답-간단'];
 const FIXED = ['이름', '상태', '마지막 저장', '최종 제출', '비밀번호(암호화)', '원본 데이터'];
 
 function doGet() {
@@ -114,11 +120,11 @@ function ss_() {
   return ss;
 }
 
-function sheet_() {
+function sheet_(name) {
   const ss = ss_();
-  let sh = ss.getSheetByName(SHEET);
+  let sh = ss.getSheetByName(name);
   if (!sh) {
-    sh = ss.insertSheet(SHEET);
+    sh = ss.insertSheet(name);
     sh.appendRow(FIXED);
     sh.setFrozenRows(1);
   }
@@ -136,7 +142,8 @@ function handle_(req) {
   if (!name) throw new Error('이름을 적어 주세요.');
   if (!/^[0-9a-f]{64}$/.test(String(req.pw))) throw new Error('비밀번호를 다시 적어 주세요.');
 
-  const sh = sheet_();
+  const tab = SHEETS.indexOf(req.sheet) >= 0 ? req.sheet : SHEET;
+  const sh = sheet_(tab);
   const values = sh.getDataRange().getValues();
   const header = values[0];
   let row = -1;
@@ -182,5 +189,28 @@ function handle_(req) {
 
   if (row < 0) sh.appendRow(out);
   else sh.getRange(row + 1, 1, 1, hdr.length).setValues([out]);
+  if (req.action === 'submit' && SLACK_SHEETS.indexOf(tab) >= 0) slack_(name, !!wasSubmitted, keys, labels, data);
   return { ok: true, status: status, updatedAt: now, submittedAt: submittedAt };
+}
+
+// 제출 알림: 슬랙 실패는 제출을 막지 않는다 (답은 이미 시트에 저장됨)
+function slack_(name, again, keys, labels, data) {
+  const token = PropertiesService.getScriptProperties().getProperty('SLACK_TOKEN');
+  if (!token) return;
+  const lines = [];
+  keys.forEach(function (k) {
+    const v = String(data[k] == null ? '' : data[k]).trim();
+    if (!v && /_why$/.test(k)) return;  // 안 쓴 이유 칸은 빼고 보낸다
+    lines.push('*' + labels[k] + '*\n' + (v || '(비어 있음)'));
+  });
+  const text = '[연말결산 간단 버전] ' + name + '님이 ' + (again ? '답을 고쳐 다시 제출했어요' : '제출했어요') + '\n\n' + lines.join('\n\n');
+  try {
+    UrlFetchApp.fetch('https://slack.com/api/chat.postMessage', {
+      method: 'post',
+      contentType: 'application/json; charset=utf-8',
+      headers: { Authorization: 'Bearer ' + token },
+      payload: JSON.stringify({ channel: SLACK_CHANNEL, text: text }),
+      muteHttpExceptions: true,
+    });
+  } catch (err) {}
 }
